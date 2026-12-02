@@ -91,7 +91,35 @@ a.footnote-ref { font-size: .75em; font-weight: 650; text-decoration: none; padd
 .footnote li:target { background: var(--accent-soft); border-radius: 6px; color: var(--fg); }
 .footnote-backref { text-decoration: none; margin-left: 4px; }
 [id] { scroll-margin-top: 14px; }
-.work { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.05rem; line-height: 1.7; padding-left: 10px; }
+/* LaTeX, rendered by KaTeX. Displays sit flush left like handwritten work and scroll sideways if too wide. */
+.katex { font-size: 1.12em; }
+.footnote .katex { font-size: 1.05em; }
+.katex-display { margin: .7em 0; overflow-x: auto; overflow-y: hidden; padding: 3px 0; }
+.katex-display.fleqn > .katex { padding-left: 10px; }
+td .katex-display { margin: 0; }
+td .katex, .nobr { white-space: nowrap; }
+@media (max-width: 420px) { th, td { padding: 7px 5px; } }
+
+/* a derivation behind a button */
+details.derive { margin: 16px 0; }
+details.derive > summary {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none;
+  padding: 7px 16px; border: 1px solid var(--accent); border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .95rem;
+  user-select: none;
+}
+details.derive > summary::-webkit-details-marker { display: none; }
+details.derive > summary::before { content: "▸"; transition: transform .15s; }
+details.derive[open] > summary::before { transform: rotate(90deg); }
+details.derive > summary .hide, details.derive[open] > summary .show { display: none; }
+details.derive[open] > summary .hide { display: inline; }
+details.derive > summary:hover { background: var(--accent); color: var(--bg); }
+details.derive > .derivation {
+  margin-top: 10px; padding: 4px 14px 8px; background: var(--card);
+  border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px;
+}
+.derivation h4 { font-size: 1rem; margin: 16px 0 4px; }
+.derivation > :first-child { margin-top: .6em; }
 .fr { font-style: italic; color: var(--muted); }
 
 /* figures */
@@ -111,4 +139,5 @@ svg text.s { fill: var(--muted); font-size: 13px; }
   .top, .foot, .tabs, .crumbs { display: none; }
   body { background: #fff; color: #000; font-size: 12pt; }
   .card, .box { break-inside: avoid; }
+  details.derive > summary { display: none; }
 }

@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Angles from sides · Math for Robotics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="../../index.html">Math for Robotics</a></header>
@@ -12,7 +29,7 @@
 <nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../trigonometry/index.html">Trigonometry</a> › Angles from sides</nav>
 <p class="kind">Lesson</p><h1>Angles from sides</h1><p class="meta">Assignment 1 · Thu 3 Dec 2026 · Skills T3, AL2</p><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav><article><p>You can already find a <strong>side</strong> when you know an angle: that's SOH-CAH-TOA. This lesson runs it backwards. Two sides go in, and the angle comes out. A robot controller does this all the time: it knows where the tool has to be, and it works out the joint angle that gets it there.<sup id="fnref:ik"><a class="footnote-ref" href="#fn:ik">1</a></sup></p>
 <h2 id="1-the-idea">1. The idea</h2>
-<p>sin, cos and tan take an angle and give a ratio of two sides. Each one has an <strong>inverse</strong> (<em>fonction réciproque</em>) that takes the ratio and gives the angle back.<sup id="fnref:def"><a class="footnote-ref" href="#fn:def">2</a></sup></p>
+<p><span class="nobr"><span class="math">\sin</span>,</span> <span class="math">\cos</span> and <span class="math">\tan</span> take an angle and give a ratio of two sides. Each one has an <strong>inverse</strong> (<em>fonction réciproque</em>) that takes the ratio and gives the angle back.<sup id="fnref:def"><a class="footnote-ref" href="#fn:def">2</a></sup></p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -24,33 +41,87 @@
 <tbody>
 <tr>
 <td>opposite and hypotenuse</td>
-<td>sin θ = opp / hyp</td>
-<td>θ = sin⁻¹(opp / hyp)</td>
+<td><span class="math">\sin\theta = \dfrac{\text{opp}}{\text{hyp}}</span></td>
+<td><span class="math">\theta = \sin^{-1}\!\left(\dfrac{\text{opp}}{\text{hyp}}\right)</span></td>
 </tr>
 <tr>
 <td>adjacent and hypotenuse</td>
-<td>cos θ = adj / hyp</td>
-<td>θ = cos⁻¹(adj / hyp)</td>
+<td><span class="math">\cos\theta = \dfrac{\text{adj}}{\text{hyp}}</span></td>
+<td><span class="math">\theta = \cos^{-1}\!\left(\dfrac{\text{adj}}{\text{hyp}}\right)</span></td>
 </tr>
 <tr>
 <td>opposite and adjacent</td>
-<td>tan θ = opp / adj</td>
-<td>θ = tan⁻¹(opp / adj)</td>
+<td><span class="math">\tan\theta = \dfrac{\text{opp}}{\text{adj}}</span></td>
+<td><span class="math">\theta = \tan^{-1}\!\left(\dfrac{\text{opp}}{\text{adj}}\right)</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>They're also called arcsin, arccos and arctan, which is what French courses use.<sup id="fnref:arc"><a class="footnote-ref" href="#fn:arc">3</a></sup></p>
-<p>sin⁻¹ does <strong>not</strong> mean 1 / sin.<sup id="fnref:err"><a class="footnote-ref" href="#fn:err">4</a></sup> Read it as "the angle whose sine is". On most calculators it's <kbd>SHIFT</kbd> (or <kbd>2nd</kbd>), then <kbd>sin</kbd>.<sup id="fnref:keys"><a class="footnote-ref" href="#fn:keys">5</a></sup></p>
+<p>They're also called <span class="nobr"><span class="math">\arcsin</span>,</span> <span class="math">\arccos</span> and <span class="nobr"><span class="math">\arctan</span>,</span> which is what French courses use.<sup id="fnref:arc"><a class="footnote-ref" href="#fn:arc">3</a></sup></p>
+<p><span class="math">\sin^{-1}</span> does <strong>not</strong> mean <span class="nobr"><span class="math">1/\sin</span>.</span><sup id="fnref:err"><a class="footnote-ref" href="#fn:err">4</a></sup> Read it as "the angle whose sine is". On most calculators it's <kbd>SHIFT</kbd> (or <kbd>2nd</kbd>), then <kbd>sin</kbd>.<sup id="fnref:keys"><a class="footnote-ref" href="#fn:keys">5</a></sup></p>
+<details class="derive">
+<summary><span class="show">Show the derivation</span><span class="hide">Hide the derivation</span></summary>
+<div class="derivation">
+<p><strong>Where <span class="math">\theta = \sin^{-1}(\text{opp}/\text{hyp})</span> comes from.</strong> Three steps: the ratio depends only on the angle, each ratio comes from just one angle, and then the inverse undoes the sine.</p>
+<h4 id="step-1-the-ratio-belongs-to-the-angle">Step 1. The ratio belongs to the angle</h4>
+<p>Take two right triangles with the same acute angle <span class="nobr"><span class="math">\theta</span>.</span> Their third angles are both <span class="nobr"><span class="math">90^\circ - \theta</span>,</span><sup id="fnref4:other"><a class="footnote-ref" href="#fn:other">6</a></sup> so the two triangles are similar (<em>triangles semblables</em>): the big one is the small one scaled up by some factor <span class="nobr"><span class="math">k</span>.</span><sup id="fnref:similar"><a class="footnote-ref" href="#fn:similar">7</a></sup> Scaling multiplies every side by <span class="nobr"><span class="math">k</span>,</span> and the <span class="math">k</span> cancels in the ratio:</p>
+<p><span class="math display">\frac{k \cdot \text{opp}}{k \cdot \text{hyp}} = \frac{\text{opp}}{\text{hyp}}</span></p>
+<p>So every right triangle with angle <span class="math">\theta</span> gives the same <span class="nobr"><span class="math">\text{opp}/\text{hyp}</span>,</span> whatever its size. That number depends only on <span class="nobr"><span class="math">\theta</span>,</span> and it's the number we call <span class="nobr"><span class="math">\sin\theta</span>.</span><sup id="fnref2:similar"><a class="footnote-ref" href="#fn:similar">7</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 205" role="img" aria-label="Two right triangles with the same angle theta: a 375 mm link reaching 260 mm up, and a 750 mm link reaching 520 mm up">
+<path class="u" d="M20 175 L87.6 175"/>
+<path class="k" d="M87.6 175 L87.6 110"/>
+<path class="k" d="M20 175 L87.6 110"/>
+<path class="l" d="M77.6 175 L77.6 165 L87.6 165"/>
+<path class="l" d="M42 175 A22 22 0 0 0 35.86 159.75"/>
+<text x="46" y="171">θ</text>
+<text class="a" x="94" y="147">260 mm</text>
+<text class="a" x="48.3" y="136.7" text-anchor="middle" transform="rotate(-43.89 48.3 136.7)">375 mm</text>
+<text class="s" x="54" y="197" text-anchor="middle">375 mm link</text>
+<path class="u" d="M150 175 L285.1 175"/>
+<path class="k" d="M285.1 175 L285.1 45"/>
+<path class="k" d="M150 175 L285.1 45"/>
+<path class="l" d="M275.1 175 L275.1 165 L285.1 165"/>
+<path class="l" d="M172 175 A22 22 0 0 0 165.86 159.75"/>
+<text x="176" y="171">θ</text>
+<text class="a" x="292" y="115">520 mm</text>
+<text class="a" x="211" y="103.5" text-anchor="middle" transform="rotate(-43.89 211 103.5)">750 mm</text>
+<text class="s" x="218" y="197" text-anchor="middle">750 mm link (Example 2)</text>
+</svg>
+<figcaption>Same angle, twice the size, same ratio: <span class="nobr"><span class="math">260/375 = 520/750 = 0.6933</span>.</span></figcaption>
+</figure>
+<h4 id="step-2-each-ratio-comes-from-only-one-angle">Step 2. Each ratio comes from only one angle</h4>
+<p>Keep the hypotenuse the same length, like a robot link, and raise it from <span class="math">0^\circ</span> to <span class="nobr"><span class="math">90^\circ</span>.</span> The tip climbs the whole way, so <span class="math">\sin\theta</span> rises steadily from 0 to 1.<sup id="fnref:vary"><a class="footnote-ref" href="#fn:vary">8</a></sup> Two different angles never give the same ratio. A function like that is called one-to-one (<em>injective</em>), and the one-to-one functions are exactly the ones that can be run backwards: they have an inverse.<sup id="fnref:oneone"><a class="footnote-ref" href="#fn:oneone">9</a></sup> If two angles gave the same ratio, the calculator couldn't know which one you meant.</p>
+<p>Past <span class="math">90^\circ</span> the sine comes back down, so its values repeat: <span class="nobr"><span class="math">\sin 30^\circ = \sin 150^\circ = 0.5</span>.</span><sup id="fnref2:vary"><a class="footnote-ref" href="#fn:vary">8</a></sup> That's why <span class="math">\sin^{-1}</span> only gives back angles from <span class="math">-90^\circ</span> to <span class="nobr"><span class="math">90^\circ</span>.</span><sup id="fnref:restrict"><a class="footnote-ref" href="#fn:restrict">10</a></sup> The acute angles of a right triangle are all inside that range.</p>
+<h4 id="step-3-undo-the-sine-on-both-sides">Step 3. Undo the sine on both sides</h4>
+<p>The inverse is defined by<sup id="fnref2:def"><a class="footnote-ref" href="#fn:def">2</a></sup></p>
+<p><span class="math display">\sin^{-1} x = y \iff \sin y = x</span></p>
+<p>with <span class="math">y</span> from <span class="math">-90^\circ</span> to <span class="nobr"><span class="math">90^\circ</span>.</span> So for any angle in that range, <span class="nobr"><span class="math">\sin^{-1}(\sin\theta) = \theta</span>:</span> the inverse undoes the sine.<sup id="fnref:cancel"><a class="footnote-ref" href="#fn:cancel">11</a></sup> Apply <span class="math">\sin^{-1}</span> to both sides, the same way you subtract 4 from both sides to undo a <span class="nobr"><span class="math">+\,4</span>:</span><sup id="fnref:undo"><a class="footnote-ref" href="#fn:undo">12</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\sin\theta &amp;= \frac{\text{opp}}{\text{hyp}} \\[4pt]
+\sin^{-1}(\sin\theta) &amp;= \sin^{-1}\!\left(\frac{\text{opp}}{\text{hyp}}\right) \\[4pt]
+\theta &amp;= \sin^{-1}\!\left(\frac{\text{opp}}{\text{hyp}}\right)
+\end{aligned}</span></p>
+<h4 id="why-the-fraction-cant-be-above-1">Why the fraction can't be above 1</h4>
+<p>The hypotenuse is the longest side,<sup id="fnref2:longest"><a class="footnote-ref" href="#fn:longest">13</a></sup> so <span class="nobr"><span class="math">0 &lt; \text{opp}/\text{hyp} &lt; 1</span>.</span> No angle has a sine of 2.65, so <span class="math">\sin^{-1}(2.65)</span> is not defined and the calculator gives an error.<sup id="fnref3:domain"><a class="footnote-ref" href="#fn:domain">14</a></sup></p>
+<h4 id="cosine-and-tangent">Cosine and tangent</h4>
+<p>Same three steps. As <span class="math">\theta</span> goes from <span class="math">0^\circ</span> to <span class="nobr"><span class="math">90^\circ</span>,</span> <span class="math">\cos\theta</span> falls steadily from 1 to 0, and <span class="math">\tan\theta</span> climbs from 0 with no upper limit.<sup id="fnref3:vary"><a class="footnote-ref" href="#fn:vary">8</a></sup> Both are one-to-one there, so</p>
+<p><span class="math display">\begin{aligned}
+\theta &amp;= \cos^{-1}\!\left(\frac{\text{adj}}{\text{hyp}}\right) \\[4pt]
+\theta &amp;= \tan^{-1}\!\left(\frac{\text{opp}}{\text{adj}}\right)
+\end{aligned}</span></p>
+<p><span class="math">\cos^{-1}</span> gives angles from <span class="math">0^\circ</span> to <span class="nobr"><span class="math">180^\circ</span>,</span> and <span class="math">\tan^{-1}</span> accepts any number and gives angles between <span class="math">-90^\circ</span> and <span class="nobr"><span class="math">90^\circ</span>.</span><sup id="fnref2:restrict"><a class="footnote-ref" href="#fn:restrict">10</a></sup></p>
+</div>
+</details>
 <h2 id="2-the-method">2. The method</h2>
 <ol>
-<li><strong>Sketch</strong> the triangle and mark the angle you want.<sup id="fnref4:proc"><a class="footnote-ref" href="#fn:proc">6</a></sup> Label the two sides you know <strong>as seen from that angle</strong>:<sup id="fnref:labels"><a class="footnote-ref" href="#fn:labels">7</a></sup> the opposite side (<em>côté opposé</em>) faces it, the adjacent side (<em>côté adjacent</em>) touches it, and the hypotenuse (<em>hypoténuse</em>) faces the right angle. The hypotenuse is always the longest side.<sup id="fnref:longest"><a class="footnote-ref" href="#fn:longest">8</a></sup></li>
+<li><strong>Sketch</strong> the triangle and mark the angle you want.<sup id="fnref4:proc"><a class="footnote-ref" href="#fn:proc">15</a></sup> Label the two sides you know <strong>as seen from that angle</strong>:<sup id="fnref:labels"><a class="footnote-ref" href="#fn:labels">16</a></sup> the opposite side (<em>côté opposé</em>) faces it, the adjacent side (<em>côté adjacent</em>) touches it, and the hypotenuse (<em>hypoténuse</em>) faces the right angle. The hypotenuse is always the longest side.<sup id="fnref:longest"><a class="footnote-ref" href="#fn:longest">13</a></sup></li>
 <li><strong>Pick the ratio</strong> that uses exactly those two sides (the table above).</li>
-<li><strong>Write it with the angle on the left:</strong> tan θ = 350 mm / 900 mm. Put both sides in the same unit, so the units cancel.<sup id="fnref:units"><a class="footnote-ref" href="#fn:units">9</a></sup></li>
-<li><strong>Press the inverse key:</strong> θ = tan⁻¹(0.3889) = 21.25°.</li>
+<li><strong>Write it with the angle on the left:</strong> <span class="nobr"><span class="math">\tan\theta = \dfrac{350\,\text{mm}}{900\,\text{mm}}</span>.</span> Put both sides in the same unit, so the units cancel.<sup id="fnref:units"><a class="footnote-ref" href="#fn:units">17</a></sup></li>
+<li><strong>Press the inverse key:</strong> <span class="nobr"><span class="math">\theta = \tan^{-1}(0.3889) = 21.25^\circ</span>.</span></li>
 <li><strong>Check:</strong><ul>
-<li>The angle is between 0° and 90°.</li>
-<li>The longer leg is opposite the larger angle.<sup id="fnref5:proc"><a class="footnote-ref" href="#fn:proc">6</a></sup> If opposite &lt; adjacent, then θ &lt; 45°.</li>
-<li>A sine or a cosine is never above 1.<sup id="fnref3:domain"><a class="footnote-ref" href="#fn:domain">10</a></sup> If your fraction is bigger than 1, it's upside down, or the side you called the hypotenuse isn't the longest one.</li>
+<li>The angle is between <span class="math">0^\circ</span> and <span class="nobr"><span class="math">90^\circ</span>.</span></li>
+<li>The longer leg is opposite the larger angle.<sup id="fnref5:proc"><a class="footnote-ref" href="#fn:proc">15</a></sup> If <span class="nobr"><span class="math">\text{opp} &lt; \text{adj}</span>,</span> then <span class="nobr"><span class="math">\theta &lt; 45^\circ</span>.</span></li>
+<li>A sine or a cosine is never above 1.<sup id="fnref4:domain"><a class="footnote-ref" href="#fn:domain">14</a></sup> If your fraction is bigger than 1, it's upside down, or the side you called the hypotenuse isn't the longest one.</li>
 </ul>
 </li>
 </ol>
@@ -75,23 +146,23 @@
 <figcaption>Solid lines are the sides you know.</figcaption>
 </figure>
 
-<p>Both legs are known, so the ratio is tan.<sup id="fnref:ex1"><a class="footnote-ref" href="#fn:ex1">11</a></sup></p>
-<div class="work">
-tan θ = opp / adj = 350 mm / 900 mm = 0.3889<br>
-θ = tan⁻¹(0.3889) = <strong>21.25°</strong>
-</div>
-
-<p>Check: 350 &lt; 900, so θ should be under 45° ✓.<sup id="fnref:proc"><a class="footnote-ref" href="#fn:proc">6</a></sup> The other acute angle is 90° − 21.25° = 68.75°. To reach the part, the link would have to be √(900² + 350²) = 965.7 mm long.<sup id="fnref:other"><a class="footnote-ref" href="#fn:other">12</a></sup></p>
+<p>Both legs are known, so the ratio is <span class="nobr"><span class="math">\tan</span>.</span><sup id="fnref:ex1"><a class="footnote-ref" href="#fn:ex1">18</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\tan\theta &amp;= \frac{\text{opp}}{\text{adj}} = \frac{350\,\text{mm}}{900\,\text{mm}} = 0.3889 \\[4pt]
+\theta &amp;= \tan^{-1}(0.3889) = \mathbf{21.25^\circ}
+\end{aligned}</span></p>
+<p>Check: <span class="nobr"><span class="math">350 &lt; 900</span>,</span> so <span class="math">\theta</span> should be under <span class="math">45^\circ</span> ✓.<sup id="fnref:proc"><a class="footnote-ref" href="#fn:proc">15</a></sup> The other acute angle is <span class="nobr"><span class="math">90^\circ - 21.25^\circ = 68.75^\circ</span>.</span> To reach the part, the link would have to be <span class="math">\sqrt{900^2 + 350^2} = 965.7\,\text{mm}</span> long.<sup id="fnref:other"><a class="footnote-ref" href="#fn:other">6</a></sup></p>
 <div class="box french">
 <p><strong>Le même exemple en français</strong></p>
 <p>Un préhenseur (pince) doit atteindre une pièce située à 900 mm de l'articulation à l'horizontale et à 350 mm plus haut. Quel angle le segment doit-il former avec l'horizontale ?</p>
 <p>On connaît les deux cathètes, donc on utilise la tangente.</p>
-<div class="work">
-tan θ = côté opposé / côté adjacent = 350 mm / 900 mm = 0,3889<br>
-θ = arctan(0,3889) = <strong>21,25°</strong>
-</div>
-<p>Vérification : 350 &lt; 900, donc θ doit être inférieur à 45° ✓. L'autre angle aigu mesure 90° − 21,25° = 68,75°. Pour atteindre la pièce, le segment devrait mesurer √(900² + 350²) = 965,7 mm.</p>
-<p>Mots : préhenseur (gripper), articulation (joint), segment (link), cathète (leg of a right triangle), côté opposé, côté adjacent, angle aigu (acute angle). Quebec notation (the decimal comma, arctan for tan⁻¹) is on the <a href="../../french/vocabulary/index.html">French page</a>.</p>
+<p><span class="math display">\begin{aligned}
+\tan\theta &amp;= \frac{\text{côté opposé}}{\text{côté adjacent}} \\[4pt]
+&amp;= \frac{350\,\text{mm}}{900\,\text{mm}} = 0{,}3889 \\[4pt]
+\theta &amp;= \arctan(0{,}3889) = \mathbf{21{,}25^\circ}
+\end{aligned}</span></p>
+<p>Vérification : <span class="nobr"><span class="math">350 &lt; 900</span>,</span> donc <span class="math">\theta</span> doit être inférieur à <span class="math">45^\circ</span> ✓. L'autre angle aigu mesure <span class="nobr"><span class="math">90^\circ - 21{,}25^\circ = 68{,}75^\circ</span>.</span> Pour atteindre la pièce, le segment devrait mesurer <span class="nobr"><span class="math">\sqrt{900^2 + 350^2} = 965{,}7\,\text{mm}</span>.</span></p>
+<p>Mots : préhenseur (gripper), articulation (joint), segment (link), cathète (leg of a right triangle), côté opposé, côté adjacent, angle aigu (acute angle). Quebec notation (the decimal comma, <span class="math">\arctan</span> for <span class="nobr"><span class="math">\tan^{-1}</span>)</span> is on the <a href="../../french/vocabulary/index.html">French page</a>.</p>
 </div>
 <h3 id="example-2-sin-when-you-know-the-hypotenuse-and-the-opposite-side">Example 2: sin, when you know the hypotenuse and the opposite side</h3>
 <p>A 750 mm link is raised until its tip is 520 mm above the joint. What angle does it make with the horizontal?</p>
@@ -113,13 +184,12 @@ tan θ = côté opposé / côté adjacent = 350 mm / 900 mm = 0,3889<br>
 <figcaption>Solid lines are the sides you know.</figcaption>
 </figure>
 
-<p>The link is the hypotenuse, and the height is opposite θ, so the ratio is sin.<sup id="fnref:ex2"><a class="footnote-ref" href="#fn:ex2">13</a></sup></p>
-<div class="work">
-sin θ = opp / hyp = 520 mm / 750 mm = 0.6933<br>
-θ = sin⁻¹(0.6933) = <strong>43.89°</strong>
-</div>
-
-<p>Check: the ratio is below 1 ✓.<sup id="fnref:domain"><a class="footnote-ref" href="#fn:domain">10</a></sup> The tip is √(750² − 520²) = 540.5 mm out horizontally.<sup id="fnref2:other"><a class="footnote-ref" href="#fn:other">12</a></sup> Since 520 is a little less than 540.5, θ should be a little under 45° ✓.<sup id="fnref2:proc"><a class="footnote-ref" href="#fn:proc">6</a></sup></p>
+<p>The link is the hypotenuse, and the height is opposite <span class="nobr"><span class="math">\theta</span>,</span> so the ratio is <span class="nobr"><span class="math">\sin</span>.</span><sup id="fnref:ex2"><a class="footnote-ref" href="#fn:ex2">19</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\sin\theta &amp;= \frac{\text{opp}}{\text{hyp}} = \frac{520\,\text{mm}}{750\,\text{mm}} = 0.6933 \\[4pt]
+\theta &amp;= \sin^{-1}(0.6933) = \mathbf{43.89^\circ}
+\end{aligned}</span></p>
+<p>Check: the ratio is below 1 ✓.<sup id="fnref:domain"><a class="footnote-ref" href="#fn:domain">14</a></sup> The tip is <span class="math">\sqrt{750^2 - 520^2} = 540.5\,\text{mm}</span> out horizontally.<sup id="fnref2:other"><a class="footnote-ref" href="#fn:other">6</a></sup> Since 520 is a little less than 540.5, <span class="math">\theta</span> should be a little under <span class="math">45^\circ</span> ✓.<sup id="fnref2:proc"><a class="footnote-ref" href="#fn:proc">15</a></sup></p>
 <h3 id="example-3-cos-when-you-know-the-hypotenuse-and-the-adjacent-side">Example 3: cos, when you know the hypotenuse and the adjacent side</h3>
 <p>An inclined conveyor section is 3.2 m long and covers 3.05 m of floor. What angle does it make with the floor?</p>
 <figure class="fig">
@@ -138,35 +208,35 @@ sin θ = opp / hyp = 520 mm / 750 mm = 0.6933<br>
 <figcaption>Solid lines are the sides you know. (The drawing isn't to scale.)</figcaption>
 </figure>
 
-<p>The belt is the hypotenuse, and the floor touches θ, so the ratio is cos.<sup id="fnref:ex3"><a class="footnote-ref" href="#fn:ex3">14</a></sup></p>
-<div class="work">
-cos θ = adj / hyp = 3.05 m / 3.2 m = 0.9531<br>
-θ = cos⁻¹(0.9531) = <strong>17.61°</strong>
-</div>
-
-<p>Check: the belt climbs √(3.2² − 3.05²) = 0.968 m.<sup id="fnref3:other"><a class="footnote-ref" href="#fn:other">12</a></sup> That's the shortest side, so θ, the angle opposite it, must be the smallest angle ✓.<sup id="fnref3:proc"><a class="footnote-ref" href="#fn:proc">6</a></sup></p>
+<p>The belt is the hypotenuse, and the floor touches <span class="nobr"><span class="math">\theta</span>,</span> so the ratio is <span class="nobr"><span class="math">\cos</span>.</span><sup id="fnref:ex3"><a class="footnote-ref" href="#fn:ex3">20</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\cos\theta &amp;= \frac{\text{adj}}{\text{hyp}} = \frac{3.05\,\text{m}}{3.2\,\text{m}} = 0.9531 \\[4pt]
+\theta &amp;= \cos^{-1}(0.9531) = \mathbf{17.61^\circ}
+\end{aligned}</span></p>
+<p>Check: the belt climbs <span class="nobr"><span class="math">\sqrt{3.2^2 - 3.05^2} = 0.968\,\text{m}</span>.</span><sup id="fnref3:other"><a class="footnote-ref" href="#fn:other">6</a></sup> That's the shortest side, so <span class="nobr"><span class="math">\theta</span>,</span> the angle opposite it, must be the smallest angle ✓.<sup id="fnref3:proc"><a class="footnote-ref" href="#fn:proc">15</a></sup></p>
 <h2 id="4-the-upside-down-fraction">4. The upside-down fraction</h2>
 <div class="box warn">
-<p><strong>Watch for this one.</strong> It came up twice on the diagnostic.<sup id="fnref:diag"><a class="footnote-ref" href="#fn:diag">15</a></sup> 813.94 / sin 90° = 800 / sin B was rearranged into sin B = 813.94 / 800 = 1.017. A sine above 1 is impossible, so a number like that is your alarm: the fraction got flipped.</p>
+<p><strong>Watch for this one.</strong> It came up twice on the diagnostic.<sup id="fnref:diag"><a class="footnote-ref" href="#fn:diag">21</a></sup> This equation</p>
+<p><span class="math display">\frac{813.94}{\sin 90^\circ} = \frac{800}{\sin B}</span></p>
+<p>was rearranged into <span class="nobr"><span class="math">\sin B = 813.94/800 = 1.017</span>.</span> A sine above 1 is impossible, so a number like that is your alarm: the fraction got flipped.</p>
 </div>
-<p>When the unknown sits under a fraction bar, <strong>cross-multiply first</strong>, then divide:<sup id="fnref:cross"><a class="footnote-ref" href="#fn:cross">16</a></sup></p>
-<div class="work">
-900 / sin 90° = 340 / sin x<br>
-900 · sin x = 340 · sin 90° &nbsp; (cross-multiply)<br>
-sin x = 340 × 1 / 900 = 0.3778 &nbsp; (divide both sides by 900)<br>
-x = sin⁻¹(0.3778) = <strong>22.20°</strong>
-</div>
-
-<p>The flipped version gives sin x = 900 / 340 = 2.65. That's above 1, so you know it's wrong before you even press sin⁻¹.<sup id="fnref2:domain"><a class="footnote-ref" href="#fn:domain">10</a></sup></p>
-<p>In a <strong>right</strong> triangle you don't need that equation at all: sin x = opp / hyp = 340 / 900 directly. The law of sines is for triangles with no right angle, and it comes later.<sup id="fnref:any"><a class="footnote-ref" href="#fn:any">17</a></sup></p>
+<p>When the unknown sits under a fraction bar, <strong>cross-multiply first</strong>, then divide.<sup id="fnref:cross"><a class="footnote-ref" href="#fn:cross">22</a></sup> Line 2 below cross-multiplies, and line 3 divides both sides by 900:</p>
+<p><span class="math display">\begin{aligned}
+\frac{900}{\sin 90^\circ} &amp;= \frac{340}{\sin x} \\[4pt]
+900 \sin x &amp;= 340 \sin 90^\circ \\[4pt]
+\sin x &amp;= \frac{340 \times 1}{900} = 0.3778 \\[4pt]
+x &amp;= \sin^{-1}(0.3778) = \mathbf{22.20^\circ}
+\end{aligned}</span></p>
+<p>The flipped version gives <span class="nobr"><span class="math">\sin x = 900/340 = 2.65</span>.</span> That's above 1, so you know it's wrong before you even press <span class="nobr"><span class="math">\sin^{-1}</span>.</span><sup id="fnref2:domain"><a class="footnote-ref" href="#fn:domain">14</a></sup></p>
+<p>In a <strong>right</strong> triangle you don't need that equation at all: <span class="math">\sin x = \text{opp}/\text{hyp} = 340/900</span> directly. The law of sines is for triangles with no right angle, and it comes later.<sup id="fnref:any"><a class="footnote-ref" href="#fn:any">23</a></sup></p>
 <h2 id="5-calculator-check-10-seconds">5. Calculator check (10 seconds)</h2>
-<p>Before you start, type tan⁻¹(1). It must give <strong>45</strong>. If it shows 0.785…, the calculator is in radians: switch it to DEG.<sup id="fnref:mode"><a class="footnote-ref" href="#fn:mode">18</a></sup> The wrong mode gives wrong answers with no warning.</p>
-<p>Round angles to the hundredth of a degree (<em>arrondir au centième près</em>), like 21.25°.<sup id="fnref:round"><a class="footnote-ref" href="#fn:round">19</a></sup> Schaum's also gives its answers in degrees and minutes, like 25°3′.<sup id="fnref:min"><a class="footnote-ref" href="#fn:min">20</a></sup> Skip the minutes: we use decimal degrees.</p>
+<p>Before you start, type <span class="nobr"><span class="math">\tan^{-1}(1)</span>.</span> It must give <strong>45</strong>. If it shows <span class="nobr"><span class="math">0.785\ldots</span>,</span> the calculator is in radians: switch it to DEG.<sup id="fnref:mode"><a class="footnote-ref" href="#fn:mode">24</a></sup> The wrong mode gives wrong answers with no warning.</p>
+<p>Round angles to the hundredth of a degree (<em>arrondir au centième près</em>), like <span class="nobr"><span class="math">21.25^\circ</span>.</span><sup id="fnref:round"><a class="footnote-ref" href="#fn:round">25</a></sup> Schaum's also gives its answers in degrees and minutes, like <span class="nobr"><span class="math">25^\circ 3'</span>.</span><sup id="fnref:min"><a class="footnote-ref" href="#fn:min">26</a></sup> Skip the minutes: we use decimal degrees.</p>
 <h2 id="6-read-in-the-book-10-min">6. Read in the book (10 min)</h2>
 <p><strong>Schaum's Outline of Trigonometry</strong>, by Moyer and Ayres, 4th edition, in your library. The pages are in the notes.</p>
 <ol>
-<li><strong>Examples 4.17 and 4.18:</strong> an angle from a sine or a cosine on the calculator.<sup id="fnref:r1"><a class="footnote-ref" href="#fn:r1">21</a></sup> Read steps (a) to (c), and skip the minutes in (d) to (g).</li>
-<li><strong>Solved Problems 4.7 and 4.8:</strong> a whole right triangle from two sides.<sup id="fnref:r2"><a class="footnote-ref" href="#fn:r2">22</a></sup> Cover the solution, try it yourself, then compare.</li>
+<li><strong>Examples 4.17 and 4.18:</strong> an angle from a sine or a cosine on the calculator.<sup id="fnref:r1"><a class="footnote-ref" href="#fn:r1">27</a></sup> Read steps (a) to (c), and skip the minutes in (d) to (g).</li>
+<li><strong>Solved Problems 4.7 and 4.8:</strong> a whole right triangle from two sides.<sup id="fnref:r2"><a class="footnote-ref" href="#fn:r2">28</a></sup> Cover the solution, try it yourself, then compare.</li>
 </ol>
 <p>Schaum's names the parts of the triangle like this, and so do the exercises:</p>
 <figure class="fig">
@@ -182,10 +252,10 @@ x = sin⁻¹(0.3778) = <strong>22.20°</strong>
 <text x="292" y="120">a</text>
 <text x="140" y="104" text-anchor="middle">c</text>
 </svg>
-<figcaption>Right angle at C. Side a is opposite angle A, side b is opposite angle B, and c is the hypotenuse.</figcaption>
+<figcaption>Right angle at <span class="nobr"><span class="math">C</span>.</span> Side <span class="math">a</span> is opposite angle <span class="nobr"><span class="math">A</span>,</span> side <span class="math">b</span> is opposite angle <span class="nobr"><span class="math">B</span>,</span> and <span class="math">c</span> is the hypotenuse.</figcaption>
 </figure>
 
-<p>So from angle A, side a is the opposite side and b is the adjacent side: tan A = a / b. From angle B it's the other way round: tan B = b / a, and sin B = b / c.<sup id="fnref:abc"><a class="footnote-ref" href="#fn:abc">23</a></sup></p>
+<p>So from angle <span class="nobr"><span class="math">A</span>,</span> side <span class="math">a</span> is the opposite side and <span class="math">b</span> is the adjacent side: <span class="nobr"><span class="math">\tan A = a/b</span>.</span> From angle <span class="math">B</span> it's the other way round: <span class="nobr"><span class="math">\tan B = b/a</span>,</span> and <span class="nobr"><span class="math">\sin B = b/c</span>.</span><sup id="fnref:abc"><a class="footnote-ref" href="#fn:abc">29</a></sup></p>
 <p>Then go to the <strong>exercises</strong>.</p>
 <h2 id="words-in-french">Words in French</h2>
 <div class="tw"><table>
@@ -221,6 +291,14 @@ x = sin⁻¹(0.3778) = <strong>22.20°</strong>
 <td>rapports trigonométriques</td>
 </tr>
 <tr>
+<td>similar triangles</td>
+<td>triangles semblables</td>
+</tr>
+<tr>
+<td>one-to-one function</td>
+<td>fonction injective</td>
+</tr>
+<tr>
 <td>angle of elevation, of depression</td>
 <td>angle d'élévation, de dépression</td>
 </tr>
@@ -235,73 +313,91 @@ x = sin⁻¹(0.3778) = <strong>22.20°</strong>
 <hr />
 <ol>
 <li id="fn:ik">
-<p>Corke, <em>Robotics, Vision and Control</em> 3e, §7.2 <em>Inverse Kinematics</em>, p. 278 (pdf 301): "given the desired pose of the end effector, what are the required joint coordinates?" The solution on p. 279 (pdf 302) uses cos⁻¹.&#160;<a class="footnote-backref" href="#fnref:ik" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>Corke, <em>Robotics, Vision and Control</em> 3e, §7.2 <em>Inverse Kinematics</em>, p. 278 (pdf 301): "given the desired pose of the end effector, what are the required joint coordinates?" The solution on p. 279 (pdf 302) uses <span class="nobr"><span class="math">\cos^{-1}</span>.</span>&#160;<a class="footnote-backref" href="#fnref:ik" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:def">
-<p>Stewart, <em>Precalculus</em> 7e, §6.4, p. 502 (pdf 529): sin⁻¹ x = y means sin y = x, and the same for cos⁻¹ and tan⁻¹.&#160;<a class="footnote-backref" href="#fnref:def" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p>Stewart, <em>Precalculus</em> 7e, §6.4, p. 502 (pdf 529): <span class="math">\sin^{-1} x = y</span> means <span class="nobr"><span class="math">\sin y = x</span>,</span> and the same for <span class="math">\cos^{-1}</span> and <span class="nobr"><span class="math">\tan^{-1}</span>.</span>&#160;<a class="footnote-backref" href="#fnref:def" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:def" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:arc">
 <p>Stewart, <em>Precalculus</em> 7e, §6.4, p. 502 (pdf 529): "sometimes called arcsine, arccosine, and arctangent".&#160;<a class="footnote-backref" href="#fnref:arc" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:err">
-<p>Washington, <em>Basic Technical Mathematics</em> SI 11e, §4.3, p. 132, the "Common Error" box: sin⁻¹ x ≠ 1 / sin x.&#160;<a class="footnote-backref" href="#fnref:err" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p>Washington, <em>Basic Technical Mathematics</em> SI 11e, §4.3, p. 132, the "Common Error" box: <span class="nobr"><span class="math">\sin^{-1} x \neq 1/\sin x</span>.</span>&#160;<a class="footnote-backref" href="#fnref:err" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:keys">
 <p>Stewart §6.4, p. 503 (pdf 530), Example 2: the INV SIN, SIN⁻¹ or ARC SIN keys. Schaum's <em>Outline of Trigonometry</em> 4e, §4.6, p. 43 (pdf 54), Example 4.17 step (b): "press (inv) key, and press (sin) key".&#160;<a class="footnote-backref" href="#fnref:keys" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
-<li id="fn:proc">
-<p>Washington §4.4, p. 137, <em>Procedure for Solving a Right Triangle</em>: sketch and label, solve, then check that the largest side is opposite the largest angle and the shortest side opposite the smallest.&#160;<a class="footnote-backref" href="#fnref:proc" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:proc" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:proc" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:proc" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:proc" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+<li id="fn:other">
+<p>Schaum's §4.1, p. 39 (pdf 50): the second acute angle is <span class="math">90^\circ</span> minus the first, and the third side comes from Pythagoras.&#160;<a class="footnote-backref" href="#fnref:other" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:other" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:other" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:other" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
-<li id="fn:labels">
-<p>Washington §4.4, p. 136, Learning Tip: which side is adjacent or opposite depends on the angle being considered.&#160;<a class="footnote-backref" href="#fnref:labels" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+<li id="fn:similar">
+<p>Stewart §6.2, p. 482 (pdf 509): any two right triangles with angle <span class="math">\theta</span> are similar, so the ratios are the same whatever the size of the triangle, and depend only on <span class="nobr"><span class="math">\theta</span>.</span> Its Figure 2 shows <span class="nobr"><span class="math">3/5 = 30/50</span>.</span> Washington §4.2, pp. 127–128, and the Learning Tip on p. 128: in similar triangles, the ratio of two sides is the same in both.&#160;<a class="footnote-backref" href="#fnref:similar" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:similar" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:vary">
+<p>Schaum's §7.2, p. 75 (pdf 86): on a circle of radius 1, <span class="math">\sin\theta</span> is the height of the point. As <span class="math">\theta</span> goes from <span class="math">0^\circ</span> to <span class="nobr"><span class="math">90^\circ</span>,</span> <span class="math">\sin\theta</span> increases from 0 to 1, <span class="math">\cos\theta</span> decreases from 1 to 0, and <span class="math">\tan\theta</span> increases from 0 without limit. Stewart §5.3, p. 420 (pdf 447): the same for <span class="math">\sin t</span> on the unit circle, and its Table 2 gives <span class="nobr"><span class="math">\sin(\pi/6) = \sin(5\pi/6) = 1/2</span>,</span> which is <span class="nobr"><span class="math">\sin 30^\circ = \sin 150^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:vary" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:vary" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:vary" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:oneone">
+<p>Stewart §2.8, p. 219 (pdf 246): a one-to-one function never takes the same value twice, and its inverse reverses what it did. p. 220 (pdf 247): every increasing or decreasing function is one-to-one, and the one-to-one functions are exactly the ones that have an inverse.&#160;<a class="footnote-backref" href="#fnref:oneone" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:restrict">
+<p>Stewart §6.4, pp. 501–502 (pdf 528–529): the trig functions aren't one-to-one, so each is restricted to a piece where it is. The table on p. 502 gives <span class="math">\sin^{-1}</span> the range <span class="math">[-\pi/2, \pi/2]</span> (<span class="math">-90^\circ</span> to <span class="nobr"><span class="math">90^\circ</span>),</span> <span class="math">\cos^{-1}</span> the range <span class="math">[0, \pi]</span> (<span class="math">0^\circ</span> to <span class="nobr"><span class="math">180^\circ</span>),</span> and <span class="math">\tan^{-1}</span> every real number as input, with the range <span class="nobr"><span class="math">(-\pi/2, \pi/2)</span>.</span>&#160;<a class="footnote-backref" href="#fnref:restrict" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:restrict" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:cancel">
+<p>Stewart §5.5, p. 440 (pdf 467): the definition of <span class="math">\sin^{-1}</span> and the cancellation property <span class="math">\sin^{-1}(\sin x) = x</span> for <span class="nobr"><span class="math">-\pi/2 \le x \le \pi/2</span>.</span> §2.8, p. 222 (pdf 249): the same property for any inverse, <span class="nobr"><span class="math">f^{-1}(f(x)) = x</span>.</span>&#160;<a class="footnote-backref" href="#fnref:cancel" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:undo">
+<p>Stewart §2.8, p. 220 (pdf 247), Example 3: subtract 4 from both sides of <span class="nobr"><span class="math">3x_1 + 4 = 3x_2 + 4</span>,</span> then divide by 3. p. 222 (pdf 249), the note beside Example 7: an inverse runs the steps backwards, so "add 2, then divide by 3" undoes "multiply by 3, then subtract 2".&#160;<a class="footnote-backref" href="#fnref:undo" title="Jump back to footnote 12 in the text">&#8617;</a></p>
 </li>
 <li id="fn:longest">
-<p>Sterling, <em>Trigonometry Workbook For Dummies</em>, p. 57 (pdf 75): the longest side is the hypotenuse, and it's always opposite the right angle.&#160;<a class="footnote-backref" href="#fnref:longest" title="Jump back to footnote 8 in the text">&#8617;</a></p>
-</li>
-<li id="fn:units">
-<p>Washington §18.1, p. 514: the trig ratios compare quantities of the same kind, so the units cancel. Its Example 2 changes 8 m to 8000 mm before comparing it with 6000 mm.&#160;<a class="footnote-backref" href="#fnref:units" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+<p>Sterling, <em>Trigonometry Workbook For Dummies</em>, p. 57 (pdf 75): the longest side is the hypotenuse, and it's always opposite the right angle.&#160;<a class="footnote-backref" href="#fnref:longest" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:longest" title="Jump back to footnote 13 in the text">&#8617;</a></p>
 </li>
 <li id="fn:domain">
-<p>Stewart §6.4, p. 502 (pdf 529): sin⁻¹ and cos⁻¹ only accept numbers from −1 to 1. p. 503 (pdf 530), Example 2(c): cos⁻¹ 2 is not defined.&#160;<a class="footnote-backref" href="#fnref:domain" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:domain" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:domain" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+<p>Stewart §6.4, p. 502 (pdf 529): <span class="math">\sin^{-1}</span> and <span class="math">\cos^{-1}</span> only accept numbers from <span class="math">-1</span> to <span class="nobr"><span class="math">1</span>.</span> p. 503 (pdf 530), Example 2(c): <span class="math">\cos^{-1} 2</span> is not defined.&#160;<a class="footnote-backref" href="#fnref:domain" title="Jump back to footnote 14 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:domain" title="Jump back to footnote 14 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:domain" title="Jump back to footnote 14 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:domain" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:proc">
+<p>Washington §4.4, p. 137, <em>Procedure for Solving a Right Triangle</em>: sketch and label, solve, then check that the largest side is opposite the largest angle and the shortest side opposite the smallest.&#160;<a class="footnote-backref" href="#fnref:proc" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:proc" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:proc" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:proc" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:proc" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:labels">
+<p>Washington §4.4, p. 136, Learning Tip: which side is adjacent or opposite depends on the angle being considered.&#160;<a class="footnote-backref" href="#fnref:labels" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:units">
+<p>Washington §18.1, p. 514: the trig ratios compare quantities of the same kind, so the units cancel. Its Example 2 changes 8 m to 8000 mm before comparing it with 6000 mm.&#160;<a class="footnote-backref" href="#fnref:units" title="Jump back to footnote 17 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ex1">
-<p>The same method in Schaum's, Solved Problem 4.7, p. 46 (pdf 57): tan A = 43.9 / 24.3, so A = 61.0°. Also Stewart §6.4, p. 504 (pdf 531), Example 5: tan θ = opp / adj, then take tan⁻¹ of both sides.&#160;<a class="footnote-backref" href="#fnref:ex1" title="Jump back to footnote 11 in the text">&#8617;</a></p>
-</li>
-<li id="fn:other">
-<p>Schaum's §4.1, p. 39 (pdf 50): the second acute angle is 90° minus the first, and the third side comes from Pythagoras.&#160;<a class="footnote-backref" href="#fnref:other" title="Jump back to footnote 12 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:other" title="Jump back to footnote 12 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:other" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+<p>The same method in Schaum's, Solved Problem 4.7, p. 46 (pdf 57): <span class="nobr"><span class="math">\tan A = 43.9/24.3</span>,</span> so <span class="nobr"><span class="math">A = 61.0^\circ</span>.</span> Also Stewart §6.4, p. 504 (pdf 531), Example 5: <span class="nobr"><span class="math">\tan\theta = \text{opp}/\text{adj}</span>,</span> then take <span class="math">\tan^{-1}</span> of both sides.&#160;<a class="footnote-backref" href="#fnref:ex1" title="Jump back to footnote 18 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ex2">
-<p>Stewart §6.4, p. 503 (pdf 530), Example 3 (sin θ = 10 / 50, θ = 11.5°) and Example 4, the ladder (sin θ = 6 / 40, θ = 8.6°). Schaum's Solved Problem 4.8, p. 47 (pdf 58): sin B = b / c.&#160;<a class="footnote-backref" href="#fnref:ex2" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+<p>Stewart §6.4, p. 503 (pdf 530), Example 3 (<span class="nobr"><span class="math">\sin\theta = 10/50</span>,</span> <span class="nobr"><span class="math">\theta = 11.5^\circ</span>)</span> and Example 4, the ladder (<span class="nobr"><span class="math">\sin\theta = 6/40</span>,</span> <span class="nobr"><span class="math">\theta = 8.6^\circ</span>).</span> Schaum's Solved Problem 4.8, p. 47 (pdf 58): <span class="nobr"><span class="math">\sin B = b/c</span>.</span>&#160;<a class="footnote-backref" href="#fnref:ex2" title="Jump back to footnote 19 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ex3">
-<p>Washington §4.4, p. 138, Example 5: cos A = 56.82 / 79.55, so A = cos⁻¹(56.82 / 79.55) = 44.42°, and the third side by Pythagoras.&#160;<a class="footnote-backref" href="#fnref:ex3" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+<p>Washington §4.4, p. 138, Example 5: <span class="nobr"><span class="math">\cos A = 56.82/79.55</span>,</span> so <span class="nobr"><span class="math">A = \cos^{-1}(56.82/79.55) = 44.42^\circ</span>,</span> and the third side by Pythagoras.&#160;<a class="footnote-backref" href="#fnref:ex3" title="Jump back to footnote 20 in the text">&#8617;</a></p>
 </li>
 <li id="fn:diag">
-<p>Your Diagnostic 1, items B3 and B8b. The same flip happened in A6a with P = V² / R.&#160;<a class="footnote-backref" href="#fnref:diag" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+<p>Your Diagnostic 1, items B3 and B8b. The same flip happened in A6a with <span class="nobr"><span class="math">P = V^2/R</span>.</span>&#160;<a class="footnote-backref" href="#fnref:diag" title="Jump back to footnote 21 in the text">&#8617;</a></p>
 </li>
 <li id="fn:cross">
-<p>Sterling, <em>Trigonometry Workbook For Dummies</em>, p. 87 (pdf 105), the golf-cart ramp: sin 30° = 40 / x, "cross multiply to get x = 80". Kelley, <em>The Humongous Book of Algebra Problems</em>, Problems 21.1 and 21.2, p. 466 (pdf 478): cross-multiplying a proportion.&#160;<a class="footnote-backref" href="#fnref:cross" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+<p>Sterling, <em>Trigonometry Workbook For Dummies</em>, p. 87 (pdf 105), the golf-cart ramp: <span class="nobr"><span class="math">\sin 30^\circ = 40/x</span>,</span> "cross multiply to get x = 80". Kelley, <em>The Humongous Book of Algebra Problems</em>, Problems 21.1 and 21.2, p. 466 (pdf 478): cross-multiplying a proportion.&#160;<a class="footnote-backref" href="#fnref:cross" title="Jump back to footnote 22 in the text">&#8617;</a></p>
 </li>
 <li id="fn:any">
-<p>Stewart §6.4, p. 504 (pdf 531): sections 6.5 and 6.6 (the laws of sines and cosines) solve "any triangle (not necessarily a right triangle)".&#160;<a class="footnote-backref" href="#fnref:any" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+<p>Stewart §6.4, p. 504 (pdf 531): sections 6.5 and 6.6 (the laws of sines and cosines) solve "any triangle (not necessarily a right triangle)".&#160;<a class="footnote-backref" href="#fnref:any" title="Jump back to footnote 23 in the text">&#8617;</a></p>
 </li>
 <li id="fn:mode">
-<p>Stewart §6.4, p. 503 (pdf 530), Example 1(c): tan⁻¹ 1 = π/4, which is 0.785… in radians. Schaum's §4.6, p. 43 (pdf 54), Example 4.17 step (a): "Put the calculator in degree mode." Stewart p. 501 (pdf 528), Exercise 74: the classic mode mistake.&#160;<a class="footnote-backref" href="#fnref:mode" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+<p>Stewart §6.4, p. 503 (pdf 530), Example 1(c): <span class="nobr"><span class="math">\tan^{-1} 1 = \pi/4</span>,</span> which is <span class="math">0.785\ldots</span> in radians. Schaum's §4.6, p. 43 (pdf 54), Example 4.17 step (a): "Put the calculator in degree mode." Stewart p. 501 (pdf 528), Exercise 74: the classic mode mistake.&#160;<a class="footnote-backref" href="#fnref:mode" title="Jump back to footnote 24 in the text">&#8617;</a></p>
 </li>
 <li id="fn:round">
-<p>Washington §4.3, p. 132, Table 4.1, and Schaum's §4.7, p. 44 (pdf 55): an angle to 0.01° goes with four significant digits in the sides.&#160;<a class="footnote-backref" href="#fnref:round" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+<p>Washington §4.3, p. 132, Table 4.1, and Schaum's §4.7, p. 44 (pdf 55): an angle to 0.01° goes with four significant digits in the sides.&#160;<a class="footnote-backref" href="#fnref:round" title="Jump back to footnote 25 in the text">&#8617;</a></p>
 </li>
 <li id="fn:min">
-<p>Schaum's §4.6, p. 43 (pdf 54), Examples 4.17 and 4.18, steps (d) to (g).&#160;<a class="footnote-backref" href="#fnref:min" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+<p>Schaum's §4.6, p. 43 (pdf 54), Examples 4.17 and 4.18, steps (d) to (g).&#160;<a class="footnote-backref" href="#fnref:min" title="Jump back to footnote 26 in the text">&#8617;</a></p>
 </li>
 <li id="fn:r1">
-<p>Schaum's §4.6, p. 43 (pdf 54).&#160;<a class="footnote-backref" href="#fnref:r1" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+<p>Schaum's §4.6, p. 43 (pdf 54).&#160;<a class="footnote-backref" href="#fnref:r1" title="Jump back to footnote 27 in the text">&#8617;</a></p>
 </li>
 <li id="fn:r2">
-<p>Schaum's, Solved Problems 4.7 and 4.8, pp. 46–47 (pdf 57–58).&#160;<a class="footnote-backref" href="#fnref:r2" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+<p>Schaum's, Solved Problems 4.7 and 4.8, pp. 46–47 (pdf 57–58).&#160;<a class="footnote-backref" href="#fnref:r2" title="Jump back to footnote 28 in the text">&#8617;</a></p>
 </li>
 <li id="fn:abc">
-<p>Washington §4.4, p. 135, Fig. 4.27 and equations (4.2) and (4.3): the same labels, and the six ratios for A and for B. Schaum's Fig. 4.3, p. 46 (pdf 57).&#160;<a class="footnote-backref" href="#fnref:abc" title="Jump back to footnote 23 in the text">&#8617;</a></p>
+<p>Washington §4.4, p. 135, Fig. 4.27 and equations (4.2) and (4.3): the same labels, and the six ratios for A and for B. Schaum's Fig. 4.3, p. 46 (pdf 57).&#160;<a class="footnote-backref" href="#fnref:abc" title="Jump back to footnote 29 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

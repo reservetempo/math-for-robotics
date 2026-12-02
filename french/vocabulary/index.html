@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>French vocabulary and Quebec notation · Math for Robotics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="../../index.html">Math for Robotics</a></header>
@@ -75,18 +92,18 @@
 <td>A bracket turned outward means "not included"</td>
 </tr>
 <tr>
-<td>sin⁻¹ x</td>
-<td>arcsin x</td>
+<td><span class="math">\sin^{-1} x</span></td>
+<td><span class="math">\arcsin x</span></td>
 <td>Both appear</td>
 </tr>
 <tr>
-<td>vector <strong>u</strong>, length |u|</td>
-<td>u⃗ (arrow), norme ‖u⃗‖</td>
+<td>vector <span class="nobr"><span class="math">\mathbf{u}</span>,</span> length <span class="math">|\mathbf{u}|</span></td>
+<td><span class="math">\vec{u}</span> (arrow), norme <span class="math">\lVert \vec{u} \rVert</span></td>
 <td></td>
 </tr>
 <tr>
-<td>u × v</td>
-<td>u⃗ × v⃗ (some sources write u⃗ ∧ v⃗)</td>
+<td><span class="math">\mathbf{u} \times \mathbf{v}</span></td>
+<td><span class="math">\vec{u} \times \vec{v}</span> (some sources write <span class="nobr"><span class="math">\vec{u} \wedge \vec{v}</span>)</span></td>
 <td>produit vectoriel</td>
 </tr>
 </tbody>
@@ -181,7 +198,7 @@
 <h2 id="what-a-french-problem-looks-like">What a French problem looks like</h2>
 <blockquote>
 <p>Un transmetteur de température donne 4 mA à −20 °C et 20 mA à 130 °C, et il est linéaire entre les deux. Quelle température correspond à un courant de 9,6 mA ? Arrondissez au dixième près.</p>
-<p><em>Réponse : 32,5 °C</em> (9,375 °C/mA × 5,6 mA = 52,5 °C au-dessus de −20 °C).</p>
+<p><em>Réponse : 32,5 °C</em> (<span class="math">9{,}375\,^\circ\text{C/mA} \times 5{,}6\,\text{mA} = 52{,}5\,^\circ\text{C}</span> au-dessus de −20 °C).</p>
 </blockquote></article>
 </main>
 <footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>

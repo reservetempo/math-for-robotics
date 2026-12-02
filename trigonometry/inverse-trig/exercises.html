@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Assignment 1 exercises · Math for Robotics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="../../index.html">Math for Robotics</a></header>
@@ -38,19 +55,20 @@
 </tbody>
 </table></div>
 <div class="box">
-<p><strong>Calculator in DEG</strong> (check: tan⁻¹(1) = 45). Units on every answer. Round angles to 0.01°. Why: <a href="index.html#5-calculator-check-10-seconds">lesson §5</a>.</p>
+<p><strong>Calculator in DEG</strong> (check: <span class="nobr"><span class="math">\tan^{-1}(1) = 45</span>).</span> Units on every answer. Round angles to 0.01°. Why: <a href="index.html#5-calculator-check-10-seconds">lesson §5</a>.</p>
 </div>
 <h2 id="warm-up-review">Warm-up: review</h2>
 <p>These two retest a mistake from the diagnostic: flipping the fraction when the unknown is in a denominator.<sup id="fnref:diag"><a class="footnote-ref" href="#fn:diag">1</a></sup> If you're not sure how to start, review <a href="index.html#4-the-upside-down-fraction">lesson §4, the upside-down fraction</a> first.</p>
-<p><strong>W1.</strong> P = V² / R. A heater draws 1500 W on 240 V. Find R.</p>
-<p><strong>W2.</strong> 1200 / sin 90° = 450 / sin x. Find sin x, then x.</p>
+<p><strong>W1.</strong> <span class="nobr"><span class="math">P = V^2/R</span>.</span> A heater draws 1500 W on 240 V. Find <span class="nobr"><span class="math">R</span>.</span></p>
+<p><strong>W2.</strong> Find <span class="nobr"><span class="math">\sin x</span>,</span> then <span class="nobr"><span class="math">x</span>:</span></p>
+<p><span class="math display">\frac{1200}{\sin 90^\circ} = \frac{450}{\sin x}</span></p>
 <h2 id="problems">Problems</h2>
 <p>Problems 1 to 4 are from Schaum's.<sup id="fnref:schaum"><a class="footnote-ref" href="#fn:schaum">2</a></sup> The book prints each answer right after the problem: cover it while you work, check as soon as you finish, and mark it ✓ or ✗. I'll grade 5, 6 and the warm-up from your photo.</p>
-<p>The triangles are named as in <a href="index.html#6-read-in-the-book-10-min">the lesson</a>: right angle at C, side a opposite angle A, side b opposite angle B, and c the hypotenuse. Draw a sketch for each one.</p>
-<p><strong>1.</strong> Find the acute angle A.<sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">3</a></sup>
-&nbsp; a) sin A = 0.3510 &nbsp; b) cos A = 0.7120 &nbsp; c) tan A = 0.5200</p>
-<p><strong>2.</strong> a = 25.4 and b = 38.2. Find A, B and c.<sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">4</a></sup></p>
-<p><strong>3.</strong> b = 672.9 and c = 888.1. Find A, B and a.<sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">5</a></sup></p>
+<p>The triangles are named as in <a href="index.html#6-read-in-the-book-10-min">the lesson</a>: right angle at <span class="nobr"><span class="math">C</span>,</span> side <span class="math">a</span> opposite angle <span class="nobr"><span class="math">A</span>,</span> side <span class="math">b</span> opposite angle <span class="nobr"><span class="math">B</span>,</span> and <span class="math">c</span> the hypotenuse. Draw a sketch for each one.</p>
+<p><strong>1.</strong> Find the acute angle <span class="nobr"><span class="math">A</span>.</span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">3</a></sup>
+&nbsp; a) <span class="math">\sin A = 0.3510</span> &nbsp; b) <span class="math">\cos A = 0.7120</span> &nbsp; c) <span class="math">\tan A = 0.5200</span></p>
+<p><strong>2.</strong> <span class="math">a = 25.4</span> and <span class="nobr"><span class="math">b = 38.2</span>.</span> Find <span class="nobr"><span class="math">A</span>,</span> <span class="math">B</span> and <span class="nobr"><span class="math">c</span>.</span><sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">4</a></sup></p>
+<p><strong>3.</strong> <span class="math">b = 672.9</span> and <span class="nobr"><span class="math">c = 888.1</span>.</span> Find <span class="nobr"><span class="math">A</span>,</span> <span class="math">B</span> and <span class="nobr"><span class="math">a</span>.</span><sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">5</a></sup></p>
 <p><strong>4.</strong> A rectangle is 48 cm long and 34 cm wide. What angle does its diagonal make with the longer side?<sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">6</a></sup></p>
 <p><strong>5.</strong> A ramp rises 220 mm over a horizontal run of 1.5 m. What angle does it make with the floor?</p>
 <p><strong>6.</strong> A robot link is 650 mm long from its joint to its tip. The tip is 480 mm out horizontally from the joint. What angle does the link make with the horizontal?</p>
@@ -61,7 +79,7 @@
 <hr />
 <ol>
 <li id="fn:diag">
-<p>Your Diagnostic 1: W1 retests A6a (R = P / V² instead of V² / P), and W2 retests B3 and B8b (a sine above 1).&#160;<a class="footnote-backref" href="#fnref:diag" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>Your Diagnostic 1: W1 retests A6a (<span class="math">R = P/V^2</span> instead of <span class="nobr"><span class="math">V^2/P</span>),</span> and W2 retests B3 and B8b (a sine above 1).&#160;<a class="footnote-backref" href="#fnref:diag" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:schaum">
 <p>Moyer and Ayres, <em>Schaum's Outline of Trigonometry</em>, 4th ed., chapter 4, Supplementary Problems, pp. 51–52 (pdf 62–63).&#160;<a class="footnote-backref" href="#fnref:schaum" title="Jump back to footnote 2 in the text">&#8617;</a></p>

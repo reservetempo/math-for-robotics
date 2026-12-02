@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostic 1 · Math for Robotics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="../../index.html">Math for Robotics</a></header>
@@ -27,33 +44,34 @@
 <hr />
 <h2 id="part-a-numbers-and-algebra-about-35-min">Part A: Numbers and algebra (about 35 min)</h2>
 <p><strong>A1</strong> (no calc) Compute and simplify.
-  a) 3/4 + 5/6  b) (2/3) ÷ (4/9)  c) 5/8 − (1/3)(3/4)</p>
+  a) <span class="math">\frac{3}{4} + \frac{5}{6}</span>  b) <span class="math">\frac{2}{3} \div \frac{4}{9}</span>  c) <span class="math">\frac{5}{8} - \frac{1}{3} \cdot \frac{3}{4}</span></p>
 <p><strong>A2</strong> (no calc) Simplify.
-  a) x³ · x⁵ / x²  b) (2a²b)³  c) 10⁻³ × 10⁵</p>
+  a) <span class="math">\dfrac{x^3 \cdot x^5}{x^2}</span>  b) <span class="math">(2a^2 b)^3</span>  c) <span class="math">10^{-3} \times 10^5</span></p>
 <p><strong>A3</strong> Write each one in scientific notation and with an SI prefix (µ, m, k, M).
   a) 0.00047 A  b) 2 200 Ω  c) 0.0000047 F</p>
 <p><strong>A4</strong> a) A conveyor moves at 0.35 m/s. What is that in mm/min?
   b) Convert 12 inches to mm (1 in = 25.4 mm).</p>
 <p><strong>A5</strong> Solve for x.
-  a) 3(x − 4) = 2x + 5  b) x/4 − 2 = (x + 1)/3</p>
+  a) <span class="math">3(x - 4) = 2x + 5</span>  b) <span class="math">\dfrac{x}{4} - 2 = \dfrac{x + 1}{3}</span></p>
 <p><strong>A6</strong> Rearrange.
-  a) P = V²/R: solve for R, then solve for V.
-  b) v = ωr: solve for ω.</p>
+  a) <span class="nobr"><span class="math">P = V^2/R</span>:</span> solve for <span class="nobr"><span class="math">R</span>,</span> then solve for <span class="nobr"><span class="math">V</span>.</span>
+  b) <span class="nobr"><span class="math">v = \omega r</span>:</span> solve for <span class="nobr"><span class="math">\omega</span>.</span></p>
 <p><strong>A7</strong> A 1750 rpm motor drives a 25:1 reduction gearbox.
   a) What is the output shaft speed?
   b) The output shaft must turn exactly 90°. How many degrees does the motor shaft turn?</p>
 <p><strong>A8</strong> A pressure transmitter outputs 4 mA at 0 kPa and 20 mA at 250 kPa, and is linear in between.
   a) How many kPa per mA?
-  b) Write P as a function of the current I.
+  b) Write <span class="math">P</span> as a function of the current <span class="nobr"><span class="math">I</span>.</span>
   c) What pressure corresponds to 13.6 mA?
   d) What current would you read at 100 kPa?</p>
-<p><strong>A9</strong> A line passes through (2, 5) and (6, −3).
-  a) Find its slope.  b) Find its equation in the form y = mx + b.  c) Where does it cross the x-axis?</p>
-<p><strong>A10</strong> Solve the system.  2x + 3y = 12,  x − y = 1</p>
+<p><strong>A9</strong> A line passes through <span class="math">(2, 5)</span> and <span class="nobr"><span class="math">(6, -3)</span>.</span>
+  a) Find its slope.  b) Find its equation in the form <span class="nobr"><span class="math">y = mx + b</span>.</span>  c) Where does it cross the <span class="math">x</span>-axis?</p>
+<p><strong>A10</strong> Solve the system.</p>
+<p><span class="math display">\begin{cases} 2x + 3y = 12 \\ x - y = 1 \end{cases}</span></p>
 <p><strong>A11</strong> Solve.
-  a) (no calc) x² − 5x + 6 = 0  b) 2x² + 3x − 4 = 0 (2 decimals)</p>
+  a) (no calc) <span class="math">x^2 - 5x + 6 = 0</span>  b) <span class="math">2x^2 + 3x - 4 = 0</span> (2 decimals)</p>
 <p><strong>A12</strong> (no calc) Number systems.
-  a) Write 13 in binary.  b) Convert 1011 0110₂ to decimal and to hexadecimal.  c) Convert 3F₁₆ to decimal.</p>
+  a) Write 13 in binary.  b) Convert <span class="math">1011\,0110_2</span> to decimal and to hexadecimal.  c) Convert <span class="math">3\mathrm{F}_{16}</span> to decimal.</p>
 <p><strong>A13</strong> a) Resistors of 100 Ω and 200 Ω are in series across 24 V. What is the current?
   b) The same two resistors in parallel: what is the equivalent resistance?
   c) A 48 Ω heater on 12 V: what power does it draw?</p>
@@ -63,44 +81,43 @@
   a) The legs are 6 and 8. Find the hypotenuse.  b) One leg is 5 and the hypotenuse is 13. Find the other leg.</p>
 <p><strong>B2</strong> A right triangle has a hypotenuse of 200 mm and one angle of 35°. Find the side opposite the 35° angle and the side adjacent to it.</p>
 <p><strong>B3</strong> A ramp rises 150 mm over a horizontal run of 800 mm. What angle does it make with the horizontal?</p>
-<p><strong>B4</strong> a) (no calc) Convert 45° and 120° to radians, as exact multiples of π.
-  b) Convert 2.5 rad to degrees.</p>
+<p><strong>B4</strong> a) (no calc) Convert <span class="math">45^\circ</span> and <span class="math">120^\circ</span> to radians, as exact multiples of <span class="nobr"><span class="math">\pi</span>.</span>
+  b) Convert <span class="math">2.5\,\text{rad}</span> to degrees.</p>
 <p><strong>B5</strong> A robot arm is 600 mm long, measured from the joint to the tool.
   a) The joint rotates 40°. How far does the tool travel along its arc?
   b) The joint turns at 30 rpm. What is that in rad/s?
   c) At 30 rpm, how fast is the tool moving, in m/s?</p>
 <p><strong>B6</strong> (no calc) Give the exact values.
-  sin 30°, cos 60°, tan 45°, cos 180°, sin 270°</p>
-<p><strong>B7</strong> a) Find sin 150°, cos 150° and cos 225°.
-  b) cos θ = −0.5 and sin θ &gt; 0, with 0° ≤ θ &lt; 360°. Find θ.</p>
-<p><strong>B8</strong> a) A point is at distance r = 500 mm from the origin, at angle θ = 130° from the +x axis. Find its (x, y) coordinates.
-  b) A point is at (−300, −400). Find its distance r from the origin and its angle θ from the +x axis, with 0° ≤ θ &lt; 360°.</p>
+  <span class="nobr"><span class="math">\sin 30^\circ</span>,</span> <span class="nobr"><span class="math">\cos 60^\circ</span>,</span> <span class="nobr"><span class="math">\tan 45^\circ</span>,</span> <span class="nobr"><span class="math">\cos 180^\circ</span>,</span> <span class="math">\sin 270^\circ</span></p>
+<p><strong>B7</strong> a) Find <span class="nobr"><span class="math">\sin 150^\circ</span>,</span> <span class="math">\cos 150^\circ</span> and <span class="nobr"><span class="math">\cos 225^\circ</span>.</span>
+  b) <span class="math">\cos\theta = -0.5</span> and <span class="nobr"><span class="math">\sin\theta &gt; 0</span>,</span> with <span class="nobr"><span class="math">0^\circ \le \theta &lt; 360^\circ</span>.</span> Find <span class="nobr"><span class="math">\theta</span>.</span></p>
+<p><strong>B8</strong> a) A point is at distance <span class="math">r = 500\,\text{mm}</span> from the origin, at angle <span class="math">\theta = 130^\circ</span> from the <span class="math">+x</span> axis. Find its <span class="math">(x, y)</span> coordinates.
+  b) A point is at <span class="nobr"><span class="math">(-300, -400)</span>.</span> Find its distance <span class="math">r</span> from the origin and its angle <span class="math">\theta</span> from the <span class="math">+x</span> axis, with <span class="nobr"><span class="math">0^\circ \le \theta &lt; 360^\circ</span>.</span></p>
 <p><strong>B9</strong> Two sides of a triangle are 400 mm and 300 mm, and the angle between them is 120°. Find the third side.</p>
-<p><strong>B10</strong> A triangle has sides a = 7, b = 5 and c = 6. Find the angle opposite side a.</p>
-<p><strong>B11</strong> An AC voltage is v(t) = 170 sin(377t + 30°) V, with t in seconds.
+<p><strong>B10</strong> A triangle has sides <span class="nobr"><span class="math">a = 7</span>,</span> <span class="math">b = 5</span> and <span class="nobr"><span class="math">c = 6</span>.</span> Find the angle opposite side <span class="nobr"><span class="math">a</span>.</span></p>
+<p><strong>B11</strong> An AC voltage is <span class="nobr"><span class="math">v(t) = 170 \sin(377t + 30^\circ)\,\text{V}</span>,</span> with <span class="math">t</span> in seconds.
   Find its amplitude, its frequency in Hz, its period, and its RMS value.</p>
-<p><strong>B12</strong> (no calc) sin θ = 0.6 and θ is between 0° and 90°. Find cos θ and tan θ without finding θ.</p>
+<p><strong>B12</strong> (no calc) <span class="math">\sin\theta = 0.6</span> and <span class="math">\theta</span> is between <span class="math">0^\circ</span> and <span class="nobr"><span class="math">90^\circ</span>.</span> Find <span class="math">\cos\theta</span> and <span class="math">\tan\theta</span> without finding <span class="nobr"><span class="math">\theta</span>.</span></p>
 <hr />
 <h2 id="part-c-vectors-matrices-and-robot-geometry-about-30-min-mostly-new">Part C: Vectors, matrices and robot geometry (about 30 min, mostly new)</h2>
-<p><strong>C1</strong> u = (3, −2) and v = (−1, 4). Find u + v, 2u − v, and |u| (the length of u).</p>
+<p><strong>C1</strong> <span class="math">\mathbf{u} = (3, -2)</span> and <span class="nobr"><span class="math">\mathbf{v} = (-1, 4)</span>.</span> Find <span class="nobr"><span class="math">\mathbf{u} + \mathbf{v}</span>,</span> <span class="nobr"><span class="math">2\mathbf{u} - \mathbf{v}</span>,</span> and <span class="math">|\mathbf{u}|</span> (the length of <span class="nobr"><span class="math">\mathbf{u}</span>).</span></p>
 <p><strong>C2</strong> A force of 50 N acts at 30° above the horizontal. Find its horizontal and vertical components.</p>
-<p><strong>C3</strong> u = (1, 2, 2) and v = (2, 0, −1). Find the dot product u · v and the angle between u and v.</p>
-<p><strong>C4</strong> Find the cross products.  a) (1, 0, 0) × (0, 1, 0)  b) (2, 1, 0) × (0, 1, 3)</p>
+<p><strong>C3</strong> <span class="math">\mathbf{u} = (1, 2, 2)</span> and <span class="nobr"><span class="math">\mathbf{v} = (2, 0, -1)</span>.</span> Find the dot product <span class="math">\mathbf{u} \cdot \mathbf{v}</span> and the angle between <span class="math">\mathbf{u}</span> and <span class="nobr"><span class="math">\mathbf{v}</span>.</span></p>
+<p><strong>C4</strong> Find the cross products.  a) <span class="math">(1, 0, 0) \times (0, 1, 0)</span>  b) <span class="math">(2, 1, 0) \times (0, 1, 3)</span></p>
 <p><strong>C5</strong> (no calc) Multiply.</p>
-<pre><code>a)  | 1  2 |   | 0  1 |          b)  | 2  0 |   |  1 |
-    | 3  4 | × | 1  0 |              | 1  3 | × | −1 |
-</code></pre>
+<p>a) <span class="math">\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}</span> &nbsp;&nbsp; b) <span class="math">\begin{bmatrix} 2 &amp; 0 \\ 1 &amp; 3 \end{bmatrix} \begin{bmatrix} 1 \\ -1 \end{bmatrix}</span></p>
 <p><strong>C6</strong> Rotate each point counterclockwise about the origin.
-  a) (no calc) (100, 0) by 90°.
-  b) (3, 4) by 30°, using</p>
-<pre><code>x' = x cos θ − y sin θ
-y' = x sin θ + y cos θ
-</code></pre>
-<p><strong>C7</strong> A robot's user frame has its origin at (500, 200) mm in the robot's base frame.
-  a) The user frame's axes point the same way as the base frame's axes. A point P is at (50, 80) in the user frame. Where is P in the base frame?
-  b) Now the user frame is rotated 90° counterclockwise relative to the base frame, with the same origin. Where is P, still (50, 80) in the user frame, in the base frame?</p>
-<p><strong>C8</strong> A planar 2-link arm has link lengths L1 = 400 mm and L2 = 300 mm. Joint 1 is at θ1 = 30° from the base x-axis. Joint 2 is at θ2 = 45°, measured relative to link 1. Find the (x, y) position of the end of link 2.</p>
-<p><strong>C9</strong> The same arm must reach the point (500, 300). Find the elbow angle θ2. If you can, find θ1 too.</p>
+  a) (no calc) <span class="math">(100, 0)</span> by <span class="nobr"><span class="math">90^\circ</span>.</span>
+  b) <span class="math">(3, 4)</span> by <span class="nobr"><span class="math">30^\circ</span>,</span> using</p>
+<p><span class="math display">\begin{aligned}
+x' &amp;= x \cos\theta - y \sin\theta \\
+y' &amp;= x \sin\theta + y \cos\theta
+\end{aligned}</span></p>
+<p><strong>C7</strong> A robot's user frame has its origin at <span class="math">(500, 200)</span> mm in the robot's base frame.
+  a) The user frame's axes point the same way as the base frame's axes. A point <span class="math">P</span> is at <span class="math">(50, 80)</span> in the user frame. Where is <span class="math">P</span> in the base frame?
+  b) Now the user frame is rotated 90° counterclockwise relative to the base frame, with the same origin. Where is <span class="nobr"><span class="math">P</span>,</span> still <span class="math">(50, 80)</span> in the user frame, in the base frame?</p>
+<p><strong>C8</strong> A planar 2-link arm has link lengths <span class="math">L_1 = 400\,\text{mm}</span> and <span class="nobr"><span class="math">L_2 = 300\,\text{mm}</span>.</span> Joint 1 is at <span class="math">\theta_1 = 30^\circ</span> from the base <span class="math">x</span>-axis. Joint 2 is at <span class="nobr"><span class="math">\theta_2 = 45^\circ</span>,</span> measured relative to link 1. Find the <span class="math">(x, y)</span> position of the end of link 2.</p>
+<p><strong>C9</strong> The same arm must reach the point <span class="nobr"><span class="math">(500, 300)</span>.</span> Find the elbow angle <span class="nobr"><span class="math">\theta_2</span>.</span> If you can, find <span class="math">\theta_1</span> too.</p>
 <p><strong>C10</strong> For each term, rate yourself: 0 = never heard of it, 1 = heard of it, 2 = could explain it, 3 = could use it in a calculation.
   homogeneous transformation matrix · rotation matrix · Euler angles / roll-pitch-yaw · quaternion · forward kinematics · inverse kinematics · Denavit-Hartenberg parameters · tool frame / TCP · user frame (work object)</p></article>
 </main>
