@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angles from sides · Math for Robotics</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">Math for Robotics</a></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../trigonometry/index.html">Trigonometry</a> › Angles from sides</nav>
+<p class="kind">Lesson</p><h1>Angles from sides</h1><p class="meta">Assignment 1 · Thu 3 Dec 2026 · Skills T3, AL2</p><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav><article><p>You can already find a <strong>side</strong> when you know an angle: that's SOH-CAH-TOA. This lesson runs it backwards. Two sides go in, and the angle comes out. A robot controller does this all the time: it knows where the tool has to be, and it works out the joint angle that gets it there.</p>
+<h2>1. The idea</h2>
+<p>sin, cos and tan take an angle and give a ratio of two sides. Each one has an <strong>inverse</strong> (<em>fonction réciproque</em>) that takes the ratio and gives the angle back.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>You know</th>
+<th>Write</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opposite and hypotenuse</td>
+<td>sin θ = opp / hyp</td>
+<td>θ = sin⁻¹(opp / hyp)</td>
+</tr>
+<tr>
+<td>adjacent and hypotenuse</td>
+<td>cos θ = adj / hyp</td>
+<td>θ = cos⁻¹(adj / hyp)</td>
+</tr>
+<tr>
+<td>opposite and adjacent</td>
+<td>tan θ = opp / adj</td>
+<td>θ = tan⁻¹(opp / adj)</td>
+</tr>
+</tbody>
+</table></div>
+<p>In French they're called arcsin, arccos and arctan. They're the same thing.</p>
+<p>sin⁻¹ does <strong>not</strong> mean 1 / sin. Read it as "the angle whose sine is". On most calculators it's <kbd>SHIFT</kbd> (or <kbd>2nd</kbd>), then <kbd>sin</kbd>.</p>
+<h2>2. The method</h2>
+<ol>
+<li><strong>Sketch</strong> the triangle and mark the angle you want. Label the two sides you know <strong>as seen from that angle</strong>: the opposite side (<em>côté opposé</em>) faces it, the adjacent side (<em>côté adjacent</em>) touches it, and the hypotenuse (<em>hypoténuse</em>) faces the right angle. The hypotenuse is always the longest side.</li>
+<li><strong>Pick the ratio</strong> that uses exactly those two sides (the table above).</li>
+<li><strong>Write it with the angle on the left:</strong> tan θ = 350 mm / 900 mm. Put both sides in the same unit, so the units cancel.</li>
+<li><strong>Press the inverse key:</strong> θ = tan⁻¹(0.3889) = 21.25°.</li>
+<li><strong>Check:</strong><ul>
+<li>The angle is between 0° and 90°.</li>
+<li>The longer leg is opposite the larger angle. If opposite &lt; adjacent, then θ &lt; 45°.</li>
+<li>A sine or a cosine is never above 1. If your fraction is bigger than 1, it's upside down, or the side you called the hypotenuse isn't the longest one.</li>
+</ul>
+</li>
+</ol>
+<h2>3. Three worked examples</h2>
+<h3>Example 1: tan, when you know both legs</h3>
+<p>A gripper must reach a part 900 mm out and 350 mm up from the joint. At what angle above the horizontal must the link point?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 200" role="img" aria-label="Right triangle with the angle theta at the joint, 900 mm along the bottom and 350 mm up the right side">
+<path class="k" d="M30 165 L280 165"/>
+<path class="k" d="M280 165 L280 65"/>
+<path class="u" d="M30 165 L280 65"/>
+<path class="l" d="M266 165 L266 151 L280 151"/>
+<path class="l" d="M70 165 A40 40 0 0 0 67.14 150.14"/>
+<text x="76" y="161">θ</text>
+<text class="a" x="160" y="190" text-anchor="middle">900 mm (adjacent)</text>
+<text class="s" x="290" y="108">opposite</text>
+<text class="a" x="290" y="127">350 mm</text>
+<text class="s" x="148" y="104" text-anchor="middle" transform="rotate(-21.8 148 104)">hypotenuse (not needed)</text>
+<text class="s" x="30" y="190" text-anchor="middle">joint</text>
+<text class="s" x="280" y="55" text-anchor="middle">part</text>
+</svg>
+<figcaption>The two legs are known (solid lines), so the ratio is tan.</figcaption>
+</figure>
+
+<div class="work">
+tan θ = opp / adj = 350 mm / 900 mm = 0.3889<br>
+θ = tan⁻¹(0.3889) = <strong>21.25°</strong>
+</div>
+
+<p>Check: 350 &lt; 900, so θ should be under 45° ✓. The other acute angle is 90° − 21.25° = 68.75°. To reach the part, the link would have to be √(900² + 350²) = 965.7 mm long.</p>
+<h3>Example 2: sin, when you know the hypotenuse and the opposite side</h3>
+<p>A 750 mm link is raised until its tip is 520 mm above the joint. What angle does it make with the horizontal?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 200" role="img" aria-label="Right triangle: the 750 mm link is the hypotenuse, 520 mm up the right side, angle theta at the joint">
+<path class="u" d="M30 165 L280 165"/>
+<path class="k" d="M280 165 L280 65"/>
+<path class="k" d="M30 165 L280 65"/>
+<path class="l" d="M266 165 L266 151 L280 151"/>
+<path class="l" d="M70 165 A40 40 0 0 0 67.14 150.14"/>
+<text x="76" y="161">θ</text>
+<text class="s" x="160" y="190" text-anchor="middle">adjacent (not needed)</text>
+<text class="s" x="290" y="108">opposite</text>
+<text class="a" x="290" y="127">520 mm</text>
+<text class="a" x="148" y="104" text-anchor="middle" transform="rotate(-21.8 148 104)">750 mm link (hypotenuse)</text>
+<text class="s" x="30" y="190" text-anchor="middle">joint</text>
+<text class="s" x="280" y="55" text-anchor="middle">tip</text>
+</svg>
+<figcaption>The link is the hypotenuse, and the height is opposite θ, so the ratio is sin.</figcaption>
+</figure>
+
+<div class="work">
+sin θ = opp / hyp = 520 mm / 750 mm = 0.6933<br>
+θ = sin⁻¹(0.6933) = <strong>43.89°</strong>
+</div>
+
+<p>Check: the ratio is below 1 ✓. The tip is √(750² − 520²) = 540.5 mm out horizontally. Since 520 is a little less than 540.5, θ should be a little under 45° ✓.</p>
+<h3>Example 3: cos, when you know the hypotenuse and the adjacent side</h3>
+<p>An inclined conveyor section is 3.2 m long and covers 3.05 m of floor. What angle does it make with the floor?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 200" role="img" aria-label="Right triangle: the 3.2 m belt is the hypotenuse, 3.05 m of floor along the bottom, angle theta at the floor">
+<path class="k" d="M30 165 L280 165"/>
+<path class="u" d="M280 165 L280 65"/>
+<path class="k" d="M30 165 L280 65"/>
+<path class="l" d="M266 165 L266 151 L280 151"/>
+<path class="l" d="M70 165 A40 40 0 0 0 67.14 150.14"/>
+<text x="76" y="161">θ</text>
+<text class="a" x="160" y="190" text-anchor="middle">3.05 m of floor (adjacent)</text>
+<text class="s" x="290" y="108">opposite</text>
+<text class="s" x="290" y="127">not needed</text>
+<text class="a" x="148" y="104" text-anchor="middle" transform="rotate(-21.8 148 104)">3.2 m belt (hypotenuse)</text>
+</svg>
+<figcaption>The belt is the hypotenuse, and the floor touches θ, so the ratio is cos. (The drawing isn't to scale.)</figcaption>
+</figure>
+
+<div class="work">
+cos θ = adj / hyp = 3.05 m / 3.2 m = 0.9531<br>
+θ = cos⁻¹(0.9531) = <strong>17.61°</strong>
+</div>
+
+<p>Check: a cosine close to 1 means a small angle, since cos 0° = 1 ✓. The belt climbs √(3.2² − 3.05²) = 0.968 m.</p>
+<h2>4. The upside-down fraction</h2>
+<div class="box warn">
+<p><strong>Watch for this one.</strong> It came up twice on the diagnostic. 813.94 / sin 90° = 800 / sin B was rearranged into sin B = 813.94 / 800 = 1.017. A sine above 1 is impossible, so a number like that is your alarm: the fraction got flipped.</p>
+</div>
+<p>When the unknown sits under a fraction bar, <strong>cross-multiply first</strong>, then divide:</p>
+<div class="work">
+900 / sin 90° = 340 / sin x<br>
+900 · sin x = 340 · sin 90° &nbsp; (cross-multiply)<br>
+sin x = 340 × 1 / 900 = 0.3778 &nbsp; (divide both sides by 900)<br>
+x = sin⁻¹(0.3778) = <strong>22.20°</strong>
+</div>
+
+<p>The flipped version gives sin x = 900 / 340 = 2.65. That's above 1, so you know it's wrong before you even press sin⁻¹.</p>
+<p>In a <strong>right</strong> triangle you don't need that equation at all: sin x = opp / hyp = 340 / 900 directly. The law of sines is for triangles with no right angle, and it comes later.</p>
+<h2>5. Calculator check (10 seconds)</h2>
+<p>Before you start, type tan⁻¹(1). It must give <strong>45</strong>. If it shows 0.785…, the calculator is in radians: switch it to DEG. The wrong mode gives wrong answers with no warning.</p>
+<p>Round angles to the hundredth of a degree (<em>arrondir au centième près</em>), like 21.25°. Schaum's also gives answers in degrees and minutes (25°3′). Skip the minutes: robot controllers use decimal degrees.</p>
+<h2>6. Read in the book (10 min)</h2>
+<p><strong>Schaum's Outline of Trigonometry</strong>, by Moyer and Ayres, 4th edition. The pages are in the PDF I sent you, because book pages can't go on a public site.</p>
+<ol>
+<li><strong>§4.6, p. 43:</strong> Examples 4.17 and 4.18, an angle from a sine or a cosine on the calculator. Read steps (a) to (c), and skip the minutes in (d) to (g).</li>
+<li><strong>Solved Problems 4.7 and 4.8, pp. 46–47:</strong> a whole right triangle from two sides. Cover the solution, try it yourself, then compare.</li>
+</ol>
+<p>Schaum's names the parts of the triangle like this, and so do the exercises:</p>
+<figure class="fig">
+<svg viewBox="0 0 380 200" role="img" aria-label="Schaum's labels: right angle at C, side a opposite angle A, side b opposite angle B, hypotenuse c">
+<path class="l" d="M30 165 L280 165 L280 65 Z"/>
+<path class="l" d="M266 165 L266 151 L280 151"/>
+<path class="l" d="M70 165 A40 40 0 0 0 67.14 150.14"/>
+<path class="l" d="M280 95 A30 30 0 0 1 252.15 76.14"/>
+<text class="a" x="14" y="172">A</text>
+<text class="a" x="288" y="182">C</text>
+<text class="a" x="288" y="62">B</text>
+<text x="160" y="188" text-anchor="middle">b</text>
+<text x="292" y="120">a</text>
+<text x="140" y="104" text-anchor="middle">c</text>
+</svg>
+<figcaption>Right angle at C. Side a is opposite angle A, side b is opposite angle B, and c is the hypotenuse.</figcaption>
+</figure>
+
+<p>So from angle A, side a is the opposite side and b is the adjacent side: tan A = a / b. From angle B it's the other way round: tan B = b / a, and sin B = b / c.</p>
+<p>Then go to the <strong>exercises</strong>.</p>
+<h2>Words in French</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Français</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inverse function</td>
+<td>fonction réciproque</td>
+</tr>
+<tr>
+<td>inverse sine, cosine, tangent</td>
+<td>arcsin, arccos, arctan</td>
+</tr>
+<tr>
+<td>hypotenuse</td>
+<td>hypoténuse</td>
+</tr>
+<tr>
+<td>opposite side, adjacent side</td>
+<td>côté opposé, côté adjacent</td>
+</tr>
+<tr>
+<td>trig ratios</td>
+<td>rapports trigonométriques</td>
+</tr>
+<tr>
+<td>angle of elevation, of depression</td>
+<td>angle d'élévation, de dépression</td>
+</tr>
+<tr>
+<td>round to the nearest hundredth</td>
+<td>arrondir au centième près</td>
+</tr>
+</tbody>
+</table></div></article><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>
