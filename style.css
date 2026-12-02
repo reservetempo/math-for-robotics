@@ -81,7 +81,16 @@ article + .tabs { margin-top: 28px; }
 .box.try { border-left-color: var(--good); }
 .box > :first-child { margin-top: .5em; }
 .box.french { border-left-color: var(--fr); background: var(--fr-soft); }
-.ref { font-size: .84rem; line-height: 1.45; color: var(--muted); border-left: 2px solid var(--line); padding-left: 10px; margin: 8px 0 14px; }
+/* sources: numbered footnotes, listed under "Sources" at the end */
+sup { line-height: 0; }
+a.footnote-ref { font-size: .75em; font-weight: 650; text-decoration: none; padding: 0 2px; }
+.footnote { font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.footnote hr { display: none; }
+.footnote ol { padding-left: 1.7em; margin: 0 0 14px; }
+.footnote li { margin: .55em 0; padding: 2px 4px; }
+.footnote li:target { background: var(--accent-soft); border-radius: 6px; color: var(--fg); }
+.footnote-backref { text-decoration: none; margin-left: 4px; }
+[id] { scroll-margin-top: 14px; }
 .work { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.05rem; line-height: 1.7; padding-left: 10px; }
 .fr { font-style: italic; color: var(--muted); }
 
