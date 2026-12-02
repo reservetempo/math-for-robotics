@@ -11,6 +11,7 @@
 <main class="wrap">
 <nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../trigonometry/index.html">Trigonometry</a> › Angles from sides</nav>
 <p class="kind">Lesson</p><h1>Angles from sides</h1><p class="meta">Assignment 1 · Thu 3 Dec 2026 · Skills T3, AL2</p><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav><article><p>You can already find a <strong>side</strong> when you know an angle: that's SOH-CAH-TOA. This lesson runs it backwards. Two sides go in, and the angle comes out. A robot controller does this all the time: it knows where the tool has to be, and it works out the joint angle that gets it there.</p>
+<p class="ref">Source: Corke, <em>Robotics, Vision and Control</em> 3e, §7.2 <em>Inverse Kinematics</em>, p. 278 (pdf 301): "given the desired pose of the end effector, what are the required joint coordinates?" The solution on p. 279 uses cos⁻¹.</p>
 <h2>1. The idea</h2>
 <p>sin, cos and tan take an angle and give a ratio of two sides. Each one has an <strong>inverse</strong> (<em>fonction réciproque</em>) that takes the ratio and gives the angle back.</p>
 <div class="tw"><table>
@@ -41,6 +42,7 @@
 </table></div>
 <p>In French they're called arcsin, arccos and arctan. They're the same thing.</p>
 <p>sin⁻¹ does <strong>not</strong> mean 1 / sin. Read it as "the angle whose sine is". On most calculators it's <kbd>SHIFT</kbd> (or <kbd>2nd</kbd>), then <kbd>sin</kbd>.</p>
+<p class="ref">Sources: Stewart, <em>Precalculus</em> 7e, §6.4, p. 502 (pdf 529): the definition (sin⁻¹ x = y means sin y = x) and the names arcsine, arccosine, arctangent. Washington, <em>Basic Technical Mathematics</em> SI 11e, §4.3, p. 132: the "Common Error" box, sin⁻¹ x ≠ 1 / sin x. Stewart p. 503 (pdf 530), Example 2: the INV, SIN⁻¹ and ARC SIN keys.</p>
 <h2>2. The method</h2>
 <ol>
 <li><strong>Sketch</strong> the triangle and mark the angle you want. Label the two sides you know <strong>as seen from that angle</strong>: the opposite side (<em>côté opposé</em>) faces it, the adjacent side (<em>côté adjacent</em>) touches it, and the hypotenuse (<em>hypoténuse</em>) faces the right angle. The hypotenuse is always the longest side.</li>
@@ -54,6 +56,7 @@
 </ul>
 </li>
 </ol>
+<p class="ref">Sources: Washington §4.4, p. 137, <em>Procedure for Solving a Right Triangle</em>: sketch, solve, then check that the largest side is opposite the largest angle. Washington p. 136 (Learning Tip) and Sterling, <em>Trigonometry Workbook For Dummies</em>, p. 57 (pdf 75): opposite and adjacent depend on which angle you look from, and the hypotenuse is the longest side. Stewart p. 502 (pdf 529): sin⁻¹ and cos⁻¹ only accept numbers from −1 to 1, and p. 503 Example 2(c): cos⁻¹ 2 is not defined.</p>
 <h2>3. Three worked examples</h2>
 <h3>Example 1: tan, when you know both legs</h3>
 <p>A gripper must reach a part 900 mm out and 350 mm up from the joint. At what angle above the horizontal must the link point?</p>
@@ -81,6 +84,17 @@ tan θ = opp / adj = 350 mm / 900 mm = 0.3889<br>
 </div>
 
 <p>Check: 350 &lt; 900, so θ should be under 45° ✓. The other acute angle is 90° − 21.25° = 68.75°. To reach the part, the link would have to be √(900² + 350²) = 965.7 mm long.</p>
+<p class="ref">Source: the same method in Schaum's <em>Outline of Trigonometry</em> 4e, Solved Problem 4.7, p. 46 (pdf 57): tan A = 43.9 / 24.3, so A = 61.0°. Also Stewart p. 504 (pdf 531), Example 5: tan θ = opp / adj, then take tan⁻¹ of both sides.</p>
+<div class="box french">
+<p><strong>Le même exemple en français</strong></p>
+<p>Un préhenseur (pince) doit atteindre une pièce située à 900 mm de l'articulation à l'horizontale et à 350 mm plus haut. Quel angle le segment doit-il former avec l'horizontale ?</p>
+<div class="work">
+tan θ = côté opposé / côté adjacent = 350 mm / 900 mm = 0,3889<br>
+θ = arctan(0,3889) = <strong>21,25°</strong>
+</div>
+<p>Vérification : 350 &lt; 900, donc θ doit être inférieur à 45° ✓. L'autre angle aigu mesure 90° − 21,25° = 68,75°. Pour atteindre la pièce, le segment devrait mesurer √(900² + 350²) = 965,7 mm.</p>
+<p>Notation québécoise : virgule décimale (0,3889), et arctan au lieu de tan⁻¹. Mots : préhenseur (gripper), articulation (joint), segment (link), côté opposé, côté adjacent, angle aigu (acute angle).</p>
+</div>
 <h3>Example 2: sin, when you know the hypotenuse and the opposite side</h3>
 <p>A 750 mm link is raised until its tip is 520 mm above the joint. What angle does it make with the horizontal?</p>
 <figure class="fig">
@@ -107,6 +121,7 @@ sin θ = opp / hyp = 520 mm / 750 mm = 0.6933<br>
 </div>
 
 <p>Check: the ratio is below 1 ✓. The tip is √(750² − 520²) = 540.5 mm out horizontally. Since 520 is a little less than 540.5, θ should be a little under 45° ✓.</p>
+<p class="ref">Source: Stewart §6.4, p. 503 (pdf 530), Example 3 (sin θ = 10 / 50, θ = 11.5°) and Example 4, the ladder (sin θ = 6 / 40, θ = 8.6°). Schaum's Solved Problem 4.8, p. 47 (pdf 58): sin B = b / c.</p>
 <h3>Example 3: cos, when you know the hypotenuse and the adjacent side</h3>
 <p>An inclined conveyor section is 3.2 m long and covers 3.05 m of floor. What angle does it make with the floor?</p>
 <figure class="fig">
@@ -131,9 +146,11 @@ cos θ = adj / hyp = 3.05 m / 3.2 m = 0.9531<br>
 </div>
 
 <p>Check: a cosine close to 1 means a small angle, since cos 0° = 1 ✓. The belt climbs √(3.2² − 3.05²) = 0.968 m.</p>
+<p class="ref">Source: Washington §4.4, p. 138, Example 5: cos A = 56.82 / 79.55, so A = cos⁻¹(56.82 / 79.55) = 44.42°, then the third side by Pythagoras. Schaum's §4.1, p. 39 (pdf 50): the other acute angle is 90° minus the first, and the third side comes from Pythagoras.</p>
 <h2>4. The upside-down fraction</h2>
 <div class="box warn">
 <p><strong>Watch for this one.</strong> It came up twice on the diagnostic. 813.94 / sin 90° = 800 / sin B was rearranged into sin B = 813.94 / 800 = 1.017. A sine above 1 is impossible, so a number like that is your alarm: the fraction got flipped.</p>
+<p class="ref">Source: your Diagnostic 1, item B3 (and the same flip in B8b).</p>
 </div>
 <p>When the unknown sits under a fraction bar, <strong>cross-multiply first</strong>, then divide:</p>
 <div class="work">
@@ -144,15 +161,18 @@ x = sin⁻¹(0.3778) = <strong>22.20°</strong>
 </div>
 
 <p>The flipped version gives sin x = 900 / 340 = 2.65. That's above 1, so you know it's wrong before you even press sin⁻¹.</p>
+<p class="ref">Sources: Sterling, <em>Trigonometry Workbook For Dummies</em>, p. 87 (pdf 105), the golf-cart ramp: sin 30° = 40 / x, "cross multiply to get x = 80". Kelley, <em>The Humongous Book of Algebra Problems</em>, Problems 21.1–21.2, p. 466 (pdf 478): cross-multiplying a proportion.</p>
 <p>In a <strong>right</strong> triangle you don't need that equation at all: sin x = opp / hyp = 340 / 900 directly. The law of sines is for triangles with no right angle, and it comes later.</p>
+<p class="ref">Source: Stewart p. 504 (pdf 531): sections 6.5 and 6.6 (law of sines, law of cosines) solve "any triangle (not necessarily a right triangle)".</p>
 <h2>5. Calculator check (10 seconds)</h2>
 <p>Before you start, type tan⁻¹(1). It must give <strong>45</strong>. If it shows 0.785…, the calculator is in radians: switch it to DEG. The wrong mode gives wrong answers with no warning.</p>
 <p>Round angles to the hundredth of a degree (<em>arrondir au centième près</em>), like 21.25°. Schaum's also gives answers in degrees and minutes (25°3′). Skip the minutes: robot controllers use decimal degrees.</p>
+<p class="ref">Sources: Schaum's §4.6, p. 43 (pdf 54), Example 4.17 step (a), "put the calculator in degree mode", and steps (d)–(g) for minutes. Stewart p. 501 (pdf 528), Exercise 74: the classic radian-mode mistake. Washington §4.3, p. 132, Table 4.1, and Schaum's §4.7, p. 44 (pdf 55): an angle to 0.01° goes with four significant digits in the sides.</p>
 <h2>6. Read in the book (10 min)</h2>
-<p><strong>Schaum's Outline of Trigonometry</strong>, by Moyer and Ayres, 4th edition. The pages are in the PDF I sent you, because book pages can't go on a public site.</p>
+<p><strong>Schaum's Outline of Trigonometry</strong>, by Moyer and Ayres, 4th edition, in your library. The PDF page numbers are in brackets.</p>
 <ol>
-<li><strong>§4.6, p. 43:</strong> Examples 4.17 and 4.18, an angle from a sine or a cosine on the calculator. Read steps (a) to (c), and skip the minutes in (d) to (g).</li>
-<li><strong>Solved Problems 4.7 and 4.8, pp. 46–47:</strong> a whole right triangle from two sides. Cover the solution, try it yourself, then compare.</li>
+<li><strong>§4.6, p. 43 (pdf 54):</strong> Examples 4.17 and 4.18, an angle from a sine or a cosine on the calculator. Read steps (a) to (c), and skip the minutes in (d) to (g).</li>
+<li><strong>Solved Problems 4.7 and 4.8, pp. 46–47 (pdf 57–58):</strong> a whole right triangle from two sides. Cover the solution, try it yourself, then compare.</li>
 </ol>
 <p>Schaum's names the parts of the triangle like this, and so do the exercises:</p>
 <figure class="fig">
@@ -172,6 +192,7 @@ x = sin⁻¹(0.3778) = <strong>22.20°</strong>
 </figure>
 
 <p>So from angle A, side a is the opposite side and b is the adjacent side: tan A = a / b. From angle B it's the other way round: tan B = b / a, and sin B = b / c.</p>
+<p class="ref">Sources: Washington §4.4, p. 135, Fig. 4.27, and equations (4.2) and (4.3): the same labels and the six ratios for A and for B. Schaum's Fig. 4.3, p. 46 (pdf 57).</p>
 <p>Then go to the <strong>exercises</strong>.</p>
 <h2>Words in French</h2>
 <div class="tw"><table>
@@ -211,7 +232,16 @@ x = sin⁻¹(0.3778) = <strong>22.20°</strong>
 <td>arrondir au centième près</td>
 </tr>
 </tbody>
-</table></div></article><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav>
+</table></div>
+<h2>Books cited</h2>
+<ul>
+<li>Corke, <em>Robotics, Vision and Control: Fundamental Algorithms in Python</em>, 3rd ed.</li>
+<li>Kelley, <em>The Humongous Book of Algebra Problems</em>.</li>
+<li>Moyer and Ayres, <em>Schaum's Outline of Trigonometry</em>, 4th ed.</li>
+<li>Sterling, <em>Trigonometry Workbook For Dummies</em>.</li>
+<li>Stewart, Redlin and Watson, <em>Precalculus: Mathematics for Calculus</em>, 7th ed.</li>
+<li>Washington, Evans, Fabbroni Martin and Boue, <em>Basic Technical Mathematics with Calculus</em>, SI version, 11th ed. (an EPUB: the pages are its printed page numbers).</li>
+</ul></article><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav>
 </main>
 <footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
 </body>

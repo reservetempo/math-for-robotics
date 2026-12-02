@@ -1,13 +1,13 @@
 :root {
   --bg: #f6f5f1; --fg: #1e1f22; --muted: #66676d; --line: #dcdad3; --card: #ffffff;
   --accent: #1f6f8b; --accent-soft: #e2f0f4; --warn: #a3521a; --warn-soft: #fbeee3;
-  --good: #2f7d4a; --good-soft: #e5f3e9; --code: #efede7;
+  --good: #2f7d4a; --good-soft: #e5f3e9; --code: #efede7; --fr: #5b4bb0; --fr-soft: #efecfa;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #15171a; --fg: #e8e8ea; --muted: #9c9ea6; --line: #2e3136; --card: #1d2024;
     --accent: #6cc0dc; --accent-soft: #1b2d34; --warn: #f0a46c; --warn-soft: #35261b;
-    --good: #74c98f; --good-soft: #1b2d21; --code: #262a2f;
+    --good: #74c98f; --good-soft: #1b2d21; --code: #262a2f; --fr: #a89cf0; --fr-soft: #24213a;
   }
 }
 * { box-sizing: border-box; }
@@ -80,6 +80,8 @@ article + .tabs { margin-top: 28px; }
 .box.good { border-left-color: var(--good); background: var(--good-soft); }
 .box.try { border-left-color: var(--good); }
 .box > :first-child { margin-top: .5em; }
+.box.french { border-left-color: var(--fr); background: var(--fr-soft); }
+.ref { font-size: .84rem; line-height: 1.45; color: var(--muted); border-left: 2px solid var(--line); padding-left: 10px; margin: 8px 0 14px; }
 .work { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.05rem; line-height: 1.7; padding-left: 10px; }
 .fr { font-style: italic; color: var(--muted); }
 
