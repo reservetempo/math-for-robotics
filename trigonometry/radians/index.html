@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radians and angular speed · Math for Robotics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">Math for Robotics</a></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../trigonometry/index.html">Trigonometry</a> › Radians and angular speed</nav>
+<p class="kind">Lesson</p><h1>Radians and angular speed</h1><p class="meta">Assignment 2 · Fri 4 Dec 2026 · Skills T4, N4</p><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav><article><p>When a joint turns, the tool at the end of the arm travels along an arc. How far it goes, and how fast, depends on two things: the angle and the distance from the axis. The formulas that link them only work with the angle in <strong>radians</strong>, which is why robotics books give every angle in radians and every rate of turn in rad/s.<sup id="fnref:corke"><a class="footnote-ref" href="#fn:corke">1</a></sup></p>
+<h2 id="1-the-idea">1. The idea</h2>
+<p>A <strong>radian</strong> (<em>radian</em>) is the angle at the centre of a circle that cuts off an arc exactly as long as the radius.<sup id="fnref:def"><a class="footnote-ref" href="#fn:def">2</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 230" role="img" aria-label="A circle with two radii 1 radian apart; the arc between them is as long as the radius">
+<circle class="u" cx="150" cy="125" r="95"/>
+<path class="l" d="M150 125 L245 125"/>
+<path class="l" d="M150 125 L201.3 45.1"/>
+<path class="k" d="M245 125 A95 95 0 0 0 201.3 45.1"/>
+<path class="l" d="M174 125 A24 24 0 0 0 163 104.8"/>
+<text x="180" y="117">1 rad</text>
+<text class="a" x="197" y="143" text-anchor="middle">r</text>
+<text class="a" x="164" y="80">r</text>
+<text class="a" x="238" y="74">arc = r</text>
+<text class="s" x="150" y="140" text-anchor="middle">centre</text>
+</svg>
+<figcaption>The thick arc is as long as the radius <span class="nobr"><span class="math">r</span>,</span> so the angle is 1 rad, about <span class="nobr"><span class="math">57.3^\circ</span>.</span></figcaption>
+</figure>
+
+<p>The circumference is <span class="nobr"><span class="math">2\pi r</span>,</span> so the radius fits around the circle <span class="math">2\pi</span> times, about 6.28 times, whatever the size of the circle. A full turn is <span class="math">2\pi</span> rad:<sup id="fnref:full"><a class="footnote-ref" href="#fn:full">3</a></sup></p>
+<p><span class="math display">360^\circ = 2\pi\,\text{rad} \qquad\qquad 180^\circ = \pi\,\text{rad}</span></p>
+<p>So one radian is a bit less than a sixth of a turn: <span class="nobr"><span class="math">1\,\text{rad} = 180^\circ/\pi \approx 57.30^\circ</span>.</span><sup id="fnref:size"><a class="footnote-ref" href="#fn:size">4</a></sup></p>
+<p>With the angle in radians, two short formulas do all the work. When a joint turns through an angle <span class="nobr"><span class="math">\theta</span>,</span> a point at distance <span class="math">r</span> from its axis travels an arc of length (<em>longueur d'arc</em>)<sup id="fnref:arc"><a class="footnote-ref" href="#fn:arc">5</a></sup></p>
+<p><span class="math display">s = r\theta</span></p>
+<p>and when the joint turns at angular speed (<em>vitesse angulaire</em>) <span class="nobr"><span class="math">\omega</span>,</span> the Greek letter omega, the point moves at linear speed (<em>vitesse linéaire</em>)<sup id="fnref:v"><a class="footnote-ref" href="#fn:v">6</a></sup></p>
+<p><span class="math display">v = r\omega</span></p>
+<p>Both need <span class="math">\theta</span> in radians and <span class="math">\omega</span> in radians per unit of time.<sup id="fnref:only"><a class="footnote-ref" href="#fn:only">7</a></sup> The angular speed is the same for every point on the arm, but the linear speed isn't: at the same <span class="nobr"><span class="math">\omega</span>,</span> a point twice as far from the axis moves twice as fast.<sup id="fnref:radius"><a class="footnote-ref" href="#fn:radius">8</a></sup></p>
+<details class="derive">
+<summary><span class="show">Show the derivation</span><span class="hide">Hide the derivation</span></summary>
+<div class="derivation">
+<p><strong>Where <span class="math">s = r\theta</span> and <span class="math">v = r\omega</span> come from.</strong> Three steps: count the radians in a full turn, take the arc as a fraction of the circle, then divide by time.</p>
+<h4 id="step-1-a-full-turn-is-2-radians">Step 1. A full turn is 2π radians</h4>
+<p>Every circle has circumference <span class="nobr"><span class="math">2\pi r</span>.</span> Lay the radius along it, and it fits <span class="math">2\pi</span> times, about 6.28 times, however big the circle is.<sup id="fnref3:full"><a class="footnote-ref" href="#fn:full">3</a></sup> Each fit is one radian, so a full turn is <span class="math">2\pi</span> rad. A full turn is also <span class="nobr"><span class="math">360^\circ</span>:</span></p>
+<p><span class="math display">\begin{aligned}
+2\pi\,\text{rad} &amp;= 360^\circ \\[4pt]
+\pi\,\text{rad} &amp;= 180^\circ
+\end{aligned}</span></p>
+<p>Divide both sides by <span class="nobr"><span class="math">\pi</span>,</span> or by 180, and you get the two conversion factors:</p>
+<p><span class="math display">1\,\text{rad} = \frac{180^\circ}{\pi} \qquad\qquad 1^\circ = \frac{\pi}{180}\,\text{rad}</span></p>
+<p>Multiplying by one of them is a unit conversion, like multiplying by <span class="nobr"><span class="math">\frac{1000\,\text{mm}}{1\,\text{m}}</span>:</span> the fraction equals one, so the angle doesn't change, only its unit.<sup id="fnref3:conv"><a class="footnote-ref" href="#fn:conv">9</a></sup></p>
+<h4 id="step-2-the-arc-is-a-fraction-of-the-circumference">Step 2. The arc is a fraction of the circumference</h4>
+<p>An angle of <span class="math">\theta</span> radians is the fraction <span class="math">\theta/2\pi</span> of a full turn, so its arc is the same fraction of the circumference:<sup id="fnref:frac"><a class="footnote-ref" href="#fn:frac">10</a></sup></p>
+<p><span class="math display">\begin{aligned}
+s &amp;= \frac{\theta}{2\pi} \times 2\pi r \\[4pt]
+&amp;= r\theta
+\end{aligned}</span></p>
+<p>The <span class="math">2\pi</span> cancels. With degrees it doesn't: the fraction is <span class="nobr"><span class="math">\theta/360</span>,</span> so</p>
+<p><span class="math display">s = \frac{\theta}{360} \times 2\pi r = \frac{\pi r\theta}{180}</span></p>
+<p>That leftover <span class="math">\pi/180</span> is why <span class="math">s = r\theta</span> only works with <span class="math">\theta</span> in radians.<sup id="fnref2:only"><a class="footnote-ref" href="#fn:only">7</a></sup></p>
+<h4 id="step-3-divide-by-the-time">Step 3. Divide by the time</h4>
+<p>Say the point travels the arc <span class="math">s</span> in a time <span class="nobr"><span class="math">t</span>.</span> Its linear speed is <span class="nobr"><span class="math">v = s/t</span>,</span> and the angle changes at the rate <span class="nobr"><span class="math">\omega = \theta/t</span>.</span> Divide both sides of <span class="math">s = r\theta</span> by <span class="nobr"><span class="math">t</span>:</span><sup id="fnref2:v"><a class="footnote-ref" href="#fn:v">6</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\frac{s}{t} &amp;= r\,\frac{\theta}{t} \\[4pt]
+v &amp;= r\omega
+\end{aligned}</span></p>
+<h4 id="why-rad-drops-out-of-the-units">Why "rad" drops out of the units</h4>
+<p>From <span class="nobr"><span class="math">s = r\theta</span>,</span> the angle is <span class="nobr"><span class="math">\theta = s/r</span>:</span> a length divided by a length. So a radian is a pure number, with no unit.<sup id="fnref:unitless"><a class="footnote-ref" href="#fn:unitless">11</a></sup> That's why <span class="math">0.080\,\text{m} \times 4.712\,\text{rad/s}</span> comes out in m/s: the rad just drops out.<sup id="fnref:drop"><a class="footnote-ref" href="#fn:drop">12</a></sup></p>
+</div>
+</details>
+<h2 id="2-the-method">2. The method</h2>
+<ol>
+<li><strong>Get the angle in radians.</strong> From degrees, multiply by <span class="nobr"><span class="math">\frac{\pi}{180}</span>.</span> Back to degrees, multiply by <span class="nobr"><span class="math">\frac{180}{\pi}</span>.</span><sup id="fnref:conv"><a class="footnote-ref" href="#fn:conv">9</a></sup> Use the <kbd>π</kbd> key, and keep the calculator in DEG: nothing in this lesson takes the sine of an angle in radians, so you don't need RAD mode.<sup id="fnref:mode"><a class="footnote-ref" href="#fn:mode">13</a></sup></li>
+<li><strong>Arc length:</strong> <span class="nobr"><span class="math">s = r\theta</span>.</span> The arc comes out in the unit of <span class="nobr"><span class="math">r</span>,</span> so put <span class="math">r</span> in the unit you want.<sup id="fnref:arcunit"><a class="footnote-ref" href="#fn:arcunit">14</a></sup></li>
+<li><strong>Turning speed in rad/s.</strong> Write each conversion as a fraction equal to one, and cancel the units (Example 3 does it).<sup id="fnref2:conv"><a class="footnote-ref" href="#fn:conv">9</a></sup> From rpm (<em>tr/min</em>): one turn is <span class="math">2\pi</span> rad and one minute is 60 s, so multiply by <span class="nobr"><span class="math">\frac{2\pi}{60}</span>.</span> From <span class="math">^\circ</span>/s: multiply by <span class="nobr"><span class="math">\frac{\pi}{180}</span>.</span><sup id="fnref:rpm"><a class="footnote-ref" href="#fn:rpm">15</a></sup></li>
+<li><strong>Linear speed:</strong> <span class="nobr"><span class="math">v = r\omega</span>.</span> With <span class="math">r</span> in metres and <span class="math">\omega</span> in rad/s, <span class="math">v</span> is in m/s.<sup id="fnref:vunits"><a class="footnote-ref" href="#fn:vunits">16</a></sup> If you're given a diameter, halve it first.<sup id="fnref:diam"><a class="footnote-ref" href="#fn:diam">17</a></sup></li>
+<li><strong>Check:</strong><ul>
+<li>1 rad is about <span class="nobr"><span class="math">57.3^\circ</span>,</span> so <span class="math">90^\circ</span> is about 1.57 rad, and a full turn is 6.28 rad.<sup id="fnref3:size"><a class="footnote-ref" href="#fn:size">4</a></sup></li>
+<li>Each turn moves a point on the rim one circumference, <span class="nobr"><span class="math">2\pi r</span>.</span> Turns per second times <span class="math">2\pi r</span> gives <span class="math">v</span> another way.<sup id="fnref3:turn"><a class="footnote-ref" href="#fn:turn">18</a></sup></li>
+<li>Round only the final answer: degrees to 0.01°, radians to 4 decimal places, like Schaum's answers.<sup id="fnref2:final"><a class="footnote-ref" href="#fn:final">19</a></sup></li>
+</ul>
+</li>
+</ol>
+<h2 id="3-three-worked-examples">3. Three worked examples</h2>
+<h3 id="example-1-degrees-to-radians-and-back">Example 1: degrees to radians, and back</h3>
+<p>A joint can turn up to <span class="math">165^\circ</span> each way. Express that limit in radians. Then: a controller reports a joint at 1.8 rad. How many degrees is that?<sup id="fnref:ex1"><a class="footnote-ref" href="#fn:ex1">20</a></sup></p>
+<p><span class="math display">\begin{aligned}
+165^\circ \times \frac{\pi}{180} &amp;= \mathbf{2.8798\,rad} \\[4pt]
+1.8\,\text{rad} \times \frac{180^\circ}{\pi} &amp;= \mathbf{103.13^\circ}
+\end{aligned}</span></p>
+<p>Check: <span class="math">165^\circ</span> is a little under <span class="nobr"><span class="math">180^\circ</span>,</span> which is <span class="math">\pi = 3.1416</span> rad ✓. And <span class="math">1.8 \times 57.3 \approx 103</span> ✓.<sup id="fnref2:size"><a class="footnote-ref" href="#fn:size">4</a></sup></p>
+<h3 id="example-2-how-far-the-tool-travels">Example 2: how far the tool travels</h3>
+<p>A robot's axis 1 turns through <span class="nobr"><span class="math">35^\circ</span>.</span> The TCP (tool centre point) is 850 mm from the axis. How far does the TCP travel along its arc?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 215" role="img" aria-label="Top view: axis 1 at the left, the TCP 850 mm away swings through 35 degrees along an arc s">
+<path class="l" d="M50 180 L300 180"/>
+<path class="l" d="M50 180 L254.8 36.6"/>
+<path class="k" d="M300 180 A250 250 0 0 0 254.8 36.6"/>
+<path class="l" d="M86 180 A36 36 0 0 0 79.5 159.4"/>
+<circle class="l" cx="300" cy="180" r="4"/>
+<circle class="l" cx="254.8" cy="36.6" r="4"/>
+<text x="93" y="173">35°</text>
+<text class="a" x="175" y="198" text-anchor="middle">850 mm</text>
+<text class="a" x="306" y="110">s = ?</text>
+<text class="s" x="50" y="200" text-anchor="middle">axis 1</text>
+<text class="s" x="300" y="200" text-anchor="middle">TCP before</text>
+<text class="s" x="262" y="28">TCP after</text>
+</svg>
+<figcaption>Seen from above. The TCP moves along the thick arc.</figcaption>
+</figure>
+
+<p>Turn the angle into radians first, and keep all its digits for the next line.<sup id="fnref:ex2"><a class="footnote-ref" href="#fn:ex2">21</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\theta &amp;= 35^\circ \times \frac{\pi}{180} = 0.61087\,\text{rad} \\[4pt]
+s &amp;= r\theta = 850\,\text{mm} \times 0.61087 \\[4pt]
+&amp;= \mathbf{519.2\,mm}
+\end{aligned}</span></p>
+<p>Check: <span class="math">35^\circ</span> is about a tenth of a turn, and a full circle of radius 850 mm is <span class="math">2\pi \times 850 = 5341\,\text{mm}</span> long. A tenth of that is 534 mm, a little more than our arc ✓.<sup id="fnref:turn"><a class="footnote-ref" href="#fn:turn">18</a></sup></p>
+<h3 id="example-3-from-rpm-to-belt-speed">Example 3: from rpm to belt speed</h3>
+<p>A conveyor's drive pulley is 160 mm in diameter and turns at 45 rpm. How fast does the belt move, in m/s?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 210" role="img" aria-label="A drive pulley 160 mm in diameter turning at 45 rpm, with the belt leaving it at speed v">
+<circle class="l" cx="110" cy="105" r="65"/>
+<path class="k" d="M360 40 L110 40 A65 65 0 0 0 110 170 L360 170"/>
+<path class="u" d="M45 105 L175 105"/>
+<text class="a" x="110" y="96" text-anchor="middle">160 mm</text>
+<text class="a" x="80" y="200" text-anchor="middle">45 rpm</text>
+<text class="a" x="250" y="30" text-anchor="middle">belt, v = ? →</text>
+<text class="s" x="250" y="160" text-anchor="middle">belt</text>
+</svg>
+<figcaption>The dashed line is the diameter. The belt moves at the speed of the pulley's rim.</figcaption>
+</figure>
+
+<p>The belt doesn't slip on the pulley, so it moves at the speed of the pulley's rim.<sup id="fnref:belt"><a class="footnote-ref" href="#fn:belt">22</a></sup> Convert the rpm with fractions equal to one, halve the diameter, then use <span class="nobr"><span class="math">v = r\omega</span>:</span><sup id="fnref:ex3"><a class="footnote-ref" href="#fn:ex3">23</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\omega &amp;= 45\,\frac{\text{rev}}{\text{min}} \times \frac{2\pi\,\text{rad}}{1\,\text{rev}} \times \frac{1\,\text{min}}{60\,\text{s}} \\[4pt]
+&amp;= 4.712\,\text{rad/s} \\[4pt]
+r &amp;= \frac{160\,\text{mm}}{2} = 80\,\text{mm} = 0.080\,\text{m} \\[4pt]
+v &amp;= r\omega = 0.080\,\text{m} \times 4.712\,\text{rad/s} \\[4pt]
+&amp;= \mathbf{0.377\,m/s}
+\end{aligned}</span></p>
+<p>Check: one turn moves the belt <span class="nobr"><span class="math">\pi \times 160\,\text{mm} = 502.7\,\text{mm}</span>,</span> and 45 turns a minute is 0.75 turns a second. <span class="math">0.75 \times 502.7 = 377\,\text{mm/s}</span> ✓.<sup id="fnref2:turn"><a class="footnote-ref" href="#fn:turn">18</a></sup></p>
+<div class="box french">
+<p><strong>Le même exemple en français</strong></p>
+<p>La poulie motrice d'un convoyeur a un diamètre de 160 mm et tourne à 45 tr/min. À quelle vitesse la courroie avance-t-elle, en m/s ?</p>
+<p>La courroie ne glisse pas sur la poulie : elle avance à la même vitesse qu'un point sur la circonférence de la poulie.</p>
+<p><span class="math display">\begin{aligned}
+\omega &amp;= 45\,\frac{\text{tr}}{\text{min}} \times \frac{2\pi\,\text{rad}}{1\,\text{tr}} \times \frac{1\,\text{min}}{60\,\text{s}} \\[4pt]
+&amp;= 4{,}712\,\text{rad/s} \\[4pt]
+r &amp;= \frac{160\,\text{mm}}{2} = 80\,\text{mm} = 0{,}080\,\text{m} \\[4pt]
+v &amp;= r\omega = 0{,}080\,\text{m} \times 4{,}712\,\text{rad/s} \\[4pt]
+&amp;= \mathbf{0{,}377\,m/s}
+\end{aligned}</span></p>
+<p>Vérification : un tour fait avancer la courroie de <span class="nobr"><span class="math">\pi \times 160\,\text{mm} = 502{,}7\,\text{mm}</span>,</span> et 45 tr/min font <span class="math">0{,}75</span> tour par seconde. <span class="math">0{,}75 \times 502{,}7 = 377\,\text{mm/s}</span> ✓.</p>
+<p>Mots : poulie motrice (drive pulley), courroie (belt), convoyeur (conveyor), diamètre, rayon (radius), circonférence, tour (revolution), tr/min (rpm), vitesse angulaire (angular speed), vitesse linéaire (linear speed). The decimal comma and the other Quebec notation are on the <a href="../../french/vocabulary/index.html">French page</a>.</p>
+</div>
+<h2 id="4-one-radian-is-not-a-full-turn">4. One radian is not a full turn</h2>
+<div class="box warn">
+<p><strong>Watch for this one.</strong> On the diagnostic, 2.5 rad became <span class="nobr"><span class="math">5\pi</span>:</span> "if 1 rad = 2π, then 2.5 rad = 5π".<sup id="fnref:diag"><a class="footnote-ref" href="#fn:diag">24</a></sup> But <span class="math">2\pi</span> rad is the whole turn. One radian is only about <span class="nobr"><span class="math">57.3^\circ</span>,</span> so 2.5 rad is about <span class="nobr"><span class="math">2.5 \times 57.3^\circ \approx 143^\circ</span>,</span> less than half a turn.</p>
+</div>
+<p>Picture the radius laid along the circle: 1 rad is one radius of arc, and a full turn takes 6.28 of them.<sup id="fnref2:full"><a class="footnote-ref" href="#fn:full">3</a></sup> So 4 rad is more than half a turn (<span class="math">\pi = 3.14</span> rad) but less than a full one:</p>
+<p><span class="math display">4\,\text{rad} \times \frac{180^\circ}{\pi} = 229.18^\circ</span></p>
+<p>Two more traps with speeds:</p>
+<ul>
+<li><strong>rpm needs the <span class="nobr"><span class="math">\div 60</span>.</span></strong> <span class="math">45 \times 2\pi = 282.7</span> is in rad per <strong>minute</strong>, 60 times the rad/s figure.<sup id="fnref2:rpm"><a class="footnote-ref" href="#fn:rpm">15</a></sup></li>
+<li><strong>A diameter is not a radius.</strong> Using 160 mm in Example 3 would double the belt speed.<sup id="fnref2:diam"><a class="footnote-ref" href="#fn:diam">17</a></sup></li>
+</ul>
+<h2 id="5-review-from-assignment-1">5. Review from Assignment 1</h2>
+<h3 id="two-legs-no-hypotenuse">Two legs, no hypotenuse</h3>
+<p>Item 2 gave <span class="math">a = 25.4</span> and <span class="nobr"><span class="math">b = 38.2</span>,</span> and your note beside it asked: "missing a side length?"<sup id="fnref:a1-2"><a class="footnote-ref" href="#fn:a1-2">25</a></sup> Here's why it felt stuck. The law of sines</p>
+<p><span class="math display">\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}</span></p>
+<p>needs one side whose opposite angle you know.<sup id="fnref:los"><a class="footnote-ref" href="#fn:los">26</a></sup> With two legs, the only angle you know is <span class="nobr"><span class="math">C = 90^\circ</span>,</span> and the side across from it, <span class="nobr"><span class="math">c</span>,</span> is the one that's missing. Every fraction in the law has an unknown in it.</p>
+<p>SOH-CAH-TOA doesn't need <span class="nobr"><span class="math">c</span>.</span> Seen from <span class="nobr"><span class="math">A</span>,</span> side <span class="math">a</span> is opposite and side <span class="math">b</span> is adjacent, so <span class="nobr"><span class="math">\tan A = a/b</span>.</span> Then <span class="nobr"><span class="math">B = 90^\circ - A</span>,</span> and <span class="math">c</span> comes from Pythagoras.<sup id="fnref:sp47"><a class="footnote-ref" href="#fn:sp47">27</a></sup> For example, with the right angle at <span class="nobr"><span class="math">C</span>,</span> <span class="math">a = 52.0</span> and <span class="nobr"><span class="math">b = 37.5</span>:</span></p>
+<p><span class="math display">\begin{aligned}
+\tan A &amp;= \frac{a}{b} = \frac{52.0}{37.5} = 1.3867 \\[4pt]
+A &amp;= \tan^{-1}(1.3867) = \mathbf{54.20^\circ} \\[4pt]
+B &amp;= 90^\circ - 54.20^\circ = \mathbf{35.80^\circ} \\[4pt]
+c &amp;= \sqrt{52.0^2 + 37.5^2} = \mathbf{64.11}
+\end{aligned}</span></p>
+<p>Check: <span class="nobr"><span class="math">a &gt; b</span>,</span> so <span class="nobr"><span class="math">A &gt; B</span>,</span> and <span class="math">c</span> is the longest side ✓.<sup id="fnref:proc"><a class="footnote-ref" href="#fn:proc">28</a></sup> It's the same move as <a href="../inverse-trig/index.html#example-1-tan-when-you-know-both-legs">Assignment 1, Example 1</a>.</p>
+<h3 id="round-dont-cut-off">Round, don't cut off</h3>
+<p>In items 1a and 6, the answers were cut off after two decimals: <span class="math">20.548^\circ</span> became <span class="nobr"><span class="math">20.54^\circ</span>,</span> and <span class="math">42.399^\circ</span> became <span class="nobr"><span class="math">42.39^\circ</span>.</span><sup id="fnref:a1-round"><a class="footnote-ref" href="#fn:a1-round">29</a></sup> To round to the hundredth, look at the next digit, the thousandths. If it's 4 or less, drop the rest. If it's 5 or more, add 1 to the hundredths digit.<sup id="fnref:round"><a class="footnote-ref" href="#fn:round">30</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Calculator shows</th>
+<th>Next digit</th>
+<th>Rounded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20.5485</td>
+<td>8: round up</td>
+<td>20.55</td>
+</tr>
+<tr>
+<td>42.3995</td>
+<td>9: round up</td>
+<td>42.40</td>
+</tr>
+<tr>
+<td>33.6249</td>
+<td>4: drop it</td>
+<td>33.62</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the second row, 42.39 + 0.01 carries over to 42.40.</p>
+<p>Round only the final answer, and work from the numbers you were given where you can. A rounded number carried into the next step can shift the last digit.<sup id="fnref:final"><a class="footnote-ref" href="#fn:final">19</a></sup> In item 3, <span class="math">A = 90^\circ - 49.26^\circ = 40.74^\circ</span> is quicker than taking <span class="math">\sin^{-1}</span> of the rounded side.<sup id="fnref2:proc"><a class="footnote-ref" href="#fn:proc">28</a></sup></p>
+<h3 id="check-the-numbers-you-copied">Check the numbers you copied</h3>
+<p>Item 4's rectangle is 48 cm long, but 45 cm went onto the page, so the angle came out <span class="math">37.07^\circ</span> instead of the book's <span class="nobr"><span class="math">35^\circ</span>.</span> The method was right, twice over.<sup id="fnref:a1-4"><a class="footnote-ref" href="#fn:a1-4">31</a></sup> Before you calculate, write the given quantities down and read them back against the statement.<sup id="fnref:polya"><a class="footnote-ref" href="#fn:polya">32</a></sup></p>
+<h2 id="6-read-in-the-book-10-min">6. Read in the book (10 min)</h2>
+<p><strong>Schaum's Outline of Trigonometry</strong>, by Moyer and Ayres, 4th edition, chapter 1, <em>Angles and Applications</em>. The pages are in the notes.</p>
+<ol>
+<li><strong>§1.3 and §1.4:</strong> the radian, converting both ways (Example 1.3), and arc length (Example 1.4).<sup id="fnref:r1"><a class="footnote-ref" href="#fn:r1">33</a></sup></li>
+<li><strong>§1.7, then Solved Problems 1.11 and 1.12:</strong> linear and angular speed, and a wheel's speed from its rpm.<sup id="fnref:r2"><a class="footnote-ref" href="#fn:r2">34</a></sup> Cover each solution, try it, then compare.</li>
+</ol>
+<p>Schaum's writes rpm as "r/min", and gives some angles in degrees and minutes too. Skip the minutes: we use decimal degrees.<sup id="fnref:min"><a class="footnote-ref" href="#fn:min">35</a></sup></p>
+<p>Then go to the <strong>exercises</strong>.</p>
+<h2 id="words-in-french">Words in French</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Français</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>radian</td>
+<td>radian</td>
+</tr>
+<tr>
+<td>central angle</td>
+<td>angle au centre</td>
+</tr>
+<tr>
+<td>arc length</td>
+<td>longueur d'arc</td>
+</tr>
+<tr>
+<td>radius, diameter</td>
+<td>rayon, diamètre</td>
+</tr>
+<tr>
+<td>circumference</td>
+<td>circonférence</td>
+</tr>
+<tr>
+<td>revolution, full turn</td>
+<td>tour, tour complet</td>
+</tr>
+<tr>
+<td>rpm</td>
+<td>tr/min (tours par minute)</td>
+</tr>
+<tr>
+<td>angular speed</td>
+<td>vitesse angulaire</td>
+</tr>
+<tr>
+<td>linear speed</td>
+<td>vitesse linéaire</td>
+</tr>
+<tr>
+<td>drive pulley, belt, conveyor</td>
+<td>poulie motrice, courroie, convoyeur</td>
+</tr>
+<tr>
+<td>round to the nearest hundredth</td>
+<td>arrondir au centième près</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:corke">
+<p>Corke, <em>Robotics, Vision and Control</em> 3e, Nomenclature, p. xxiv (pdf 24): angles (yaw, the Euler angles) are in rad, and rotational rate, angular velocity and the rotational speed of a motor shaft or wheel are in rad s⁻¹.&#160;<a class="footnote-backref" href="#fnref:corke" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:def">
+<p>Schaum's <em>Outline of Trigonometry</em> 4e, §1.3, p. 2 (pdf 13), Fig. 1.3: a radian is the central angle subtended by an arc equal to the radius. Washington, <em>Basic Technical Mathematics</em> SI 11e, §8.3, p. 259, Fig. 8.19: the same definition.&#160;<a class="footnote-backref" href="#fnref:def" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:full">
+<p>Washington §8.3, pp. 259–260: <span class="nobr"><span class="math">c/r = 2\pi</span>,</span> so the radius can be laid out <span class="math">2\pi</span> (about 6.28) times along the circumference whatever the radius, and <span class="math">2\pi</span> rad = 360°. Stewart, <em>Precalculus</em> 7e, §6.1, p. 475 (pdf 502), Figure 10: the radian measure is the number of "radiuses" that fit in the arc.&#160;<a class="footnote-backref" href="#fnref:full" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:full" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:full" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:size">
+<p>Stewart §6.1, p. 473 (pdf 500): <span class="math">180^\circ = \pi</span> rad, 1 rad ≈ 57.296° and 1° ≈ 0.01745 rad; Figure 4 shows an angle of 1 rad. Schaum's §1.3, p. 2 (pdf 13): 1 rad = 180°/π ≈ 57.296°.&#160;<a class="footnote-backref" href="#fnref:size" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:size" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:size" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:arc">
+<p>Schaum's §1.4, p. 3 (pdf 14), Fig. 1.4: <span class="nobr"><span class="math">s = r\theta</span>,</span> arc length = radius × central angle in radians. Washington §8.4, p. 264, Eq. (8.9).&#160;<a class="footnote-backref" href="#fnref:arc" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:v">
+<p>Stewart §6.1, p. 477 (pdf 504): angular speed <span class="nobr"><span class="math">\omega = \theta/t</span>,</span> linear speed <span class="nobr"><span class="math">v = s/t</span>,</span> and <span class="nobr"><span class="math">v = s/t = r\theta/t = r\omega</span>.</span> Washington §8.4, p. 265, Eqs. (8.11) and (8.12): the same, by dividing both sides of <span class="math">s = \theta r</span> by <span class="nobr"><span class="math">t</span>.</span>&#160;<a class="footnote-backref" href="#fnref:v" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:v" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:only">
+<p>Stewart §6.1, p. 476 (pdf 503), margin note: the formula <span class="math">s = r\theta</span> is true only when <span class="math">\theta</span> is measured in radians.&#160;<a class="footnote-backref" href="#fnref:only" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:only" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:radius">
+<p>Stewart §6.1, p. 477 (pdf 504): angular speed doesn't depend on the radius of the circle, only on the angle, and <span class="nobr"><span class="math">v = r\omega</span>.</span>&#160;<a class="footnote-backref" href="#fnref:radius" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:conv">
+<p>Washington §8.3, p. 260, Example 1: multiply by <span class="math">(\pi\,\text{rad}/180^\circ)</span> to get radians and by <span class="math">(180^\circ/\pi\,\text{rad})</span> to get degrees, "a procedure identical to that of all unit conversions": you multiply by one. Stewart §6.1, p. 473 (pdf 500), Example 1.&#160;<a class="footnote-backref" href="#fnref:conv" title="Jump back to footnote 9 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:conv" title="Jump back to footnote 9 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:conv" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:frac">
+<p>Stewart §6.1, p. 475 (pdf 502): an angle of <span class="math">\theta</span> radians is subtended by the fraction <span class="math">\theta/(2\pi)</span> of the circumference, so <span class="nobr"><span class="math">s = \frac{\theta}{2\pi}(2\pi r) = \theta r</span>.</span>&#160;<a class="footnote-backref" href="#fnref:frac" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:unitless">
+<p>Washington §8.3, p. 261: π is the ratio of two lengths, so "radians have no units".&#160;<a class="footnote-backref" href="#fnref:unitless" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:drop">
+<p>Washington §8.4, p. 266, Example 4: <span class="nobr"><span class="math">v = (0.125\,\text{rad/s})(90.0\,\text{m}) = 11.3\,\text{m/s}</span>,</span> because "radians are numbers and are not included in the final set of units".&#160;<a class="footnote-backref" href="#fnref:drop" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:mode">
+<p>Washington §8.3, p. 261, Common Error and Example 4: radian mode is for evaluating a trig function of an angle given in radians, so check the mode before you trust the calculator.&#160;<a class="footnote-backref" href="#fnref:mode" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:arcunit">
+<p>Schaum's §1.4, p. 3 (pdf 14), the note: <span class="math">s</span> and <span class="math">r</span> can be in any unit of length, but it must be the same unit.&#160;<a class="footnote-backref" href="#fnref:arcunit" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:rpm">
+<p>Schaum's, Solved Problem 1.11, p. 7 (pdf 18): 48 r/min is <span class="math">96\pi</span> rad/min, or 301.6 rad/min, and dividing by 60 s/min gives <span class="math">8\pi/5</span> rad/s, or 5.03 rad/s. Washington §8.4, p. 265: angular velocity also comes in °/s and r/min, and must be changed to radians per unit of time before using <span class="nobr"><span class="math">v = \omega r</span>.</span>&#160;<a class="footnote-backref" href="#fnref:rpm" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:rpm" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:vunits">
+<p>Schaum's §1.7, p. 5 (pdf 16), the note: <span class="math">v</span> and <span class="math">\omega</span> use the same unit of time, and <span class="math">r</span> and <span class="math">v</span> the same unit of length.&#160;<a class="footnote-backref" href="#fnref:vunits" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:diam">
+<p>Stewart §6.1, p. 477 (pdf 504), Example 7: wheels 26 in. in diameter have a radius of 13 in. (half the diameter). Schaum's §1.7, p. 6 (pdf 17), Example 1.8: a wheel 18 cm in diameter, <span class="math">v = 9(2\pi) = 18\pi</span> cm/s.&#160;<a class="footnote-backref" href="#fnref:diam" title="Jump back to footnote 17 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:diam" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:turn">
+<p>Stewart §6.1, p. 477 (pdf 504), Example 6: in 10 s the stone makes 15 turns, so it travels <span class="nobr"><span class="math">15 \times 2\pi r</span>.</span>&#160;<a class="footnote-backref" href="#fnref:turn" title="Jump back to footnote 18 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:turn" title="Jump back to footnote 18 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:turn" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:final">
+<p>Washington §1.3, p. 20, Learning Tip: round off the final result, not the intermediate steps. Schaum's, Supplementary Problems 1.16 and 1.17, p. 8 (pdf 19): the answers give radians to four decimal places and degrees to hundredths.&#160;<a class="footnote-backref" href="#fnref:final" title="Jump back to footnote 19 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:final" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex1">
+<p>The same conversions in Schaum's, Solved Problems 1.1 and 1.2, p. 6 (pdf 17), for example <span class="math">165.7^\circ = 2.8920</span> rad and <span class="nobr"><span class="math">2\,\text{rad} = 114.59^\circ</span>.</span> Washington §8.3, p. 260, Example 1: <span class="math">18.0^\circ = 0.314</span> rad and <span class="nobr"><span class="math">2.000\,\text{rad} = 114.6^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:ex1" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex2">
+<p>Stewart §6.1, p. 476 (pdf 503), Example 4(a): <span class="math">30^\circ = \pi/6</span> rad, then <span class="math">s = r\theta = 10 \cdot \pi/6 = 5\pi/3</span> m. Schaum's, Solved Problem 1.3, p. 7 (pdf 18): the tip of a 12 cm minute hand in 20 min, <span class="math">s = r\theta = 8\pi = 25.1</span> cm.&#160;<a class="footnote-backref" href="#fnref:ex2" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:belt">
+<p>Washington §8.4, p. 266, before Example 6: pulleys joined by a belt have the same linear velocity on their edges, and Example 6 takes the belt's speed as the pulley's. Schaum's §1.7, p. 6 (pdf 17), Example 1.8: for a wheel turned by a belt, the belt's linear velocity is found as the rim's, <span class="nobr"><span class="math">v = r\omega</span>.</span>&#160;<a class="footnote-backref" href="#fnref:belt" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex3">
+<p>Schaum's, Solved Problem 1.12, pp. 7–8 (pdf 18–19): a wheel 4 ft in diameter at 80 r/min turns at <span class="math">8\pi/3</span> rad/s, and its rim moves at 16.8 ft/s. Stewart §6.1, p. 477 (pdf 504), Example 7: a bicycle wheel at 125 rpm.&#160;<a class="footnote-backref" href="#fnref:ex3" title="Jump back to footnote 23 in the text">&#8617;</a></p>
+</li>
+<li id="fn:diag">
+<p>Your Diagnostic 1, item B4b.&#160;<a class="footnote-backref" href="#fnref:diag" title="Jump back to footnote 24 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a1-2">
+<p>Your Assignment 1, item 2.&#160;<a class="footnote-backref" href="#fnref:a1-2" title="Jump back to footnote 25 in the text">&#8617;</a></p>
+</li>
+<li id="fn:los">
+<p>Schaum's §11.2, p. 110 (pdf 121): in any triangle, a side divided by the sine of the opposite angle gives the same number for all three sides.&#160;<a class="footnote-backref" href="#fnref:los" title="Jump back to footnote 26 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sp47">
+<p>Schaum's, Solved Problem 4.7, p. 46 (pdf 57): only the two legs, <span class="math">a = 43.9</span> and <span class="nobr"><span class="math">b = 24.3</span>,</span> are given. <span class="math">\tan A = a/b</span> gives <span class="nobr"><span class="math">A = 61.0^\circ</span>,</span> then <span class="math">B = 90^\circ - A = 29.0^\circ</span> and <span class="nobr"><span class="math">c = 50.2</span>.</span> Schaum's §4.1, p. 39 (pdf 50): the acute angles add up to <span class="nobr"><span class="math">90^\circ</span>,</span> and the third side can come from the Pythagorean theorem.&#160;<a class="footnote-backref" href="#fnref:sp47" title="Jump back to footnote 27 in the text">&#8617;</a></p>
+</li>
+<li id="fn:proc">
+<p>Washington §4.4, p. 137, <em>Procedure for Solving a Right Triangle</em>: check that the largest side is opposite the largest angle. The Learning Tip on the same page: work from the given values where you can, because an error in a computed value carries into the next one.&#160;<a class="footnote-backref" href="#fnref:proc" title="Jump back to footnote 28 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:proc" title="Jump back to footnote 28 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a1-round">
+<p>Your Assignment 1, items 1a and 6, and probably item 3 (<span class="math">40.73^\circ</span> for <span class="nobr"><span class="math">40.739^\circ</span>,</span> at the edge of the photo).&#160;<a class="footnote-backref" href="#fnref:a1-round" title="Jump back to footnote 29 in the text">&#8617;</a></p>
+</li>
+<li id="fn:round">
+<p>Washington §1.3, p. 18, <em>Rounding Off Measured Values</em>: the round half up rule. If the next digit is 4 or less, round down; if it's 5 or more, round up. Its example rounds 168.2437 to 168.24.&#160;<a class="footnote-backref" href="#fnref:round" title="Jump back to footnote 30 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a1-4">
+<p>Your Assignment 1, item 4: <span class="nobr"><span class="math">\tan^{-1}(34/45)</span>,</span> and Pythagoras then <span class="nobr"><span class="math">\sin^{-1}(34/56.4)</span>,</span> both gave <span class="nobr"><span class="math">37.07^\circ</span>.</span> The book problem is Schaum's 4.29, p. 52 (pdf 63).&#160;<a class="footnote-backref" href="#fnref:a1-4" title="Jump back to footnote 31 in the text">&#8617;</a></p>
+</li>
+<li id="fn:polya">
+<p>Stewart, Prologue, <em>Principles of Problem Solving</em>, p. P1 (pdf 24): the first step is to read the problem and ask "What are the given quantities?".&#160;<a class="footnote-backref" href="#fnref:polya" title="Jump back to footnote 32 in the text">&#8617;</a></p>
+</li>
+<li id="fn:r1">
+<p>Schaum's §1.3–1.4, pp. 2–3 (pdf 13–14).&#160;<a class="footnote-backref" href="#fnref:r1" title="Jump back to footnote 33 in the text">&#8617;</a></p>
+</li>
+<li id="fn:r2">
+<p>Schaum's §1.7, p. 5 (pdf 16), and Solved Problems 1.11–1.12, pp. 7–8 (pdf 18–19).&#160;<a class="footnote-backref" href="#fnref:r2" title="Jump back to footnote 34 in the text">&#8617;</a></p>
+</li>
+<li id="fn:min">
+<p>Schaum's, Solved Problem 1.2(c), p. 6 (pdf 17): <span class="math">22.92^\circ</span> "or <span class="math">22^\circ 55.2'</span>". Washington §8.4, p. 265: r/min is the same as rpm.&#160;<a class="footnote-backref" href="#fnref:min" title="Jump back to footnote 35 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Books:</strong> Corke, <em>Robotics, Vision and Control: Fundamental Algorithms in Python</em>, 3rd ed. · Moyer and Ayres, <em>Schaum's Outline of Trigonometry</em>, 4th ed. · Stewart, Redlin and Watson, <em>Precalculus: Mathematics for Calculus</em>, 7th ed. · Washington, Evans, Fabbroni Martin and Boue, <em>Basic Technical Mathematics with Calculus</em>, SI version, 11th ed. (an EPUB, cited by its printed page numbers). "pdf N" is the page number in the PDF file.</p></article><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>

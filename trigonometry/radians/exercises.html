@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 2 exercises · Math for Robotics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">Math for Robotics</a></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../trigonometry/index.html">Trigonometry</a> › Radians and angular speed</nav>
+<p class="kind">Exercises</p><h1>Assignment 2 exercises</h1><p class="meta">Assignment 2 · Fri 4 Dec 2026 · Skills T4, N4, T3</p><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav><article><h2 id="warm-up">Warm-up</h2>
+<p><strong>W1.</strong> Right angle at <span class="nobr"><span class="math">C</span>.</span> <span class="math">a = 29.4</span> and <span class="nobr"><span class="math">b = 17.8</span>.</span> Find <span class="nobr"><span class="math">A</span>,</span> <span class="math">B</span> and <span class="nobr"><span class="math">c</span>.</span><sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Round to the nearest hundredth: &nbsp; <span class="nobr">a) <span class="math">57.2958^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">26.5651^\circ</span></span> &nbsp; <span class="nobr">c) <span class="math">0.38397\,\text{rad}</span></span><sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<p><strong>W3.</strong> Un convoyeur avance à <span class="nobr"><span class="math">0{,}45\,\text{m/s}</span>.</span> Exprimez cette vitesse en mm/min.<sup id="fnref:w3"><a class="footnote-ref" href="#fn:w3">3</a></sup></p>
+<h2 id="exercises">Exercises</h2>
+<p><strong>1.</strong> Express in radians: &nbsp; <span class="nobr">a) <span class="math">25^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">160^\circ</span></span> &nbsp; <span class="nobr">c) <span class="math">18.34^\circ</span></span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">4</a></sup></p>
+<p><strong>2.</strong> Express in degrees: &nbsp; <span class="nobr">a) <span class="math">\tfrac{1}{4}\,\text{rad}</span></span> &nbsp; <span class="nobr">b) <span class="math">\tfrac{7}{5}\,\text{rad}</span></span><sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">5</a></sup></p>
+<p><strong>3.</strong> A robot's axis 1 turns through <span class="nobr"><span class="math">40^\circ</span>.</span> Its TCP is 1.2 m from the axis.<sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">6</a></sup><br>
+a) How far does the TCP travel along its arc, in mm?<br>
+b) On the next move, the TCP travels 600 mm along the same circle. Through what angle did the axis turn, in radians and in degrees?</p>
+<p><strong>4.</strong> A flywheel of radius 10 cm turns at 900 rpm. How fast does a point on its rim move, in m/s?<sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">7</a></sup></p>
+<p><strong>5.</strong> A 550 mm arm turns at 25 rpm. Find its angular speed in rad/s and the speed of the tool at its tip in m/s.<sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">8</a></sup></p>
+<p><strong>6.</strong> L'axe 6 d'un robot tourne à <span class="math">360^\circ</span>/s. Le point central de l'outil (TCP) est à 120 mm de l'axe. Déterminez la vitesse angulaire en rad/s et la vitesse linéaire du TCP en m/s. Arrondissez au centième près.<sup id="fnref:p6"><a class="footnote-ref" href="#fn:p6">9</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Retests your Assignment 1, item 2: two legs and no hypotenuse. Round the answers, don't cut them off. Review: <a href="index.html#two-legs-no-hypotenuse">lesson §5, two legs</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>Retests your Assignment 1, items 1a, 3 and 6. Review: <a href="index.html#round-dont-cut-off">lesson §5, round, don't cut off</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w3">
+<p>Retests your Diagnostic 1, item A4a: convert both units, the metres and the seconds. Review: the chain of fractions equal to one in <a href="index.html#example-3-from-rpm-to-belt-speed">lesson Example 3</a>.&#160;<a class="footnote-backref" href="#fnref:w3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Moyer and Ayres, <em>Schaum's Outline of Trigonometry</em>, 4th ed., Supplementary Problem 1.16 (a), (b) and (f), p. 8 (pdf 19). The answers are printed right after the problem: cover them while you work, then check and mark ✓ or ✗.&#160;<a class="footnote-backref" href="#fnref:p1" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>Schaum's, Supplementary Problem 1.17 (d) and (e), p. 8 (pdf 19), answers printed after the problem. Retests your Diagnostic 1, item B4b. Review: <a href="index.html#4-one-radian-is-not-a-full-turn">lesson §4</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>Retests your Diagnostic 1, item B5a. Method: <a href="index.html#example-2-how-far-the-tool-travels">lesson Example 2</a>.&#160;<a class="footnote-backref" href="#fnref:p3" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>Schaum's, Supplementary Problem 1.28, p. 9 (pdf 20), answer printed after the problem. Schaum's writes the speed as 900 r/min.&#160;<a class="footnote-backref" href="#fnref:p4" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Retests your Diagnostic 1, items B5b and B5c. Method: <a href="index.html#example-3-from-rpm-to-belt-speed">lesson Example 3</a>.&#160;<a class="footnote-backref" href="#fnref:p5" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p6">
+<p>In French, in Quebec notation: answer with a decimal comma, in either language. From °/s to rad/s: <a href="index.html#2-the-method">lesson §2, step 3</a>.&#160;<a class="footnote-backref" href="#fnref:p6" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></article><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>
