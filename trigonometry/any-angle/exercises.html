@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 3 exercises · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="exercises.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="exercises.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../trigonometry/index.html">Trigonometry</a> › Any angle: the unit circle and the quadrant signs</nav>
+<p class="kind">Exercises</p><h1>Assignment 3 exercises</h1><p class="meta">Assignment 3 · Fri 4 Dec 2026 · Skills T5, T6, T4, N3</p><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav><article><h2 id="warm-up">Warm-up</h2>
+<p><strong>W1.</strong> Un bras de 310 mm tourne à 55 tr/min. Trouvez sa vitesse angulaire en rad/s et la vitesse de l'outil à son extrémité en m/s. Arrondissez au centième près, à la fin seulement.<sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Round to the nearest hundredth: &nbsp; <span class="nobr">a) <span class="math">47.2851^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">0.6195\,\text{rad}</span></span> &nbsp; <span class="nobr">c) <span class="math">213.8449^\circ</span></span><sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<p><strong>W3.</strong> Écrivez <span class="math">0{,}000\,006\,8\,\text{F}</span> en notation scientifique, puis avec le bon préfixe : µF ou nF ?<sup id="fnref:w3"><a class="footnote-ref" href="#fn:w3">3</a></sup></p>
+<h2 id="exercises">Exercises</h2>
+<p><strong>1.</strong> Find the reference angle: &nbsp; <span class="nobr">a) <span class="math">120^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">200^\circ</span></span> &nbsp; <span class="nobr">c) <span class="math">285^\circ</span></span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">4</a></sup></p>
+<p><strong>2.</strong> Find all the angles <span class="nobr"><span class="math">\theta</span>,</span> with <span class="nobr"><span class="math">0^\circ \le \theta &lt; 360^\circ</span>,</span> for which: &nbsp; <span class="nobr">c) <span class="math">\sin\theta = -0.6180</span></span> &nbsp; <span class="nobr">d) <span class="math">\cos\theta = 0.5125</span></span> &nbsp; <span class="nobr">e) <span class="math">\tan\theta = -1.5301</span></span><sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">5</a></sup></p>
+<p><strong>3.</strong> For each one, give the quadrant, the reference angle and the sign, then the value: &nbsp; <span class="nobr">a) <span class="math">\cos 160^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">\sin 255^\circ</span></span> &nbsp; <span class="nobr">c) <span class="math">\tan 305^\circ</span></span><sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">6</a></sup></p>
+<p><strong>4.</strong> Sans la touche tan : calculez <span class="math">\sin 230^\circ</span> et <span class="nobr"><span class="math">\cos 230^\circ</span>,</span> puis <span class="math">\tan 230^\circ</span> à partir des deux. Vérifiez ensuite avec la touche tan.<sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">7</a></sup></p>
+<p><strong>5.</strong> A 650 mm arm, seen from above, turns about axis 1 to <span class="nobr"><span class="math">145^\circ</span>.</span> Find the <span class="math">x</span> and <span class="math">y</span> of its tip, in mm from the axis.<sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">8</a></sup></p>
+<p><strong>6.</strong> Le point <span class="nobr"><span class="math">(-420, -315)</span>,</span> en mm, est sur le côté terminal d'un angle <span class="nobr"><span class="math">\theta</span>.</span> Trouvez <span class="nobr"><span class="math">r</span>,</span> <span class="nobr"><span class="math">\sin\theta</span>,</span> <span class="math">\cos\theta</span> et <span class="nobr"><span class="math">\tan\theta</span>,</span> puis l'angle <span class="math">\theta</span> entre <span class="math">0^\circ</span> et <span class="nobr"><span class="math">360^\circ</span>.</span><sup id="fnref:p6"><a class="footnote-ref" href="#fn:p6">9</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Retests your Assignment 2, items W1 and 5: keep all the digits of <span class="math">\omega</span> for the next step, and round only <span class="nobr"><span class="math">v</span>.</span> Answer in either language. Review: <a href="index.html#keep-every-digit-until-the-last-line">lesson §5, keep every digit</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>Retests your Assignment 2, items W2a, W2b and 3a. Review: <a href="index.html#a-5-rounds-up">lesson §5, a 5 rounds up</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w3">
+<p>Retests your Diagnostic 1, items A3 and A3c: the power of ten, and micro or nano. Review: <a href="index.html#micro-and-nano">lesson §5, micro and nano</a>.&#160;<a class="footnote-backref" href="#fnref:w3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Stewart, Redlin and Watson, <em>Precalculus</em> 7th ed., §6.3, Exercise 5, p. 498 (pdf 525). The answers are at the back of the book, p. A44 (pdf 1025). Method: <a href="index.html#2-the-method">lesson §2, step 2</a>.&#160;<a class="footnote-backref" href="#fnref:p1" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>Moyer and Ayres, <em>Schaum's Outline of Trigonometry</em>, 4th ed., Supplementary Problem 6.15 (c), (d) and (e), p. 73 (pdf 84). The answers are printed right after the problem, in degrees and minutes and then in decimal degrees: cover them while you work, then check and mark ✓ or ✗. Retests your Diagnostic 1, item B7b. Method: <a href="index.html#example-3-the-angle-that-puts-the-tip-there">lesson Example 3</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>Retests your Diagnostic 1, item B7a, with new angles. Method: <a href="index.html#example-1-sine-cosine-and-tangent-of-215">lesson Example 1</a>.&#160;<a class="footnote-backref" href="#fnref:p3" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>Retests your Diagnostic 1, item B6. Review: <a href="index.html#4-tangent-is-sine-over-cosine-not-angle-over-angle">lesson §4</a>.&#160;<a class="footnote-backref" href="#fnref:p4" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Method: <a href="index.html#example-2-where-is-the-tool">lesson Example 2</a>.&#160;<a class="footnote-backref" href="#fnref:p5" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p6">
+<p>Retests your Diagnostic 1, items B7b and B8b: an angle from a value, in the right quadrant. Method: <a href="index.html#sine-cosine-and-tangent-from-a-point">lesson §1</a>, then <a href="index.html#example-3-the-angle-that-puts-the-tip-there">Example 3</a>.&#160;<a class="footnote-backref" href="#fnref:p6" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p></content>
+</invoke></p></article><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>

@@ -75,6 +75,33 @@ blockquote { margin: 12px 0; padding: 4px 14px; border-left: 3px solid var(--lin
 .tile .s, .tile .c { font-size: .85rem; color: var(--muted); }
 .tile:hover { border-color: var(--accent); }
 
+.card .links.alt { font-size: .88rem; color: var(--muted); }
+.card .links.alt a { font-weight: 500; }
+
+/* progress bars, read from progress/skills.md at build time */
+.progress {
+  display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px 14px; margin: 0 0 14px;
+}
+.prog p { margin: 0; }
+.ptop { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pname { font-weight: 650; }
+.pname a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); }
+.pval { font-weight: 650; color: var(--accent); font-variant-numeric: tabular-nums; }
+.pbar { height: 10px; margin: 5px 0 4px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.pbar > span { display: block; height: 100%; min-width: 2px; background: var(--accent); border-radius: 999px; }
+.psub { font-size: .85rem; color: var(--muted); }
+.plegend { margin: 0; font-size: .82rem; color: var(--muted); }
+ul.skills { list-style: none; margin: 0; padding: 0; }
+ul.skills li {
+  display: grid; grid-template-columns: 2.6em 1fr auto; gap: 8px; align-items: baseline;
+  margin: 0; padding: 6px 0; border-top: 1px solid var(--line); font-size: .92rem;
+}
+.sid { font-weight: 650; color: var(--muted); }
+.lvl { display: inline-flex; gap: 3px; }
+.lvl i { display: block; width: 12px; height: 9px; border-radius: 2px; background: var(--line); }
+.lvl i.on { background: var(--accent); }
+
 /* tabs between the pages of one document */
 .tabs { display: flex; gap: 6px; margin: 10px 0 14px; }
 .tab {

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices du devoir 3 · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="exercises.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="exercises.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../trigonometry/index.html">Trigonométrie</a> › N&#x27;importe quel angle : le cercle trigonométrique et les signes par quadrant</nav>
+<p class="kind">Exercices</p><h1>Exercices du devoir 3</h1><p class="meta">Devoir 3 · ven. 4 déc. 2026 · Compétences T5, T6, T4, N3</p><nav class="tabs"><a class="tab" href="index.fr.html">Leçon</a><a class="tab on" href="exercises.fr.html">Exercices</a></nav><article><h2 id="echauffement">Échauffement</h2>
+<p><strong>W1.</strong> Un bras de 310 mm tourne à 55 tr/min. Trouvez sa vitesse angulaire en rad/s et la vitesse de l'outil à son extrémité en m/s. Arrondissez au centième près, à la fin seulement.<sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Arrondissez au centième près : &nbsp; <span class="nobr">a) <span class="math">47{,}2851^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">0{,}6195\,\text{rad}</span></span> &nbsp; <span class="nobr">c) <span class="math">213{,}8449^\circ</span></span><sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<p><strong>W3.</strong> Écrivez <span class="math">0{,}000\,006\,8\,\text{F}</span> en notation scientifique, puis avec le bon préfixe : µF ou nF ?<sup id="fnref:w3"><a class="footnote-ref" href="#fn:w3">3</a></sup></p>
+<h2 id="exercices">Exercices</h2>
+<p><strong>1.</strong> Trouvez l'angle de référence : &nbsp; <span class="nobr">a) <span class="math">120^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">200^\circ</span></span> &nbsp; <span class="nobr">c) <span class="math">285^\circ</span></span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">4</a></sup></p>
+<p><strong>2.</strong> Trouvez tous les angles <span class="nobr"><span class="math">\theta</span>,</span> avec <span class="nobr"><span class="math">0^\circ \le \theta &lt; 360^\circ</span>,</span> tels que : &nbsp; <span class="nobr">c) <span class="math">\sin\theta = -0{,}6180</span></span> &nbsp; <span class="nobr">d) <span class="math">\cos\theta = 0{,}5125</span></span> &nbsp; <span class="nobr">e) <span class="math">\tan\theta = -1{,}5301</span></span><sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">5</a></sup></p>
+<p><strong>3.</strong> Pour chacun, donnez le quadrant, l'angle de référence et le signe, puis la valeur : &nbsp; <span class="nobr">a) <span class="math">\cos 160^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">\sin 255^\circ</span></span> &nbsp; <span class="nobr">c) <span class="math">\tan 305^\circ</span></span><sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">6</a></sup></p>
+<p><strong>4.</strong> Sans la touche tan : calculez <span class="math">\sin 230^\circ</span> et <span class="nobr"><span class="math">\cos 230^\circ</span>,</span> puis <span class="math">\tan 230^\circ</span> à partir des deux. Vérifiez ensuite avec la touche tan.<sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">7</a></sup></p>
+<p><strong>5.</strong> Un bras de 650 mm, vu de dessus, tourne autour de l'axe 1 jusqu'à <span class="nobr"><span class="math">145^\circ</span>.</span> Trouvez le <span class="math">x</span> et le <span class="math">y</span> de son extrémité, en mm par rapport à l'axe.<sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">8</a></sup></p>
+<p><strong>6.</strong> Le point <span class="nobr"><span class="math">(-420, -315)</span>,</span> en mm, est sur le côté terminal d'un angle <span class="nobr"><span class="math">\theta</span>.</span> Trouvez <span class="nobr"><span class="math">r</span>,</span> <span class="nobr"><span class="math">\sin\theta</span>,</span> <span class="math">\cos\theta</span> et <span class="nobr"><span class="math">\tan\theta</span>,</span> puis l'angle <span class="math">\theta</span> entre <span class="math">0^\circ</span> et <span class="nobr"><span class="math">360^\circ</span>.</span><sup id="fnref:p6"><a class="footnote-ref" href="#fn:p6">9</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Retour sur votre devoir 2, items W1 et 5 : gardez tous les chiffres de <span class="math">\omega</span> pour l'étape suivante, et n'arrondissez que <span class="nobr"><span class="math">v</span>.</span> Répondez dans la langue de votre choix. Révision : <a href="index.fr.html#gardez-tous-les-chiffres-jusqua-la-derniere-ligne">leçon §5, gardez tous les chiffres</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Retour à la note 1 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>Retour sur votre devoir 2, items W2a, W2b et 3a. Révision : <a href="index.fr.html#un-5-arrondit-vers-le-haut">leçon §5, un 5 arrondit vers le haut</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Retour à la note 2 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:w3">
+<p>Retour sur votre Diagnostic 1, items A3 et A3c : la puissance de dix, et micro ou nano. Révision : <a href="index.fr.html#micro-et-nano">leçon §5, micro et nano</a>.&#160;<a class="footnote-backref" href="#fnref:w3" title="Retour à la note 3 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Stewart, Redlin et Watson, <em>Precalculus</em> 7<sup>e</sup> éd., §6.3, Exercise 5, p. 498 (pdf 525). Les réponses sont à la fin du livre, p. A44 (pdf 1025). Méthode : <a href="index.fr.html#2-la-methode">leçon §2, étape 2</a>.&#160;<a class="footnote-backref" href="#fnref:p1" title="Retour à la note 4 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>Moyer et Ayres, <em>Schaum's Outline of Trigonometry</em>, 4<sup>e</sup> éd., Supplementary Problem 6.15 (c), (d) et (e), p. 73 (pdf 84). Les réponses sont imprimées juste après le problème, en degrés et minutes puis en degrés décimaux : cachez-les pendant que vous travaillez, puis vérifiez et marquez ✓ ou ✗. Le livre écrit les nombres avec un point décimal. Retour sur votre Diagnostic 1, item B7b. Méthode : <a href="index.fr.html#exemple-3-langle-qui-place-lextremite-a-cet-endroit">exemple 3 de la leçon</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Retour à la note 5 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>Retour sur votre Diagnostic 1, item B7a, avec de nouveaux angles. Méthode : <a href="index.fr.html#exemple-1-sinus-cosinus-et-tangente-de-215">exemple 1 de la leçon</a>.&#160;<a class="footnote-backref" href="#fnref:p3" title="Retour à la note 6 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>Retour sur votre Diagnostic 1, item B6. Révision : <a href="index.fr.html#4-la-tangente-cest-le-sinus-sur-le-cosinus-pas-langle-sur-langle">leçon §4</a>.&#160;<a class="footnote-backref" href="#fnref:p4" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Méthode : <a href="index.fr.html#exemple-2-ou-est-loutil">exemple 2 de la leçon</a>.&#160;<a class="footnote-backref" href="#fnref:p5" title="Retour à la note 8 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p6">
+<p>Retour sur votre Diagnostic 1, items B7b et B8b : un angle à partir d'une valeur, dans le bon quadrant. Méthode : <a href="index.fr.html#sinus-cosinus-et-tangente-a-partir-dun-point">leçon §1</a>, puis l'<a href="index.fr.html#exemple-3-langle-qui-place-lextremite-a-cet-endroit">exemple 3</a>.&#160;<a class="footnote-backref" href="#fnref:p6" title="Retour à la note 9 dans le texte">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p></content>
+</invoke></p></article><nav class="tabs"><a class="tab" href="index.fr.html">Leçon</a><a class="tab on" href="exercises.fr.html">Exercices</a></nav>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>

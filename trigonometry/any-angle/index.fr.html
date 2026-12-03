@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N&#x27;importe quel angle : le cercle trigonométrique et les signes par quadrant · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="index.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../trigonometry/index.html">Trigonométrie</a> › N&#x27;importe quel angle : le cercle trigonométrique et les signes par quadrant</nav>
+<p class="kind">Leçon</p><h1>N&#x27;importe quel angle : le cercle trigonométrique et les signes par quadrant</h1><p class="meta">Devoir 3 · ven. 4 déc. 2026 · Compétences T5</p><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="exercises.fr.html">Exercices</a></nav><article><p>SOH-CAH-TOA fonctionne dans un triangle rectangle, donc s'arrête à <span class="nobr"><span class="math">90^\circ</span>.</span> Les articulations d'un robot, non : le premier axe du poignet d'un PUMA 560 a une course si grande qu'il peut atteindre la même pose avec deux angles séparés de <span class="math">\pi</span> rad (<span class="nobr"><span class="math">180^\circ</span>).</span><sup id="fnref:corke"><a class="footnote-ref" href="#fn:corke">1</a></sup> Pour trouver où est l'outil à <span class="nobr"><span class="math">140^\circ</span>,</span> ou quel angle le place à un endroit donné, le sinus, le cosinus et la tangente doivent fonctionner pour n'importe quel angle.<sup id="fnref:extend"><a class="footnote-ref" href="#fn:extend">2</a></sup></p>
+<h2 id="1-lidee">1. L'idée</h2>
+<h3 id="sinus-cosinus-et-tangente-a-partir-dun-point">Sinus, cosinus et tangente à partir d'un point</h3>
+<p>Tracez l'angle en <strong>position standard</strong> (<em>standard position</em>) : son sommet à l'origine, son premier côté sur la partie positive de l'axe des <span class="nobr"><span class="math">x</span>.</span> Il tourne dans le <strong>sens antihoraire</strong> (<em>counterclockwise</em>) pour un angle positif, et dans le sens horaire pour un angle négatif.<sup id="fnref:std"><a class="footnote-ref" href="#fn:std">3</a></sup> Prenez n'importe quel point <span class="math">P</span> sur son deuxième côté, le <strong>côté terminal</strong> (<em>terminal side</em>) :<sup id="fnref:def"><a class="footnote-ref" href="#fn:def">4</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 230" role="img" aria-label="Un angle thêta d'environ 140 degrés en position standard. Le point P, de coordonnées x et y, est sur son côté terminal, à la distance r de l'origine. x est négatif, y est positif">
+<path class="l" d="M30 170 L360 170 M210 220 L210 20"/>
+<path class="k" d="M210 170 L110.4 86.4"/>
+<path class="u" d="M110.4 86.4 L110.4 170"/>
+<path class="d" d="M210 170 L110.4 170"/>
+<path class="l" d="M238 170 A28 28 0 0 0 188.6 152"/>
+<circle class="hl" cx="110.4" cy="86.4" r="4"/>
+<text class="a" x="226" y="152">θ</text>
+<text class="a" x="168" y="118">r</text>
+<text class="a" x="118" y="134">y</text>
+<text class="a" x="160" y="190" text-anchor="middle">x</text>
+<text class="a" x="100" y="74" text-anchor="end">P(x, y)</text>
+<text class="s" x="150" y="208" text-anchor="middle">ici, x est négatif</text>
+<text class="s" x="352" y="160" text-anchor="end">axe des x</text>
+<text class="s" x="218" y="32">axe des y</text>
+</svg>
+<figcaption>L'angle <span class="math">\theta</span> tourne dans le sens antihoraire à partir de la partie positive de l'axe des <span class="nobr"><span class="math">x</span>.</span> <span class="math">P</span> est sur son côté terminal, à la distance <span class="math">r</span> de l'origine. Ici, <span class="math">P</span> est à gauche de l'axe des <span class="math">y</span> : son <span class="math">x</span> est négatif.</figcaption>
+</figure>
+
+<p><span class="math display">\sin\theta = \frac{y}{r} \qquad \cos\theta = \frac{x}{r} \qquad \tan\theta = \frac{y}{x}</span></p>
+<ul>
+<li><span class="nobr"><span class="math">\theta</span>,</span> la lettre grecque thêta, est l'<strong>angle</strong>, mesuré à partir de la partie positive de l'axe des <span class="nobr"><span class="math">x</span>,</span> en degrés ou en radians.<sup id="fnref2:std"><a class="footnote-ref" href="#fn:std">3</a></sup></li>
+<li><span class="math">x</span> est l'<strong>abscisse</strong> du point, sa coordonnée horizontale : positive à droite de l'axe des <span class="nobr"><span class="math">y</span>,</span> négative à gauche.<sup id="fnref3:def"><a class="footnote-ref" href="#fn:def">4</a></sup></li>
+<li><span class="math">y</span> est son <strong>ordonnée</strong>, sa coordonnée verticale : positive au-dessus de l'axe des <span class="nobr"><span class="math">x</span>,</span> négative en dessous.<sup id="fnref4:def"><a class="footnote-ref" href="#fn:def">4</a></sup></li>
+<li><span class="math">r</span> est la <strong>distance</strong> de l'origine à <span class="nobr"><span class="math">P</span>,</span> la longueur du côté épais, <span class="nobr"><span class="math">r = \sqrt{x^2 + y^2}</span>.</span> C'est une longueur, donc elle est toujours positive.<sup id="fnref5:def"><a class="footnote-ref" href="#fn:def">4</a></sup></li>
+</ul>
+<p>Pour un angle de moins de <span class="nobr"><span class="math">90^\circ</span>,</span> ce sont les rapports SOH-CAH-TOA : <span class="math">y</span> est le côté opposé, <span class="math">x</span> le côté adjacent et <span class="math">r</span> l'hypoténuse.<sup id="fnref:tri"><a class="footnote-ref" href="#fn:tri">5</a></sup> Au-delà de <span class="nobr"><span class="math">90^\circ</span>,</span> <span class="math">x</span> ou <span class="math">y</span> devient négatif, et c'est de là que viennent les signes.<sup id="fnref:signs"><a class="footnote-ref" href="#fn:signs">6</a></sup></p>
+<h3 id="le-cercle-trigonometrique">Le cercle trigonométrique</h3>
+<p>Les rapports ne dépendent pas du point choisi sur le côté terminal : prenez celui à <span class="nobr"><span class="math">r = 1</span>,</span> sur le <strong>cercle trigonométrique</strong> (<em>unit circle</em>). Avec <span class="nobr"><span class="math">r = 1</span>,</span> les fractions disparaissent :<sup id="fnref:unit"><a class="footnote-ref" href="#fn:unit">7</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 250" role="img" aria-label="Le cercle trigonométrique. Le côté terminal de thêta le coupe en P, dont l'abscisse est cos thêta et l'ordonnée sin thêta">
+<circle class="u" cx="190" cy="130" r="95"/>
+<path class="l" d="M60 130 L330 130 M190 245 L190 15"/>
+<path class="k" d="M190 130 L117.2 68.9"/>
+<path class="d" d="M190 130 L117.2 130"/>
+<path class="d" d="M117.2 130 L117.2 68.9"/>
+<path class="l" d="M214 130 A24 24 0 0 0 171.6 114.6"/>
+<circle class="hl" cx="117.2" cy="68.9" r="4"/>
+<text class="a" x="208" y="112">θ</text>
+<text class="a" x="160" y="92">1</text>
+<text class="a" x="153" y="150" text-anchor="middle">cos θ</text>
+<text class="a" x="111" y="105" text-anchor="end">sin θ</text>
+<text class="a" x="14" y="30">P = (cos θ ; sin θ)</text>
+<text class="s" x="290" y="147" text-anchor="middle">1</text>
+<text class="s" x="92" y="147" text-anchor="middle">−1</text>
+</svg>
+<figcaption>Sur un cercle de rayon 1, le point à l'angle <span class="math">\theta</span> est <span class="math">(\cos\theta\,;\,\sin\theta)</span> : le cosinus dit de combien il est décalé à l'horizontale, le sinus de combien il monte.</figcaption>
+</figure>
+
+<p><span class="math display">\cos\theta = x \qquad \sin\theta = y</span></p>
+<ul>
+<li><span class="math">x</span> et <span class="math">y</span> sont les coordonnées de <span class="nobr"><span class="math">P</span>,</span> le point où le côté terminal coupe le cercle de rayon 1.<sup id="fnref2:unit"><a class="footnote-ref" href="#fn:unit">7</a></sup></li>
+</ul>
+<p>Donc <span class="math">\cos\theta</span> et <span class="math">\sin\theta</span> sont toujours compris entre <span class="math">-1</span> et <span class="nobr"><span class="math">1</span>,</span> et leurs signes sont ceux de <span class="math">x</span> et de <span class="nobr"><span class="math">y</span>.</span></p>
+<h3 id="le-signe-vient-du-quadrant">Le signe vient du quadrant</h3>
+<p>Les axes coupent le plan en quatre <strong>quadrants</strong>, numérotés de I à IV dans le sens antihoraire à partir d'en haut à droite.<sup id="fnref:quadex"><a class="footnote-ref" href="#fn:quadex">8</a></sup> Comme <span class="math">r</span> est positif, <span class="math">\sin\theta</span> a le signe de <span class="nobr"><span class="math">y</span>,</span> <span class="math">\cos\theta</span> celui de <span class="nobr"><span class="math">x</span>,</span> et <span class="math">\tan\theta = y/x</span> est positive quand <span class="math">x</span> et <span class="math">y</span> ont le même signe.<sup id="fnref2:signs"><a class="footnote-ref" href="#fn:signs">6</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 220" role="img" aria-label="Les quatre quadrants. Quadrant I : x et y positifs, les trois fonctions positives. Quadrant II : x négatif, y positif, seul le sinus est positif. Quadrant III : les deux négatifs, seule la tangente est positive. Quadrant IV : x positif, y négatif, seul le cosinus est positif">
+<path class="l" d="M20 110 L360 110 M190 10 L190 210"/>
+<text class="a" x="275" y="50" text-anchor="middle">I : toutes +</text>
+<text class="s" x="275" y="72" text-anchor="middle">x +, y +</text>
+<text class="a" x="105" y="50" text-anchor="middle">II : sin +</text>
+<text class="s" x="105" y="72" text-anchor="middle">x −, y +</text>
+<text class="a" x="105" y="160" text-anchor="middle">III : tan +</text>
+<text class="s" x="105" y="182" text-anchor="middle">x −, y −</text>
+<text class="a" x="275" y="160" text-anchor="middle">IV : cos +</text>
+<text class="s" x="275" y="182" text-anchor="middle">x +, y −</text>
+<text class="s" x="352" y="102" text-anchor="end">0°</text>
+<text class="s" x="198" y="24">90°</text>
+<text class="s" x="28" y="102">180°</text>
+<text class="s" x="198" y="204">270°</text>
+</svg>
+<figcaption>Les fonctions positives dans chaque quadrant. Lisez I, II, III, IV : <strong>T</strong>outes, <strong>S</strong>in, <strong>T</strong>an, <strong>C</strong>os (en anglais, « All Students Take Calculus »). Les autres y sont négatives.</figcaption>
+</figure>
+
+<h3 id="langle-de-reference">L'angle de référence</h3>
+<p>L'<strong>angle de référence</strong> (<em>reference angle</em>), <span class="nobr"><span class="math">\theta_{\text{réf}}</span>,</span> est l'angle aigu entre le côté terminal et l'axe des <span class="nobr"><span class="math">x</span>.</span><sup id="fnref:ref"><a class="footnote-ref" href="#fn:ref">9</a></sup> C'est l'angle du triangle rectangle qu'on peut tracer sous <span class="nobr"><span class="math">P</span>,</span> quel que soit le quadrant :</p>
+<figure class="fig">
+<svg viewBox="0 0 380 275" role="img" aria-label="Quatre petits croquis, un par quadrant, chacun avec un angle thêta et son angle de référence thêta réf, l'angle aigu entre le côté terminal et l'axe des x">
+<path class="l" d="M25 80 L165 80 M95 30 L95 130 M215 80 L355 80 M285 30 L285 130 M25 215 L165 215 M95 165 L95 265 M215 215 L355 215 M285 165 L285 265"/>
+<path class="k" d="M95 80 L130.4 37.9 M285 80 L242.9 44.6 M95 215 L52.9 250.4 M285 215 L320.4 257.1"/>
+<path class="d" d="M121 80 A26 26 0 0 0 111.7 60.1 M265.1 63.3 A26 26 0 0 0 259 80 M69 215 A26 26 0 0 0 75.1 231.7 M301.7 234.9 A26 26 0 0 0 311 215"/>
+<path class="l" d="M298 80 A13 13 0 0 0 275 71.6 M108 215 A13 13 0 1 0 85 223.4 M298 215 A13 13 0 1 0 293.4 225"/>
+<text x="95" y="20" text-anchor="middle">I : θréf = θ</text>
+<text x="285" y="20" text-anchor="middle">II : θréf = 180° − θ</text>
+<text x="95" y="155" text-anchor="middle">III : θréf = θ − 180°</text>
+<text x="285" y="155" text-anchor="middle">IV : θréf = 360° − θ</text>
+<text class="a" x="133" y="68">θréf</text>
+<text class="a" x="240" y="70" text-anchor="end">θréf</text>
+<text class="a" x="50" y="236" text-anchor="end">θréf</text>
+<text class="a" x="328" y="232">θréf</text>
+<text class="s" x="291" y="62">θ</text>
+<text class="s" x="101" y="199">θ</text>
+<text class="s" x="291" y="203">θ</text>
+</svg>
+<figcaption>L'arc mince est <span class="nobr"><span class="math">\theta</span>,</span> à partir de la partie positive de l'axe des <span class="nobr"><span class="math">x</span>.</span> L'arc épais est <span class="nobr"><span class="math">\theta_{\text{réf}}</span>,</span> du côté terminal jusqu'à la partie la plus proche de l'axe des <span class="nobr"><span class="math">x</span>.</span> Dans le quadrant I, c'est le même angle.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+\sin\theta &amp;= \pm\sin\theta_{\text{réf}} \\[4pt]
+\cos\theta &amp;= \pm\cos\theta_{\text{réf}} \\[4pt]
+\tan\theta &amp;= \pm\tan\theta_{\text{réf}}
+\end{aligned}</span></p>
+<ul>
+<li><span class="math">\theta</span> est l'angle, de <span class="math">0^\circ</span> à <span class="nobr"><span class="math">360^\circ</span>.</span><sup id="fnref2:ref"><a class="footnote-ref" href="#fn:ref">9</a></sup></li>
+<li><span class="nobr"><span class="math">\theta_{\text{réf}}</span>,</span> qui se lit « thêta réf », est son <strong>angle de référence</strong>, entre <span class="math">0^\circ</span> et <span class="math">90^\circ</span> : l'arc épais.<sup id="fnref3:ref"><a class="footnote-ref" href="#fn:ref">9</a></sup></li>
+<li><span class="math">\pm</span> veut dire « plus ou moins » : le signe est celui que donne le quadrant de <span class="nobr"><span class="math">\theta</span>,</span> d'après la figure précédente.<sup id="fnref2:pm"><a class="footnote-ref" href="#fn:pm">10</a></sup></li>
+</ul>
+<p>Une fonction de n'importe quel angle est donc la même fonction d'un angle aigu, avec un signe devant. Tout le truc est là.<sup id="fnref:pm"><a class="footnote-ref" href="#fn:pm">10</a></sup></p>
+<details class="derive">
+<summary><span class="show">Voir la démonstration</span><span class="hide">Masquer la démonstration</span></summary>
+<div class="derivation">
+<p><strong>Pourquoi <span class="nobr"><span class="math">\sin\theta = \pm\sin\theta_{\text{réf}}</span>.</span></strong> Quatre étapes : poser le triangle rectangle sur les axes, laisser le point aller n'importe où, le ramener par symétrie dans le quadrant I, puis diviser le sinus par le cosinus.</p>
+<h4 id="etape-1-le-triangle-rectangle-sur-les-axes">Étape 1. Le triangle rectangle sur les axes</h4>
+<p>Placez un angle aigu <span class="math">\theta</span> d'un triangle rectangle à l'origine, son côté adjacent sur l'axe des <span class="nobr"><span class="math">x</span>.</span> Le sommet opposé est alors un point <span class="math">P(x, y)</span> : le côté adjacent mesure <span class="nobr"><span class="math">x</span>,</span> le côté opposé <span class="nobr"><span class="math">y</span>,</span> et l'hypoténuse <span class="nobr"><span class="math">r = \sqrt{x^2 + y^2}</span>.</span><sup id="fnref2:tri"><a class="footnote-ref" href="#fn:tri">5</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 210" role="img" aria-label="Un triangle rectangle avec son angle aigu thêta à l'origine : le côté adjacent x sur l'axe des x, le côté opposé y vertical, l'hypoténuse r jusqu'au point P(x, y)">
+<path class="l" d="M40 180 L360 180 M120 200 L120 30"/>
+<path class="k" d="M120 180 L259.3 82.5"/>
+<path class="d" d="M120 180 L259.3 180 L259.3 82.5"/>
+<path class="l" d="M245.3 180 L245.3 166 L259.3 166"/>
+<path class="l" d="M150 180 A30 30 0 0 0 144.6 162.8"/>
+<circle class="hl" cx="259.3" cy="82.5" r="4"/>
+<text class="a" x="156" y="172">θ</text>
+<text class="a" x="202" y="146">r</text>
+<text class="a" x="195" y="174" text-anchor="middle">x</text>
+<text class="a" x="267" y="136">y</text>
+<text class="a" x="266" y="76">P(x, y)</text>
+<text class="s" x="195" y="198" text-anchor="middle">adjacent</text>
+<text class="s" x="267" y="152">opposé</text>
+<text class="s" x="178" y="116" text-anchor="middle" transform="rotate(-35 178 116)">hypoténuse</text>
+</svg>
+<figcaption>L'opposé est <span class="nobr"><span class="math">y</span>,</span> l'adjacent <span class="nobr"><span class="math">x</span>,</span> l'hypoténuse <span class="math">r</span> : SOH-CAH-TOA devient <span class="nobr"><span class="math">\sin\theta = y/r</span>,</span> <span class="nobr"><span class="math">\cos\theta = x/r</span>,</span> <span class="nobr"><span class="math">\tan\theta = y/x</span>.</span></figcaption>
+</figure>
+<p><span class="math display">\begin{aligned}
+\sin\theta &amp;= \frac{\text{opp}}{\text{hyp}} = \frac{y}{r} \\[4pt]
+\cos\theta &amp;= \frac{\text{adj}}{\text{hyp}} = \frac{x}{r} \\[4pt]
+\tan\theta &amp;= \frac{\text{opp}}{\text{adj}} = \frac{y}{x}
+\end{aligned}</span></p>
+<h4 id="etape-2-laisser-le-point-aller-nimporte-ou">Étape 2. Laisser le point aller n'importe où</h4>
+<p>Les membres de droite n'ont besoin que d'un point <span class="math">P(x, y)</span> et de sa distance <span class="nobr"><span class="math">r</span>,</span> et tout angle en a un. On les prend donc comme définition du sinus, du cosinus et de la tangente pour tous les angles.<sup id="fnref6:def"><a class="footnote-ref" href="#fn:def">4</a></sup> Un point plus loin sur le même côté donne un triangle plus grand de même forme (des triangles semblables) : les rapports ne changent pas.<sup id="fnref:similar"><a class="footnote-ref" href="#fn:similar">11</a></sup> Prendre le point à <span class="math">r = 1</span> donne le cercle trigonométrique.<sup id="fnref3:unit"><a class="footnote-ref" href="#fn:unit">7</a></sup></p>
+<h4 id="etape-3-ramener-le-point-dans-le-quadrant-i">Étape 3. Ramener le point dans le quadrant I</h4>
+<p>Prenez <span class="math">\theta</span> dans le quadrant II et son point <span class="nobr"><span class="math">P(-x, y)</span>,</span> où <span class="math">x</span> et <span class="math">y</span> sont des longueurs positives. Faites-en le symétrique par rapport à l'axe des <span class="math">y</span> : <span class="math">(x, y)</span> est un point du côté de l'angle <span class="nobr"><span class="math">\theta_{\text{réf}}</span>,</span> dans le quadrant I, à la même distance <span class="nobr"><span class="math">r</span>.</span><sup id="fnref:mirror"><a class="footnote-ref" href="#fn:mirror">12</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 210" role="img" aria-label="Deux triangles symétriques : le point (x, y) à l'angle de référence dans le quadrant I, et le point (moins x, y) à l'angle thêta dans le quadrant II. Les deux sont à la distance r et font l'angle de référence avec l'axe des x">
+<path class="l" d="M20 170 L360 170 M190 200 L190 20"/>
+<path class="k" d="M190 170 L98.1 92.9"/>
+<path class="u" d="M190 170 L281.9 92.9"/>
+<path class="u" d="M98.1 92.9 L98.1 170 M281.9 92.9 L281.9 170"/>
+<path class="l" d="M235 170 A45 45 0 0 0 155.5 141.1"/>
+<path class="d" d="M220 170 A30 30 0 0 0 213 150.7 M167 150.7 A30 30 0 0 0 160 170"/>
+<circle class="hl" cx="98.1" cy="92.9" r="4"/>
+<circle class="hl" cx="281.9" cy="92.9" r="4"/>
+<text class="a" x="196" y="118">θ</text>
+<text class="a" x="226" y="160">θréf</text>
+<text class="a" x="153" y="160" text-anchor="end">θréf</text>
+<text class="a" x="138" y="122">r</text>
+<text class="a" x="244" y="122">r</text>
+<text class="a" x="90" y="84" text-anchor="end">(−x, y)</text>
+<text class="a" x="290" y="84">(x, y)</text>
+<text class="s" x="104" y="136">y</text>
+<text class="s" x="288" y="136">y</text>
+</svg>
+<figcaption>Le point de <span class="nobr"><span class="math">\theta</span>,</span> <span class="nobr"><span class="math">(-x, y)</span>,</span> et son symétrique <span class="math">(x, y)</span> pour <span class="nobr"><span class="math">\theta_{\text{réf}}</span>.</span> Même <span class="nobr"><span class="math">r</span>,</span> même <span class="nobr"><span class="math">y</span>,</span> et <span class="math">x</span> change de signe.</figcaption>
+</figure>
+<p>Comparez maintenant les rapports :<sup id="fnref2:mirror"><a class="footnote-ref" href="#fn:mirror">12</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\sin\theta &amp;= \frac{y}{r} = \sin\theta_{\text{réf}} \\[4pt]
+\cos\theta &amp;= \frac{-x}{r} = -\cos\theta_{\text{réf}} \\[4pt]
+\tan\theta &amp;= \frac{y}{-x} = -\tan\theta_{\text{réf}}
+\end{aligned}</span></p>
+<p>Les grandeurs sont les mêmes, seuls les signes changent, et ce sont ceux du quadrant II. Les quadrants III et IV se traitent de la même façon, par symétrie par rapport à l'origine et par rapport à l'axe des <span class="nobr"><span class="math">x</span>.</span><sup id="fnref3:mirror"><a class="footnote-ref" href="#fn:mirror">12</a></sup></p>
+<h4 id="etape-4-la-tangente-cest-le-sinus-sur-le-cosinus">Étape 4. La tangente, c'est le sinus sur le cosinus</h4>
+<p>Divisez le sinus par le cosinus : les <span class="math">r</span> s'annulent.<sup id="fnref3:quot"><a class="footnote-ref" href="#fn:quot">13</a></sup></p>
+<p><span class="math display">\frac{\sin\theta}{\cos\theta} = \frac{y/r}{x/r} = \frac{y}{x} = \tan\theta</span></p>
+<p>C'est vrai pour tout angle dont la tangente existe. À <span class="math">90^\circ</span> et à <span class="nobr"><span class="math">270^\circ</span>,</span> <span class="math">x = 0</span> et la tangente n'est pas définie.<sup id="fnref4:quot"><a class="footnote-ref" href="#fn:quot">13</a></sup></p>
+</div>
+</details>
+<h2 id="2-la-methode">2. La méthode</h2>
+<p><strong>Une valeur à n'importe quel angle.</strong> La calculatrice donne <span class="math">\sin 215^\circ</span> avec le bon signe toute seule.<sup id="fnref:calc"><a class="footnote-ref" href="#fn:calc">14</a></sup> Faites-le quand même une fois à la main : les mêmes étapes, à l'envers, servent juste après, et là, la calculatrice ne peut pas aider.</p>
+<ol>
+<li><strong>Esquissez l'angle</strong> et nommez son quadrant : de <span class="math">0^\circ</span> à <span class="nobr"><span class="math">90^\circ</span>,</span> c'est I ; de <span class="math">90^\circ</span> à <span class="nobr"><span class="math">180^\circ</span>,</span> II ; de <span class="math">180^\circ</span> à <span class="nobr"><span class="math">270^\circ</span>,</span> III ; de <span class="math">270^\circ</span> à <span class="nobr"><span class="math">360^\circ</span>,</span> IV.<sup id="fnref2:quadex"><a class="footnote-ref" href="#fn:quadex">8</a></sup></li>
+<li><strong>Angle de référence :</strong> <span class="math">\theta</span> dans I, <span class="math">180^\circ - \theta</span> dans II, <span class="math">\theta - 180^\circ</span> dans III, <span class="math">360^\circ - \theta</span> dans IV.<sup id="fnref4:ref"><a class="footnote-ref" href="#fn:ref">9</a></sup></li>
+<li><strong>Valeur de la fonction à <span class="math">\theta_{\text{réf}}</span> :</strong> elle est positive.<sup id="fnref3:pm"><a class="footnote-ref" href="#fn:pm">10</a></sup></li>
+<li><strong>Signe selon le quadrant :</strong> Toutes, Sin, Tan, Cos.<sup id="fnref3:signs"><a class="footnote-ref" href="#fn:signs">6</a></sup></li>
+</ol>
+<p><strong>Un angle à partir d'une valeur.</strong> Les touches inverses ne donnent qu'un angle chacune : <span class="math">\arcsin</span> et <span class="math">\arctan</span> entre <span class="math">-90^\circ</span> et <span class="nobr"><span class="math">90^\circ</span>,</span> <span class="math">\arccos</span> entre <span class="math">0^\circ</span> et <span class="nobr"><span class="math">180^\circ</span>.</span><sup id="fnref2:calc"><a class="footnote-ref" href="#fn:calc">14</a></sup> Si l'angle cherché est ailleurs, la touche donne le mauvais.<sup id="fnref:commonerr"><a class="footnote-ref" href="#fn:commonerr">15</a></sup></p>
+<ol>
+<li><strong>Le quadrant d'après les signes.</strong> Chaque signe connu laisse deux quadrants ; deux signes n'en laissent qu'un.<sup id="fnref2:ex7"><a class="footnote-ref" href="#fn:ex7">16</a></sup></li>
+<li><strong>Angle de référence :</strong> la touche inverse sur la valeur <strong>sans</strong> son signe moins.<sup id="fnref2:eq83"><a class="footnote-ref" href="#fn:eq83">17</a></sup></li>
+<li><strong>L'angle</strong>, selon le quadrant :<sup id="fnref3:eq83"><a class="footnote-ref" href="#fn:eq83">17</a></sup></li>
+</ol>
+<p><span class="math display">\begin{aligned}
+\text{I : }\ \theta &amp;= \theta_{\text{réf}} \\[4pt]
+\text{II : }\ \theta &amp;= 180^\circ - \theta_{\text{réf}} \\[4pt]
+\text{III : }\ \theta &amp;= 180^\circ + \theta_{\text{réf}} \\[4pt]
+\text{IV : }\ \theta &amp;= 360^\circ - \theta_{\text{réf}}
+\end{aligned}</span></p>
+<ol start="4">
+<li><strong>Vérification :</strong> remettez <span class="math">\theta</span> dans la fonction à la calculatrice. Vous devez retrouver la valeur de départ, signe compris.<sup id="fnref2:ex8"><a class="footnote-ref" href="#fn:ex8">18</a></sup></li>
+</ol>
+<h2 id="3-trois-exemples-resolus">3. Trois exemples résolus</h2>
+<h3 id="exemple-1-sinus-cosinus-et-tangente-de-215">Exemple 1 : sinus, cosinus et tangente de 215°</h3>
+<p>L'axe 1 d'un robot est à <span class="nobr"><span class="math">215^\circ</span>.</span> Trouvez <span class="nobr"><span class="math">\sin 215^\circ</span>,</span> <span class="math">\cos 215^\circ</span> et <span class="math">\tan 215^\circ</span> avec l'angle de référence.</p>
+<figure class="fig">
+<svg viewBox="0 0 380 210" role="img" aria-label="L'angle thêta = 215 degrés dans le quadrant III, avec son angle de référence de 35 degrés entre le côté terminal et la partie négative de l'axe des x">
+<path class="l" d="M30 110 L350 110 M190 200 L190 15"/>
+<path class="k" d="M190 110 L91.7 178.8"/>
+<path class="l" d="M212 110 A22 22 0 1 0 172 122.6"/>
+<path class="d" d="M150 110 A40 40 0 0 0 157.2 132.9"/>
+<text class="a" x="214" y="86">θ = 215°</text>
+<text class="a" x="134" y="132" text-anchor="end">θréf = 35°</text>
+<text class="s" x="62" y="196">quadrant III : tan +</text>
+</svg>
+<figcaption><span class="math">215^\circ</span> dépasse <span class="math">180^\circ</span> de <span class="math">35^\circ</span> : quadrant III, où seule la tangente est positive.</figcaption>
+</figure>
+
+<p>C'est dans le quadrant III, donc <span class="nobr"><span class="math">\theta_{\text{réf}} = 215^\circ - 180^\circ = 35^\circ</span>,</span> et seule la tangente y est positive :<sup id="fnref:ex1"><a class="footnote-ref" href="#fn:ex1">19</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\sin 215^\circ &amp;= -\sin 35^\circ = \mathbf{-0{,}5736} \\[4pt]
+\cos 215^\circ &amp;= -\cos 35^\circ = \mathbf{-0{,}8192} \\[4pt]
+\tan 215^\circ &amp;= +\tan 35^\circ = \mathbf{0{,}7002}
+\end{aligned}</span></p>
+<p>Vérification : la calculatrice donne directement les trois mêmes valeurs.<sup id="fnref3:calc"><a class="footnote-ref" href="#fn:calc">14</a></sup> Et <span class="math">\sin/\cos = -0{,}5736 / -0{,}8192 = 0{,}7002</span> ✓.<sup id="fnref:quot"><a class="footnote-ref" href="#fn:quot">13</a></sup></p>
+<h3 id="exemple-2-ou-est-loutil">Exemple 2 : où est l'outil ?</h3>
+<p>Un bras de 600 mm, vu de dessus, tourne autour de l'axe 1 jusqu'à <span class="nobr"><span class="math">\theta = 140^\circ</span>.</span> Où est son extrémité, en <span class="math">x</span> et en <span class="math">y</span> par rapport à l'axe ?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 215" role="img" aria-label="Vue de dessus : un bras de longueur r = 600 mm à thêta = 140 degrés. Son extrémité est à x à gauche de l'axe et à y au-dessus, tous deux inconnus">
+<path class="l" d="M30 170 L360 170 M240 205 L240 20"/>
+<path class="k" d="M240 170 L117.4 67.2"/>
+<path class="u" d="M117.4 67.2 L117.4 170"/>
+<path class="d" d="M240 170 L117.4 170"/>
+<path class="l" d="M270 170 A30 30 0 0 0 217 150.7"/>
+<circle class="hl" cx="117.4" cy="67.2" r="4"/>
+<circle class="hl" cx="240" cy="170" r="3.5"/>
+<text class="a" x="262" y="146">θ = 140°</text>
+<text class="a" x="189" y="106" text-anchor="middle" transform="rotate(40 189 106)">r = 600 mm</text>
+<text class="a" x="178" y="190" text-anchor="middle">x = ?</text>
+<text class="a" x="111" y="124" text-anchor="end">y = ?</text>
+<text class="s" x="110" y="56" text-anchor="end">extrémité</text>
+<text class="s" x="248" y="190">axe 1</text>
+</svg>
+<figcaption>L'extrémité est le point <span class="math">P</span> du §1, avec <span class="math">r = 600</span> mm. Dans le quadrant II, <span class="math">x</span> sort négatif.</figcaption>
+</figure>
+
+<p>Multipliez <span class="math">\cos\theta = x/r</span> et <span class="math">\sin\theta = y/r</span> par <span class="math">r</span> :<sup id="fnref:polar"><a class="footnote-ref" href="#fn:polar">20</a></sup></p>
+<p><span class="math display">\begin{aligned}
+x &amp;= r\cos\theta = 600\,\text{mm} \times \cos 140^\circ \\[4pt]
+&amp;= 600\,\text{mm} \times (-0{,}76604) \\[4pt]
+&amp;= \mathbf{-459{,}63\,mm} \\[4pt]
+y &amp;= r\sin\theta = 600\,\text{mm} \times \sin 140^\circ \\[4pt]
+&amp;= 600\,\text{mm} \times 0{,}64279 \\[4pt]
+&amp;= \mathbf{385{,}67\,mm}
+\end{aligned}</span></p>
+<p>L'extrémité est à 459,63 mm à gauche de l'axe et à 385,67 mm au-dessus. Vérification : quadrant II, donc <span class="math">x</span> négatif et <span class="math">y</span> positif ✓, et <span class="math">\sqrt{459{,}63^2 + 385{,}67^2} = 600{,}00</span> ✓.<sup id="fnref2:polar"><a class="footnote-ref" href="#fn:polar">20</a></sup></p>
+<h3 id="exemple-3-langle-qui-place-lextremite-a-cet-endroit">Exemple 3 : l'angle qui place l'extrémité à cet endroit</h3>
+<p>Un bras de 500 mm doit placer son extrémité à 350 mm <strong>à gauche</strong> de l'axe 1 (<span class="math">x = -350</span> mm) et <strong>sous</strong> l'axe (<span class="math">y</span> négatif). Quel angle, entre <span class="math">0^\circ</span> et <span class="math">360^\circ</span> ?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 250" role="img" aria-label="Un bras de r = 500 mm atteint une extrémité à x = moins 350 mm, sous l'axe, dans le quadrant III : thêta est inconnu. Un bras en pointillé dans le quadrant II montre la réponse de la calculatrice, 134,43 degrés, qui place l'extrémité au-dessus de l'axe">
+<path class="l" d="M30 120 L360 120 M220 240 L220 44"/>
+<path class="k" d="M220 120 L122 220"/>
+<path class="u" d="M220 120 L122 20"/>
+<path class="d" d="M220 120 L122 120"/>
+<path class="l" d="M244 120 A24 24 0 1 0 203.2 137.1"/>
+<circle class="hl" cx="122" cy="220" r="4"/>
+<text class="a" x="248" y="104">θ = ?</text>
+<text class="a" x="186" y="185" text-anchor="middle" transform="rotate(-45.6 186 185)">r = 500 mm</text>
+<text class="a" x="140" y="112" text-anchor="middle">x = −350 mm</text>
+<text class="a" x="114" y="232" text-anchor="end">y &lt; 0</text>
+<text class="s" x="150" y="16">arccos(−0,7) = 134,43° :</text>
+<text class="s" x="150" y="32">extrémité au-dessus, mauvais côté</text>
+</svg>
+<figcaption>L'extrémité doit être sous l'axe, dans le quadrant III. La touche <span class="math">\arccos</span> de la calculatrice ne répond qu'entre <span class="math">0^\circ</span> et <span class="math">180^\circ</span> : elle donne le bras en pointillé, au-dessus de l'axe.</figcaption>
+</figure>
+
+<p>D'après le §1, <span class="math">\cos\theta = x/r</span> :<sup id="fnref2:def"><a class="footnote-ref" href="#fn:def">4</a></sup></p>
+<p><span class="math display">\cos\theta = \frac{-350\,\text{mm}}{500\,\text{mm}} = -0{,}7</span></p>
+<p>Le cosinus est négatif : <span class="math">\theta</span> est dans le quadrant II ou III. L'extrémité est sous l'axe, donc <span class="math">y</span> et <span class="math">\sin\theta</span> sont négatifs : III ou IV. Les deux à la fois : <strong>quadrant III</strong>.<sup id="fnref:ex7"><a class="footnote-ref" href="#fn:ex7">16</a></sup> Prenez l'angle de référence à partir de la valeur sans son signe moins, puis ajoutez <span class="math">180^\circ</span> :<sup id="fnref:eq83"><a class="footnote-ref" href="#fn:eq83">17</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\theta_{\text{réf}} &amp;= \arccos(0{,}7) = 45{,}573^\circ \\[4pt]
+\theta &amp;= 180^\circ + 45{,}573^\circ = \mathbf{225{,}57^\circ}
+\end{aligned}</span></p>
+<p>Vérification : <span class="math">\cos 225{,}57^\circ = -0{,}7000</span> ✓, et <span class="math">y = 500 \sin 225{,}57^\circ = -357{,}07</span> mm, sous l'axe ✓.<sup id="fnref:ex8"><a class="footnote-ref" href="#fn:ex8">18</a></sup> Taper <span class="math">\arccos(-0{,}7)</span> donne <span class="math">134{,}43^\circ</span> : bon cosinus, mais l'extrémité serait à 357,07 mm <strong>au-dessus</strong> de l'axe.<sup id="fnref2:commonerr"><a class="footnote-ref" href="#fn:commonerr">15</a></sup></p>
+<h2 id="4-la-tangente-cest-le-sinus-sur-le-cosinus-pas-langle-sur-langle">4. La tangente, c'est le sinus sur le cosinus, pas l'angle sur l'angle</h2>
+<div class="box warn">
+<p><strong>Attention à celle-ci.</strong> Au diagnostic, <span class="math">\tan 45^\circ</span> a été calculée comme <span class="math">\dfrac{\pi/4}{\pi/4} = 1</span> : l'angle divisé par lui-même.<sup id="fnref:diag"><a class="footnote-ref" href="#fn:diag">21</a></sup> La réponse était juste par chance. Le même calcul donnerait 1 pour toutes les tangentes, alors que <span class="nobr"><span class="math">\tan 30^\circ = 0{,}5774</span>.</span></p>
+</div>
+<p>La tangente divise le sinus par le cosinus, deux longueurs sur le cercle trigonométrique, pas l'angle par lui-même :<sup id="fnref2:quot"><a class="footnote-ref" href="#fn:quot">13</a></sup></p>
+<p><span class="math display">\tan 45^\circ = \frac{\sin 45^\circ}{\cos 45^\circ} = \frac{0{,}7071}{0{,}7071} = 1</span></p>
+<p>À <span class="nobr"><span class="math">45^\circ</span>,</span> le point du cercle trigonométrique monte autant qu'il se décale à l'horizontale : le sinus et le cosinus sont égaux, et la tangente vaut 1. L'angle, lui, n'a rien avec quoi s'annuler. Les items B7a et B7b du diagnostic, restés en blanc (le sinus et le cosinus de <span class="math">150^\circ</span> et de <span class="nobr"><span class="math">225^\circ</span>,</span> et un angle à partir de son cosinus), relèvent de la méthode de cette leçon : ils reviennent dans les exercices avec de nouveaux nombres.<sup id="fnref:diag7"><a class="footnote-ref" href="#fn:diag7">22</a></sup></p>
+<h2 id="5-revision-du-devoir-2">5. Révision du devoir 2</h2>
+<h3 id="un-5-arrondit-vers-le-haut">Un 5 arrondit vers le haut</h3>
+<p>Les items W2a, W2b et 3a ont encore été tronqués : <span class="math">57{,}2958^\circ</span> est devenu <span class="nobr"><span class="math">57{,}29^\circ</span>,</span> <span class="math">26{,}5651^\circ</span> est devenu <span class="nobr"><span class="math">26{,}56^\circ</span>,</span> et <span class="math">837{,}758</span> mm est devenu <span class="math">837{,}75</span> mm.<sup id="fnref:a2-round"><a class="footnote-ref" href="#fn:a2-round">23</a></sup> À l'item 4, vous avez bien arrondi <span class="math">94{,}2478</span> à <span class="nobr"><span class="math">94{,}25</span>,</span> et à l'item 3b, <span class="math">28{,}648^\circ</span> à <span class="nobr"><span class="math">28{,}65^\circ</span>.</span><sup id="fnref:a2-good"><a class="footnote-ref" href="#fn:a2-good">24</a></sup> La règle est donc acquise ; elle glisse quand le chiffre est un 5, ou quand le temps presse.</p>
+<p>Regardez <strong>un seul</strong> chiffre, celui juste après la position que vous gardez. Si c'est 5, 6, 7, 8 ou 9, ajoutez 1 au dernier chiffre gardé. Si c'est 0 à 4, laissez tomber le reste. Ignorez tous les chiffres qui suivent.<sup id="fnref:round"><a class="footnote-ref" href="#fn:round">25</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>La calculatrice affiche</th>
+<th>On garde</th>
+<th>Chiffre suivant</th>
+<th>Réponse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>57,2958</td>
+<td>57,29</td>
+<td>5 : vers le haut</td>
+<td>57,30</td>
+</tr>
+<tr>
+<td>26,5651</td>
+<td>26,56</td>
+<td>5 : vers le haut</td>
+<td>26,57</td>
+</tr>
+<tr>
+<td>837,758</td>
+<td>837,75</td>
+<td>8 : vers le haut</td>
+<td>837,76</td>
+</tr>
+<tr>
+<td>64,3049</td>
+<td>64,30</td>
+<td>4 : on laisse tomber</td>
+<td>64,30</td>
+</tr>
+</tbody>
+</table></div>
+<p>À la dernière ligne, le 9 ne compte pas : seul le 4, juste après les chiffres gardés, décide.<sup id="fnref2:round"><a class="footnote-ref" href="#fn:round">25</a></sup></p>
+<h3 id="gardez-tous-les-chiffres-jusqua-la-derniere-ligne">Gardez tous les chiffres jusqu'à la dernière ligne</h3>
+<p>À l'item W1, <span class="math">c</span> a été arrondi à 34,37 puis réutilisé : <span class="nobr"><span class="math">\arcsin(29{,}4/34{,}37) = 58{,}80^\circ</span>.</span> À partir des cathètes données, <span class="nobr"><span class="math">\arctan(29{,}4/17{,}8) = 58{,}81^\circ</span>.</span> La vérification <span class="math">A + B = 58{,}80^\circ + 31{,}19^\circ = 89{,}99^\circ</span> montre l'écart. À l'item 5, <span class="math">\omega = 2{,}618</span> rad/s a été arrondi à 2,6, et <span class="math">0{,}55 \times 2{,}6 = 1{,}43</span> m/s, alors que la réponse est 1,44 m/s.<sup id="fnref:a2-inter"><a class="footnote-ref" href="#fn:a2-inter">26</a></sup></p>
+<p>N'arrondissez que la réponse finale. Gardez la valeur intermédiaire dans la calculatrice (la touche <kbd>Ans</kbd>, ou sa mémoire), ou écrivez-la avec tous ses chiffres. Quand c'est possible, travaillez à partir des nombres donnés, pas d'un nombre que vous avez calculé.<sup id="fnref:final"><a class="footnote-ref" href="#fn:final">27</a></sup> Par exemple, un bras de 380 mm à 35 tr/min :<sup id="fnref:given"><a class="footnote-ref" href="#fn:given">28</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\omega &amp;= 35 \times \frac{2\pi}{60} = 3{,}66519\,\text{rad/s} \\[4pt]
+v &amp;= 0{,}380\,\text{m} \times 3{,}66519\,\text{rad/s} \\[4pt]
+&amp;= 1{,}39277\,\text{m/s} = \mathbf{1{,}39\,m/s}
+\end{aligned}</span></p>
+<p>Avec <span class="math">\omega</span> d'abord arrondi à 3,7, <span class="math">0{,}380 \times 3{,}7 = 1{,}406</span> donne 1,41 m/s : le dernier chiffre est faux.</p>
+<h3 id="ou-passe-le-rad">Où passe le rad</h3>
+<p>Sous l'item 4, vous avez écrit : « I assume the rad gets replaced by m ».<sup id="fnref:a2-rad"><a class="footnote-ref" href="#fn:a2-rad">29</a></sup> Il n'est pas remplacé : ce n'était pas une vraie unité. Un angle en radians est une longueur d'arc divisée par un rayon, <span class="math">\theta = s/r</span> : des mètres sur des mètres. Les mètres s'annulent, donc un radian est un nombre pur.<sup id="fnref:unitless"><a class="footnote-ref" href="#fn:unitless">30</a></sup> Dans <span class="nobr"><span class="math">v = r\omega</span>,</span> il ne reste que les mètres de <span class="math">r</span> et les secondes :<sup id="fnref:drop"><a class="footnote-ref" href="#fn:drop">31</a></sup></p>
+<p><span class="math display">\begin{aligned}
+v &amp;= 0{,}10\,\text{m} \times 94{,}248\,\frac{\text{rad}}{\text{s}} \\[4pt]
+&amp;= 9{,}4248\,\frac{\text{m} \cdot \text{rad}}{\text{s}} = \mathbf{9{,}42\,m/s}
+\end{aligned}</span></p>
+<p>Le rad dans m·rad/s est un 1 qu'on a le droit d'enlever. Les lettres <span class="nobr"><span class="math">v</span>,</span> <span class="math">r</span> et <span class="math">\omega</span> sont dessinées dans le <a href="../radians/index.fr.html#a-quelle-vitesse-la-vitesse-lineaire">devoir 2, §1</a>.</p>
+<h3 id="micro-et-nano">Micro et nano</h3>
+<p>Au diagnostic, <span class="math">0{,}000\,004\,7</span> F a été écrit 4,7 nF. C'est 4,7 µF.<sup id="fnref:diagA3"><a class="footnote-ref" href="#fn:diagA3">32</a></sup> Micro (µ) vaut <span class="nobr"><span class="math">10^{-6}</span>,</span> un millionième ; nano (n) vaut <span class="nobr"><span class="math">10^{-9}</span>,</span> un milliardième, mille fois plus petit.<sup id="fnref:prefix"><a class="footnote-ref" href="#fn:prefix">33</a></sup> Comptez de combien de positions la virgule se déplace pour donner un nombre entre 1 et 1000 : six positions, c'est micro ; neuf, c'est nano.<sup id="fnref:floyd12"><a class="footnote-ref" href="#fn:floyd12">34</a></sup></p>
+<p><span class="math display">\begin{aligned}
+0{,}000\,003\,3\,\text{F} &amp;= 3{,}3 \times 10^{-6}\,\text{F} \\[4pt]
+&amp;= \mathbf{3{,}3\,\mu F}
+\end{aligned}</span></p>
+<p>Six positions, donc micro. En nanofarads, ce serait 3300 nF.<sup id="fnref2:floyd12"><a class="footnote-ref" href="#fn:floyd12">34</a></sup></p>
+<h2 id="vocabulaire">Vocabulaire</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>position standard</td>
+<td>standard position</td>
+</tr>
+<tr>
+<td>côté initial, côté terminal</td>
+<td>initial side, terminal side</td>
+</tr>
+<tr>
+<td>sens antihoraire, sens horaire</td>
+<td>counterclockwise, clockwise</td>
+</tr>
+<tr>
+<td>cercle trigonométrique</td>
+<td>unit circle</td>
+</tr>
+<tr>
+<td>quadrant</td>
+<td>quadrant</td>
+</tr>
+<tr>
+<td>angle de référence</td>
+<td>reference angle</td>
+</tr>
+<tr>
+<td>abscisse, ordonnée</td>
+<td>x-coordinate, y-coordinate</td>
+</tr>
+<tr>
+<td>positif, négatif</td>
+<td>positive, negative</td>
+</tr>
+<tr>
+<td>sinus, cosinus, tangente</td>
+<td>sine, cosine, tangent</td>
+</tr>
+<tr>
+<td>arcsin, arccos, arctan</td>
+<td>sin⁻¹, cos⁻¹, tan⁻¹</td>
+</tr>
+<tr>
+<td>extrémité du bras</td>
+<td>tip of the arm</td>
+</tr>
+<tr>
+<td>arrondir au plus près (5 vers le haut)</td>
+<td>round half up</td>
+</tr>
+<tr>
+<td>micro, nano</td>
+<td>micro (µ), nano (n)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:corke">
+<p>Corke, <em>Robotics, Vision and Control</em> 3<sup>e</sup> éd., §7.2, p. 282 (pdf 305) : le premier axe du poignet du robot PUMA 560 a une très grande course et peut prendre l'un de deux angles séparés de π radians.&#160;<a class="footnote-backref" href="#fnref:corke" title="Retour à la note 1 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:extend">
+<p>Stewart, <em>Precalculus</em> 7<sup>e</sup> éd., §6.3, p. 491 (pdf 518) : les rapports trigonométriques, définis pour les angles aigus au §6.2, sont étendus à tous les angles pour résoudre des problèmes dont les angles ne sont pas aigus.&#160;<a class="footnote-backref" href="#fnref:extend" title="Retour à la note 2 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:std">
+<p>Stewart §6.1, p. 472–473 (pdf 499–500) : un angle amène son côté initial sur son côté terminal ; il est positif si la rotation se fait dans le sens antihoraire, négatif dans le sens horaire. Il est en position standard quand son sommet est à l'origine et son côté initial sur la partie positive de l'axe des <span class="nobr"><span class="math">x</span>.</span>&#160;<a class="footnote-backref" href="#fnref:std" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:std" title="Retour à la note 3 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:def">
+<p>Stewart §6.3, p. 491 (pdf 518), <em>Definition of the Trigonometric Functions</em> et Figure 2 : pour <span class="math">P(x, y)</span> sur le côté terminal et <span class="nobr"><span class="math">r = \sqrt{x^2 + y^2}</span>,</span> <span class="nobr"><span class="math">\sin\theta = y/r</span>,</span> <span class="nobr"><span class="math">\cos\theta = x/r</span>,</span> <span class="math">\tan\theta = y/x</span> (<span class="nobr"><span class="math">x \neq 0</span>).</span> Washington, <em>Basic Technical Mathematics</em> SI 11<sup>e</sup> éd., §8.1, p. 249–250, éq. (8.1) et Fig. 8.1 : la même chose, valable pour un angle en position standard de n'importe quelle grandeur, avec <span class="math">r</span> toujours positif.&#160;<a class="footnote-backref" href="#fnref:def" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:def" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:def" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:def" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref5:def" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref6:def" title="Retour à la note 4 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:tri">
+<p>Stewart §6.3, p. 491 (pdf 518), Figure 1 : dans le triangle rectangle <span class="math">POQ</span> placé en position standard, le côté opposé mesure <span class="nobr"><span class="math">y</span>,</span> le côté adjacent <span class="math">x</span> et l'hypoténuse <span class="nobr"><span class="math">r = \sqrt{x^2 + y^2}</span>,</span> d'où <span class="nobr"><span class="math">\sin\theta = y/r</span>,</span> <span class="nobr"><span class="math">\cos\theta = x/r</span>,</span> <span class="nobr"><span class="math">\tan\theta = y/x</span>.</span>&#160;<a class="footnote-backref" href="#fnref:tri" title="Retour à la note 5 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:tri" title="Retour à la note 5 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:signs">
+<p>Washington §8.1, p. 250–251 : <span class="math">\sin\theta</span> prend le signe de <span class="math">y</span> et <span class="math">\cos\theta</span> celui de <span class="math">x</span> ; <span class="math">\tan\theta</span> est positive dans les quadrants I et III ; Fig. 8.3 et le moyen mnémotechnique « All Students Take Calculus ». Stewart §6.3, p. 493 (pdf 520) : le tableau <em>Signs of the Trigonometric Functions</em> et le même moyen mnémotechnique dans la marge.&#160;<a class="footnote-backref" href="#fnref:signs" title="Retour à la note 6 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:signs" title="Retour à la note 6 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:signs" title="Retour à la note 6 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:unit">
+<p>Washington §8.2, p. 257, éq. (8.4) et Fig. 8.13 : quand le côté terminal coupe le cercle trigonométrique en <span class="nobr"><span class="math">(x, y)</span>,</span> <span class="math">\sin\theta = y</span> et <span class="nobr"><span class="math">\cos\theta = x</span>,</span> le cas particulier <span class="math">r = 1</span> de l'éq. (8.1). Stewart §6.3, p. 492 (pdf 519) : <span class="nobr"><span class="math">\sin\theta = y/1 = y</span>,</span> <span class="nobr"><span class="math">\cos\theta = x/1 = x</span>.</span>&#160;<a class="footnote-backref" href="#fnref:unit" title="Retour à la note 7 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:unit" title="Retour à la note 7 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:unit" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:quadex">
+<p>Washington §8.1, p. 250, Example 1 : <span class="math">20^\circ</span> est dans le quadrant I, <span class="math">160^\circ</span> dans le II, <span class="math">200^\circ</span> dans le III et <span class="math">340^\circ</span> dans le IV, avec les signes de <span class="math">x</span> et de <span class="math">y</span> dans chacun.&#160;<a class="footnote-backref" href="#fnref:quadex" title="Retour à la note 8 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:quadex" title="Retour à la note 8 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ref">
+<p>Washington §8.2, p. 253 : l'angle de référence est l'angle aigu positif entre le côté terminal et l'axe des <span class="math">x</span> ; <span class="nobr"><span class="math">\sin 30^\circ</span>,</span> <span class="nobr"><span class="math">\sin 150^\circ</span>,</span> <span class="math">\sin 210^\circ</span> et <span class="math">\sin 330^\circ</span> valent tous <span class="nobr"><span class="math">\pm\tfrac12</span>.</span> Son Example 1, p. 253–254, Fig. 8.6 : <span class="math">150^\circ \to 30^\circ</span> (<span class="nobr"><span class="math">180^\circ - \theta</span>),</span> <span class="math">230^\circ \to 50^\circ</span> (<span class="nobr"><span class="math">\theta - 180^\circ</span>),</span> <span class="math">285^\circ \to 75^\circ</span> (<span class="nobr"><span class="math">360^\circ - \theta</span>).</span> Schaum's <em>Outline of Trigonometry</em> 4<sup>e</sup> éd., §6.3, p. 67 (pdf 78) : les mêmes règles dans un tableau, avec les signes.&#160;<a class="footnote-backref" href="#fnref:ref" title="Retour à la note 9 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:ref" title="Retour à la note 9 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:ref" title="Retour à la note 9 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:ref" title="Retour à la note 9 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:pm">
+<p>Washington §8.2, p. 254, éq. (8.2) : trig <span class="math">\theta</span> = ± trig <span class="nobr"><span class="math">\theta_{\text{réf}}</span>,</span> le signe étant fixé par le quadrant de <span class="nobr"><span class="math">\theta</span>.</span> Stewart §6.3, p. 494 (pdf 521) : les trois étapes, angle de référence, signe selon le quadrant, valeur.&#160;<a class="footnote-backref" href="#fnref:pm" title="Retour à la note 10 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:pm" title="Retour à la note 10 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:pm" title="Retour à la note 10 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:similar">
+<p>Stewart §6.3, p. 493 (pdf 520), Figure 3 : les valeurs ne dépendent pas du point choisi, car pour un autre point <span class="math">P'</span> du côté terminal, les triangles <span class="math">POQ</span> et <span class="math">P'OQ'</span> sont semblables.&#160;<a class="footnote-backref" href="#fnref:similar" title="Retour à la note 11 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:mirror">
+<p>Schaum's, Solved Problem 6.2, p. 69–70 (pdf 80–81), Fig. 6.2 : pour <span class="math">\theta</span> dans chaque quadrant, le triangle de <span class="math">\theta</span> et celui de son angle de référence <span class="math">R</span> ont les mêmes <span class="nobr"><span class="math">x</span>,</span> <span class="math">y</span> et <span class="math">r</span> au signe près, donc chaque fonction de <span class="math">\theta</span> vaut ± la même fonction de <span class="nobr"><span class="math">R</span>.</span> Washington §8.2, p. 253 : <span class="nobr"><span class="math">x</span>,</span> <span class="math">y</span> et <span class="math">r</span> sont les mêmes pour les quatre angles, aux signes près.&#160;<a class="footnote-backref" href="#fnref:mirror" title="Retour à la note 12 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:mirror" title="Retour à la note 12 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:mirror" title="Retour à la note 12 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:quot">
+<p>Schaum's §8.1, p. 86 (pdf 97) : la relation de quotient <span class="math">\tan\theta = \sin\theta / \cos\theta</span> est vraie pour tout <span class="math">\theta</span> dont la tangente est définie, c'est-à-dire sauf aux multiples impairs de <span class="nobr"><span class="math">90^\circ</span>,</span> où <span class="nobr"><span class="math">\cos\theta = 0</span>.</span>&#160;<a class="footnote-backref" href="#fnref:quot" title="Retour à la note 13 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:quot" title="Retour à la note 13 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:quot" title="Retour à la note 13 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:quot" title="Retour à la note 13 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:calc">
+<p>Washington §8.2, p. 255 : une calculatrice donne les valeurs de fonctions comme <span class="math">\sin 215^\circ</span> avec les bons signes, mais ses touches inverses renvoient des angles dans des intervalles fixes : <span class="math">\arcsin x</span> et <span class="math">\arctan x</span> entre <span class="math">-90^\circ</span> et <span class="nobr"><span class="math">90^\circ</span>,</span> <span class="math">\arccos x</span> entre <span class="math">0^\circ</span> et <span class="nobr"><span class="math">180^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:calc" title="Retour à la note 14 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:calc" title="Retour à la note 14 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:calc" title="Retour à la note 14 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:commonerr">
+<p>Washington §8.2, p. 256, Common Error : pour trouver un angle du quadrant II dont le sinus vaut 0,853, <span class="math">\arcsin</span> ne le donnera pas ; il faut passer par l'angle de référence.&#160;<a class="footnote-backref" href="#fnref:commonerr" title="Retour à la note 15 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:commonerr" title="Retour à la note 15 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ex7">
+<p>Washington §8.2, p. 256, Example 7 : <span class="math">\tan\theta = 2{,}05</span> avec <span class="nobr"><span class="math">\cos\theta &lt; 0</span>.</span> La tangente est positive dans I et III, le cosinus négatif dans II et III, donc III : <span class="nobr"><span class="math">\theta = 180^\circ + 64{,}0^\circ = 244{,}0^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:ex7" title="Retour à la note 16 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:ex7" title="Retour à la note 16 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:eq83">
+<p>Washington §8.2, p. 257, éq. (8.3) : <span class="nobr"><span class="math">\theta = \theta_{\text{réf}}</span>,</span> <span class="nobr"><span class="math">180^\circ - \theta_{\text{réf}}</span>,</span> <span class="math">180^\circ + \theta_{\text{réf}}</span> ou <span class="math">360^\circ - \theta_{\text{réf}}</span> dans les quadrants I à IV. La Learning Tip de la même page : entrez la valeur absolue de la fonction, et la calculatrice affiche l'angle de référence ; trouvez-le d'abord.&#160;<a class="footnote-backref" href="#fnref:eq83" title="Retour à la note 17 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:eq83" title="Retour à la note 17 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:eq83" title="Retour à la note 17 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ex8">
+<p>Washington §8.2, p. 257, Example 8 : <span class="nobr"><span class="math">\cos\theta = -0{,}1298</span>,</span> <span class="nobr"><span class="math">\theta_{\text{réf}} = \arccos(0{,}1298) = 82{,}54^\circ</span>,</span> <span class="math">\theta = 97{,}46^\circ</span> ou <span class="nobr"><span class="math">262{,}54^\circ</span>,</span> et la vérification <span class="nobr"><span class="math">\cos 97{,}46^\circ = \cos 262{,}54^\circ = -0{,}1298</span>.</span> Schaum's, Example 6.5, p. 67–68 (pdf 78–79) : <span class="math">\cos\theta = -0{,}3256</span> donne <span class="math">109^\circ</span> et <span class="nobr"><span class="math">251^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:ex8" title="Retour à la note 18 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:ex8" title="Retour à la note 18 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ex1">
+<p>Washington §8.2, p. 254, Example 3 : <span class="math">\sin 160^\circ = +\sin 20^\circ = 0{,}342</span> et <span class="nobr"><span class="math">\cos 225^\circ = -\cos 45^\circ = -0{,}707</span>.</span> Stewart §6.3, p. 495 (pdf 522), Example 3 : <span class="math">240^\circ</span> est dans le quadrant III, angle de référence <span class="nobr"><span class="math">60^\circ</span>,</span> donc <span class="nobr"><span class="math">\sin 240^\circ = -\sin 60^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:ex1" title="Retour à la note 19 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:polar">
+<p>Stewart §8.1, p. 590 (pdf 617) : <span class="math">x = r\cos\theta</span> et <span class="nobr"><span class="math">y = r\sin\theta</span>,</span> et <span class="math">r^2 = x^2 + y^2</span> ; Example 3 : <span class="math">r = 4</span> à <span class="math">\theta = 2\pi/3</span> donne <span class="nobr"><span class="math">x = -2</span>,</span> <span class="nobr"><span class="math">y = 2\sqrt3</span>.</span> À la p. 589 (pdf 616) : les formules valent pour n'importe quel angle <span class="nobr"><span class="math">\theta</span>.</span>&#160;<a class="footnote-backref" href="#fnref:polar" title="Retour à la note 20 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:polar" title="Retour à la note 20 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:diag">
+<p>Votre Diagnostic 1, item B6.&#160;<a class="footnote-backref" href="#fnref:diag" title="Retour à la note 21 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:diag7">
+<p>Votre Diagnostic 1, items B7a et B7b.&#160;<a class="footnote-backref" href="#fnref:diag7" title="Retour à la note 22 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a2-round">
+<p>Votre devoir 2, items W2a, W2b et 3a.&#160;<a class="footnote-backref" href="#fnref:a2-round" title="Retour à la note 23 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a2-good">
+<p>Votre devoir 2, items 4 et 3b.&#160;<a class="footnote-backref" href="#fnref:a2-good" title="Retour à la note 24 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:round">
+<p>Washington §1.3, p. 18, <em>Rounding Off Measured Values</em> : la règle « round half up » regarde le chiffre juste à droite du dernier chiffre gardé : 4 ou moins, on arrondit vers le bas ; 5 ou plus, vers le haut. Son exemple : 168,2437 au centième donne 168,24.&#160;<a class="footnote-backref" href="#fnref:round" title="Retour à la note 25 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:round" title="Retour à la note 25 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a2-inter">
+<p>Votre devoir 2, items W1 et 5.&#160;<a class="footnote-backref" href="#fnref:a2-inter" title="Retour à la note 26 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:final">
+<p>Washington §1.3, p. 20, Learning Tip : avec une calculatrice, arrondissez le résultat final, pas les étapes intermédiaires.&#160;<a class="footnote-backref" href="#fnref:final" title="Retour à la note 27 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:given">
+<p>Washington §4.4, p. 137, Learning Tip : trouvez les parties inconnues à partir des parties données quand c'est possible, car une erreur dans une valeur calculée se reporte sur la valeur suivante qu'on en tire.&#160;<a class="footnote-backref" href="#fnref:given" title="Retour à la note 28 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a2-rad">
+<p>Votre devoir 2, item 4 : la note sous le travail.&#160;<a class="footnote-backref" href="#fnref:a2-rad" title="Retour à la note 29 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:unitless">
+<p>Washington §8.3, p. 261 : π est le rapport de deux longueurs, donc les radians n'ont pas d'unité.&#160;<a class="footnote-backref" href="#fnref:unitless" title="Retour à la note 30 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:drop">
+<p>Washington §8.4, p. 266, Example 4 : <span class="math">v = (0{,}125\,\text{rad/s})(90{,}0\,\text{m}) = 11{,}3\,\text{m/s}</span> : « radians are numbers and are not included in the final set of units ».&#160;<a class="footnote-backref" href="#fnref:drop" title="Retour à la note 31 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:diagA3">
+<p>Votre Diagnostic 1, item A3c.&#160;<a class="footnote-backref" href="#fnref:diagA3" title="Retour à la note 32 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:prefix">
+<p>Floyd et Buchla, <em>Electronics Fundamentals</em> 8<sup>e</sup> éd., p. 8 (pdf 13), Table 3 : milli (m) <span class="nobr"><span class="math">10^{-3}</span>,</span> micro (µ) <span class="nobr"><span class="math">10^{-6}</span>,</span> un millionième, nano (n) <span class="nobr"><span class="math">10^{-9}</span>,</span> un milliardième.&#160;<a class="footnote-backref" href="#fnref:prefix" title="Retour à la note 33 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:floyd12">
+<p>Floyd et Buchla, p. 9 (pdf 14), Example 12(c) : <span class="nobr"><span class="math">0{,}000036\,\text{A} = 36 \times 10^{-6}\,\text{A} = 36\,\mu\text{A}</span>.</span> La règle juste au-dessus : le nombre de positions dont la virgule se déplace est l'écart entre les puissances de dix.&#160;<a class="footnote-backref" href="#fnref:floyd12" title="Retour à la note 34 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:floyd12" title="Retour à la note 34 dans le texte">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Livres :</strong> Corke, <em>Robotics, Vision and Control: Fundamental Algorithms in Python</em>, 3<sup>e</sup> éd. · Floyd et Buchla, <em>Electronics Fundamentals: Circuits, Devices and Applications</em>, 8<sup>e</sup> éd. · Moyer et Ayres, <em>Schaum's Outline of Trigonometry</em>, 4<sup>e</sup> éd. · Stewart, Redlin et Watson, <em>Precalculus: Mathematics for Calculus</em>, 7<sup>e</sup> éd. · Washington, Evans, Fabbroni Martin et Boue, <em>Basic Technical Mathematics with Calculus</em>, version SI, 11<sup>e</sup> éd. (un EPUB, cité par ses numéros de page imprimés). Les livres sont en anglais : les notes gardent leurs étiquettes (Example, Solved Problem, Fig.) pour que vous les retrouviez. « pdf N » est le numéro de la page dans le fichier PDF.</p>
+<p></content>
+</invoke></p></article><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="exercises.fr.html">Exercices</a></nav>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>
