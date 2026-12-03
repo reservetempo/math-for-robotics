@@ -139,6 +139,9 @@ figure.fig figcaption { font-size: .85rem; color: var(--muted); margin-top: 2px;
 svg .k { stroke: var(--accent); stroke-width: 3.5; fill: none; }
 svg .u { stroke: var(--muted); stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
 svg .l { stroke: currentColor; stroke-width: 1.5; fill: none; }
+svg .d { stroke: currentColor; stroke-width: 3.5; fill: none; }
+svg .ha { fill: var(--accent); stroke: none; }
+svg .hl { fill: currentColor; stroke: none; }
 svg text { fill: currentColor; font: 15px system-ui, sans-serif; }
 svg text.a { fill: var(--accent); font-weight: 650; }
 svg text.s { fill: var(--muted); font-size: 13px; }
