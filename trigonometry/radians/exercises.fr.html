@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices du devoir 2 · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="exercises.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="exercises.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../trigonometry/index.html">Trigonométrie</a> › Radians et vitesse angulaire</nav>
+<p class="kind">Exercices</p><h1>Exercices du devoir 2</h1><p class="meta">Devoir 2 · ven. 4 déc. 2026 · Compétences T4, N4, T3</p><nav class="tabs"><a class="tab" href="index.fr.html">Leçon</a><a class="tab on" href="exercises.fr.html">Exercices</a></nav><article><h2 id="echauffement">Échauffement</h2>
+<p><strong>W1.</strong> Angle droit en <span class="nobr"><span class="math">C</span>.</span> <span class="math">a = 29{,}4</span> et <span class="nobr"><span class="math">b = 17{,}8</span>.</span> Trouvez <span class="nobr"><span class="math">A</span>,</span> <span class="math">B</span> et <span class="nobr"><span class="math">c</span>.</span><sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Arrondissez au centième près : &nbsp; <span class="nobr">a) <span class="math">57{,}2958^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">26{,}5651^\circ</span></span> &nbsp; <span class="nobr">c) <span class="math">0{,}38397\,\text{rad}</span></span><sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<p><strong>W3.</strong> Un convoyeur avance à <span class="nobr"><span class="math">0{,}45\,\text{m/s}</span>.</span> Exprimez cette vitesse en mm/min.<sup id="fnref:w3"><a class="footnote-ref" href="#fn:w3">3</a></sup></p>
+<h2 id="exercices">Exercices</h2>
+<p><strong>1.</strong> Exprimez en radians : &nbsp; <span class="nobr">a) <span class="math">25^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">160^\circ</span></span> &nbsp; <span class="nobr">c) <span class="math">18{,}34^\circ</span></span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">4</a></sup></p>
+<p><strong>2.</strong> Exprimez en degrés : &nbsp; <span class="nobr">a) <span class="math">\tfrac{1}{4}\,\text{rad}</span></span> &nbsp; <span class="nobr">b) <span class="math">\tfrac{7}{5}\,\text{rad}</span></span><sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">5</a></sup></p>
+<p><strong>3.</strong> L'axe 1 d'un robot tourne de <span class="nobr"><span class="math">40^\circ</span>.</span> Son TCP est à 1,2 m de l'axe.<sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">6</a></sup><br>
+a) Quelle distance le TCP parcourt-il le long de son arc, en mm ?<br>
+b) Au mouvement suivant, le TCP parcourt 600 mm sur le même cercle. De quel angle l'axe a-t-il tourné, en radians et en degrés ?</p>
+<p><strong>4.</strong> Un volant d'inertie de 10 cm de rayon tourne à 900 tr/min. À quelle vitesse se déplace un point de son bord, en m/s ?<sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">7</a></sup></p>
+<p><strong>5.</strong> Un bras de 550 mm tourne à 25 tr/min. Trouvez sa vitesse angulaire en rad/s et la vitesse de l'outil à son extrémité en m/s.<sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">8</a></sup></p>
+<p><strong>6.</strong> L'axe 6 d'un robot tourne à <span class="math">360^\circ</span>/s. Le point central de l'outil (TCP) est à 120 mm de l'axe. Déterminez la vitesse angulaire en rad/s et la vitesse linéaire du TCP en m/s. Arrondissez au centième près.<sup id="fnref:p6"><a class="footnote-ref" href="#fn:p6">9</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Retour sur votre devoir 1, item 2 : deux cathètes et pas d'hypoténuse. Arrondissez les réponses, ne les tronquez pas. Révision : <a href="index.fr.html#deux-cathetes-pas-dhypotenuse">leçon §5, deux cathètes</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Retour à la note 1 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>Retour sur votre devoir 1, items 1a, 3 et 6. Révision : <a href="index.fr.html#arrondir-pas-tronquer">leçon §5, arrondir, pas tronquer</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Retour à la note 2 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:w3">
+<p>Retour sur votre Diagnostic 1, item A4a : convertissez les deux unités, les mètres et les secondes. Révision : la chaîne de fractions égales à un dans l'<a href="index.fr.html#exemple-3-des-trmin-a-la-vitesse-de-la-courroie">exemple 3 de la leçon</a>.&#160;<a class="footnote-backref" href="#fnref:w3" title="Retour à la note 3 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Moyer et Ayres, <em>Schaum's Outline of Trigonometry</em>, 4<sup>e</sup> éd., Supplementary Problem 1.16 (a), (b) et (f), p. 8 (pdf 19). Les réponses sont imprimées juste après le problème : cachez-les pendant que vous travaillez, puis vérifiez et marquez ✓ ou ✗. Le livre écrit 18.34° avec un point décimal.&#160;<a class="footnote-backref" href="#fnref:p1" title="Retour à la note 4 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>Schaum's, Supplementary Problem 1.17 (d) et (e), p. 8 (pdf 19), réponses imprimées après le problème. Retour sur votre Diagnostic 1, item B4b. Révision : <a href="index.fr.html#4-un-radian-nest-pas-un-tour-complet">leçon §4</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Retour à la note 5 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>Retour sur votre Diagnostic 1, item B5a. Méthode : <a href="index.fr.html#exemple-2-la-distance-parcourue-par-loutil">exemple 2 de la leçon</a>.&#160;<a class="footnote-backref" href="#fnref:p3" title="Retour à la note 6 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>Schaum's, Supplementary Problem 1.28, p. 9 (pdf 20), réponse imprimée après le problème. Le Schaum's écrit la vitesse 900 r/min.&#160;<a class="footnote-backref" href="#fnref:p4" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Retour sur votre Diagnostic 1, items B5b et B5c. Méthode : <a href="index.fr.html#exemple-3-des-trmin-a-la-vitesse-de-la-courroie">exemple 3 de la leçon</a>.&#160;<a class="footnote-backref" href="#fnref:p5" title="Retour à la note 8 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p6">
+<p>Répondez avec la virgule décimale. De °/s à rad/s : <a href="index.fr.html#2-la-methode">leçon §2, étape 3</a>.&#160;<a class="footnote-backref" href="#fnref:p6" title="Retour à la note 9 dans le texte">&#8617;</a></p>
+</li>
+</ol>
+</div></article><nav class="tabs"><a class="tab" href="index.fr.html">Leçon</a><a class="tab on" href="exercises.fr.html">Exercices</a></nav>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>

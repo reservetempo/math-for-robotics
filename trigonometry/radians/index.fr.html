@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radians et vitesse angulaire · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="index.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../trigonometry/index.html">Trigonométrie</a> › Radians et vitesse angulaire</nav>
+<p class="kind">Leçon</p><h1>Radians et vitesse angulaire</h1><p class="meta">Devoir 2 · ven. 4 déc. 2026 · Compétences T4, N4</p><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="exercises.fr.html">Exercices</a></nav><article><p>Quand une articulation tourne, l'outil au bout du bras se déplace le long d'un arc. La distance qu'il parcourt, et sa vitesse, dépendent de deux choses : l'angle et la distance à l'axe. Les formules qui les relient ne fonctionnent qu'avec l'angle en <strong>radians</strong>. C'est pourquoi les livres de robotique donnent tous les angles en radians et toutes les vitesses de rotation en rad/s.<sup id="fnref:corke"><a class="footnote-ref" href="#fn:corke">1</a></sup></p>
+<h2 id="1-lidee">1. L'idée</h2>
+<p>Un <strong>radian</strong> est l'angle au centre d'un cercle qui intercepte un arc exactement aussi long que le rayon.<sup id="fnref:def"><a class="footnote-ref" href="#fn:def">2</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 230" role="img" aria-label="Un cercle avec deux rayons séparés de 1 radian ; l'arc entre les deux est aussi long que le rayon">
+<circle class="u" cx="150" cy="125" r="95"/>
+<path class="l" d="M150 125 L245 125"/>
+<path class="l" d="M150 125 L201.3 45.1"/>
+<path class="k" d="M245 125 A95 95 0 0 0 201.3 45.1"/>
+<path class="l" d="M174 125 A24 24 0 0 0 163 104.8"/>
+<text x="180" y="117">1 rad</text>
+<text class="a" x="197" y="143" text-anchor="middle">r</text>
+<text class="a" x="164" y="80">r</text>
+<text class="a" x="238" y="74">arc = r</text>
+<text class="s" x="150" y="140" text-anchor="middle">centre</text>
+</svg>
+<figcaption>L'arc épais est aussi long que le rayon <span class="math">r</span> : l'angle vaut donc 1 rad, environ <span class="nobr"><span class="math">57{,}3^\circ</span>.</span></figcaption>
+</figure>
+
+<p>La circonférence vaut <span class="math">2\pi r</span> : le rayon fait donc le tour du cercle <span class="math">2\pi</span> fois, environ 6,28 fois, quelle que soit la taille du cercle. Un tour complet vaut <span class="math">2\pi</span> rad :<sup id="fnref:full"><a class="footnote-ref" href="#fn:full">3</a></sup></p>
+<p><span class="math display">360^\circ = 2\pi\,\text{rad} \qquad\qquad 180^\circ = \pi\,\text{rad}</span></p>
+<p>Un radian, c'est donc un peu moins d'un sixième de tour : <span class="nobr"><span class="math">1\,\text{rad} = 180^\circ/\pi \approx 57{,}30^\circ</span>.</span><sup id="fnref:size"><a class="footnote-ref" href="#fn:size">4</a></sup></p>
+<p>Avec l'angle en radians, deux formules courtes font tout le travail. Quand une articulation tourne d'un angle <span class="nobr"><span class="math">\theta</span>,</span> un point situé à une distance <span class="math">r</span> de son axe parcourt un arc de longueur (<em>arc length</em>)<sup id="fnref:arc"><a class="footnote-ref" href="#fn:arc">5</a></sup></p>
+<p><span class="math display">s = r\theta</span></p>
+<p>et quand l'articulation tourne à la vitesse angulaire (<em>angular speed</em>) <span class="nobr"><span class="math">\omega</span>,</span> la lettre grecque oméga, le point se déplace à la vitesse linéaire (<em>linear speed</em>)<sup id="fnref:v"><a class="footnote-ref" href="#fn:v">6</a></sup></p>
+<p><span class="math display">v = r\omega</span></p>
+<p>Les deux formules demandent <span class="math">\theta</span> en radians et <span class="math">\omega</span> en radians par unité de temps.<sup id="fnref:only"><a class="footnote-ref" href="#fn:only">7</a></sup> La vitesse angulaire est la même pour tous les points du bras, mais pas la vitesse linéaire : à la même vitesse angulaire <span class="nobr"><span class="math">\omega</span>,</span> un point deux fois plus loin de l'axe va deux fois plus vite.<sup id="fnref:radius"><a class="footnote-ref" href="#fn:radius">8</a></sup></p>
+<details class="derive">
+<summary><span class="show">Voir la démonstration</span><span class="hide">Masquer la démonstration</span></summary>
+<div class="derivation">
+<p><strong>D'où viennent <span class="math">s = r\theta</span> et <span class="nobr"><span class="math">v = r\omega</span>.</span></strong> Trois étapes : compter les radians d'un tour complet, prendre l'arc comme une fraction du cercle, puis diviser par le temps.</p>
+<h4 id="etape-1-un-tour-complet-vaut-2-radians">Étape 1. Un tour complet vaut 2π radians</h4>
+<p>Tout cercle a une circonférence de <span class="nobr"><span class="math">2\pi r</span>.</span> Reportez le rayon le long du cercle : il y entre <span class="math">2\pi</span> fois, environ 6,28 fois, quelle que soit la taille du cercle.<sup id="fnref3:full"><a class="footnote-ref" href="#fn:full">3</a></sup> Chaque report vaut un radian, donc un tour complet vaut <span class="math">2\pi</span> rad. Un tour complet vaut aussi <span class="math">360^\circ</span> :</p>
+<p><span class="math display">\begin{aligned}
+2\pi\,\text{rad} &amp;= 360^\circ \\[4pt]
+\pi\,\text{rad} &amp;= 180^\circ
+\end{aligned}</span></p>
+<p>Divisez les deux membres par <span class="nobr"><span class="math">\pi</span>,</span> ou par 180, et vous obtenez les deux facteurs de conversion :</p>
+<p><span class="math display">1\,\text{rad} = \frac{180^\circ}{\pi} \qquad\qquad 1^\circ = \frac{\pi}{180}\,\text{rad}</span></p>
+<p>Multiplier par l'un d'eux est une conversion d'unités, comme multiplier par <span class="math">\frac{1000\,\text{mm}}{1\,\text{m}}</span> : la fraction vaut un, donc l'angle ne change pas, seulement son unité.<sup id="fnref3:conv"><a class="footnote-ref" href="#fn:conv">9</a></sup></p>
+<h4 id="etape-2-larc-est-une-fraction-de-la-circonference">Étape 2. L'arc est une fraction de la circonférence</h4>
+<p>Un angle de <span class="math">\theta</span> radians représente la fraction <span class="math">\theta/2\pi</span> d'un tour complet ; son arc est donc la même fraction de la circonférence :<sup id="fnref:frac"><a class="footnote-ref" href="#fn:frac">10</a></sup></p>
+<p><span class="math display">\begin{aligned}
+s &amp;= \frac{\theta}{2\pi} \times 2\pi r \\[4pt]
+&amp;= r\theta
+\end{aligned}</span></p>
+<p>Le <span class="math">2\pi</span> se simplifie. Avec les degrés, il ne se simplifie pas : la fraction est <span class="nobr"><span class="math">\theta/360</span>,</span> donc</p>
+<p><span class="math display">s = \frac{\theta}{360} \times 2\pi r = \frac{\pi r\theta}{180}</span></p>
+<p>Ce <span class="math">\pi/180</span> qui reste explique pourquoi <span class="math">s = r\theta</span> ne fonctionne qu'avec <span class="math">\theta</span> en radians.<sup id="fnref2:only"><a class="footnote-ref" href="#fn:only">7</a></sup></p>
+<h4 id="etape-3-diviser-par-le-temps">Étape 3. Diviser par le temps</h4>
+<p>Disons que le point parcourt l'arc <span class="math">s</span> en un temps <span class="nobr"><span class="math">t</span>.</span> Sa vitesse linéaire est <span class="nobr"><span class="math">v = s/t</span>,</span> et l'angle change au rythme <span class="nobr"><span class="math">\omega = \theta/t</span>.</span> Divisez les deux membres de <span class="math">s = r\theta</span> par <span class="math">t</span> :<sup id="fnref2:v"><a class="footnote-ref" href="#fn:v">6</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\frac{s}{t} &amp;= r\,\frac{\theta}{t} \\[4pt]
+v &amp;= r\omega
+\end{aligned}</span></p>
+<h4 id="pourquoi-rad-disparait-des-unites">Pourquoi « rad » disparaît des unités</h4>
+<p>De <span class="nobr"><span class="math">s = r\theta</span>,</span> on tire <span class="math">\theta = s/r</span> : une longueur divisée par une longueur. Un radian est donc un nombre pur, sans unité.<sup id="fnref:unitless"><a class="footnote-ref" href="#fn:unitless">11</a></sup> C'est pourquoi <span class="math">0{,}080\,\text{m} \times 4{,}712\,\text{rad/s}</span> donne des m/s : le rad disparaît, tout simplement.<sup id="fnref:drop"><a class="footnote-ref" href="#fn:drop">12</a></sup></p>
+</div>
+</details>
+<h2 id="2-la-methode">2. La méthode</h2>
+<ol>
+<li><strong>Mettez l'angle en radians.</strong> À partir de degrés, multipliez par <span class="nobr"><span class="math">\frac{\pi}{180}</span>.</span> Pour revenir aux degrés, multipliez par <span class="nobr"><span class="math">\frac{180}{\pi}</span>.</span><sup id="fnref:conv"><a class="footnote-ref" href="#fn:conv">9</a></sup> Utilisez la touche <kbd>π</kbd> et laissez la calculatrice en mode DEG : rien dans cette leçon ne prend le sinus d'un angle en radians, donc vous n'avez pas besoin du mode RAD.<sup id="fnref:mode"><a class="footnote-ref" href="#fn:mode">13</a></sup></li>
+<li><strong>Longueur d'arc :</strong> <span class="nobr"><span class="math">s = r\theta</span>.</span> L'arc sort dans l'unité de <span class="math">r</span> : mettez donc <span class="math">r</span> dans l'unité voulue.<sup id="fnref:arcunit"><a class="footnote-ref" href="#fn:arcunit">14</a></sup></li>
+<li><strong>Vitesse de rotation en rad/s.</strong> Écrivez chaque conversion comme une fraction égale à un, et simplifiez les unités (l'exemple 3 le fait).<sup id="fnref2:conv"><a class="footnote-ref" href="#fn:conv">9</a></sup> À partir de tr/min (<em>rpm</em>) : un tour vaut <span class="math">2\pi</span> rad et une minute vaut 60 s, donc multipliez par <span class="nobr"><span class="math">\frac{2\pi}{60}</span>.</span> À partir de <span class="math">^\circ</span>/s : multipliez par <span class="nobr"><span class="math">\frac{\pi}{180}</span>.</span><sup id="fnref:rpm"><a class="footnote-ref" href="#fn:rpm">15</a></sup></li>
+<li><strong>Vitesse linéaire :</strong> <span class="nobr"><span class="math">v = r\omega</span>.</span> Avec <span class="math">r</span> en mètres et <span class="math">\omega</span> en rad/s, <span class="math">v</span> est en m/s.<sup id="fnref:vunits"><a class="footnote-ref" href="#fn:vunits">16</a></sup> Si on vous donne un diamètre, divisez-le d'abord par deux.<sup id="fnref:diam"><a class="footnote-ref" href="#fn:diam">17</a></sup></li>
+<li><strong>Vérifiez :</strong><ul>
+<li>1 rad vaut environ <span class="math">57{,}3^\circ</span> : <span class="math">90^\circ</span> vaut donc environ 1,57 rad, et un tour complet, 6,28 rad.<sup id="fnref3:size"><a class="footnote-ref" href="#fn:size">4</a></sup></li>
+<li>À chaque tour, un point du bord parcourt une circonférence, <span class="nobr"><span class="math">2\pi r</span>.</span> Le nombre de tours par seconde multiplié par <span class="math">2\pi r</span> donne <span class="math">v</span> d'une autre façon.<sup id="fnref3:turn"><a class="footnote-ref" href="#fn:turn">18</a></sup></li>
+<li>N'arrondissez que la réponse finale : les degrés au centième, les radians à 4 décimales, comme les réponses du Schaum's.<sup id="fnref2:final"><a class="footnote-ref" href="#fn:final">19</a></sup></li>
+</ul>
+</li>
+</ol>
+<h2 id="3-trois-exemples-resolus">3. Trois exemples résolus</h2>
+<h3 id="exemple-1-des-degres-aux-radians-et-retour">Exemple 1 : des degrés aux radians, et retour</h3>
+<p>Une articulation peut tourner jusqu'à <span class="math">165^\circ</span> dans chaque sens. Exprimez cette limite en radians. Ensuite : un contrôleur indique une articulation à 1,8 rad. Combien de degrés cela fait-il ?<sup id="fnref:ex1"><a class="footnote-ref" href="#fn:ex1">20</a></sup></p>
+<p><span class="math display">\begin{aligned}
+165^\circ \times \frac{\pi}{180} &amp;= \mathbf{2{,}8798\,rad} \\[4pt]
+1{,}8\,\text{rad} \times \frac{180^\circ}{\pi} &amp;= \mathbf{103{,}13^\circ}
+\end{aligned}</span></p>
+<p>Vérification : <span class="nobr"><span class="math">165^\circ</span>,</span> c'est un peu moins que <span class="nobr"><span class="math">180^\circ</span>,</span> qui vaut <span class="math">\pi = 3{,}1416</span> rad ✓. Et <span class="math">1{,}8 \times 57{,}3 \approx 103</span> ✓.<sup id="fnref2:size"><a class="footnote-ref" href="#fn:size">4</a></sup></p>
+<h3 id="exemple-2-la-distance-parcourue-par-loutil">Exemple 2 : la distance parcourue par l'outil</h3>
+<p>L'axe 1 d'un robot tourne de <span class="nobr"><span class="math">35^\circ</span>.</span> Le TCP (point central de l'outil) est à 850 mm de l'axe. Quelle distance le TCP parcourt-il le long de son arc ?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 215" role="img" aria-label="Vue de dessus : l'axe 1 à gauche ; le TCP, à 850 mm de l'axe, pivote de 35 degrés le long d'un arc s">
+<path class="l" d="M50 180 L300 180"/>
+<path class="l" d="M50 180 L254.8 36.6"/>
+<path class="k" d="M300 180 A250 250 0 0 0 254.8 36.6"/>
+<path class="l" d="M86 180 A36 36 0 0 0 79.5 159.4"/>
+<circle class="l" cx="300" cy="180" r="4"/>
+<circle class="l" cx="254.8" cy="36.6" r="4"/>
+<text x="93" y="173">35°</text>
+<text class="a" x="175" y="198" text-anchor="middle">850 mm</text>
+<text class="a" x="306" y="110">s = ?</text>
+<text class="s" x="50" y="200" text-anchor="middle">axe 1</text>
+<text class="s" x="300" y="200" text-anchor="middle">TCP avant</text>
+<text class="s" x="262" y="28">TCP après</text>
+</svg>
+<figcaption>Vu de dessus. Le TCP se déplace le long de l'arc épais.</figcaption>
+</figure>
+
+<p>Convertissez d'abord l'angle en radians, et gardez tous ses chiffres pour la ligne suivante.<sup id="fnref:ex2"><a class="footnote-ref" href="#fn:ex2">21</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\theta &amp;= 35^\circ \times \frac{\pi}{180} = 0{,}61087\,\text{rad} \\[4pt]
+s &amp;= r\theta = 850\,\text{mm} \times 0{,}61087 \\[4pt]
+&amp;= \mathbf{519{,}2\,mm}
+\end{aligned}</span></p>
+<p>Vérification : <span class="nobr"><span class="math">35^\circ</span>,</span> c'est environ un dixième de tour, et un cercle complet de rayon 850 mm mesure <span class="nobr"><span class="math">2\pi \times 850 = 5341\,\text{mm}</span>.</span> Le dixième, 534 mm, est un peu plus que notre arc ✓.<sup id="fnref:turn"><a class="footnote-ref" href="#fn:turn">18</a></sup></p>
+<h3 id="exemple-3-des-trmin-a-la-vitesse-de-la-courroie">Exemple 3 : des tr/min à la vitesse de la courroie</h3>
+<p>La poulie motrice d'un convoyeur a un diamètre de 160 mm et tourne à 45 tr/min. À quelle vitesse la courroie avance-t-elle, en m/s ?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 210" role="img" aria-label="Une poulie motrice de 160 mm de diamètre qui tourne à 45 tr/min, et la courroie qui la quitte à la vitesse v">
+<circle class="l" cx="110" cy="105" r="65"/>
+<path class="k" d="M360 40 L110 40 A65 65 0 0 0 110 170 L360 170"/>
+<path class="u" d="M45 105 L175 105"/>
+<text class="a" x="110" y="96" text-anchor="middle">160 mm</text>
+<text class="a" x="80" y="200" text-anchor="middle">45 tr/min</text>
+<text class="a" x="250" y="30" text-anchor="middle">courroie, v = ? →</text>
+<text class="s" x="250" y="160" text-anchor="middle">courroie</text>
+</svg>
+<figcaption>La ligne pointillée est le diamètre. La courroie avance à la vitesse du bord de la poulie.</figcaption>
+</figure>
+
+<p>La courroie ne glisse pas sur la poulie : elle avance donc à la même vitesse qu'un point du bord de la poulie.<sup id="fnref:belt"><a class="footnote-ref" href="#fn:belt">22</a></sup> Convertissez les tr/min avec des fractions égales à un, divisez le diamètre par deux, puis utilisez <span class="math">v = r\omega</span> :<sup id="fnref:ex3"><a class="footnote-ref" href="#fn:ex3">23</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\omega &amp;= 45\,\frac{\text{tr}}{\text{min}} \times \frac{2\pi\,\text{rad}}{1\,\text{tr}} \times \frac{1\,\text{min}}{60\,\text{s}} \\[4pt]
+&amp;= 4{,}712\,\text{rad/s} \\[4pt]
+r &amp;= \frac{160\,\text{mm}}{2} = 80\,\text{mm} = 0{,}080\,\text{m} \\[4pt]
+v &amp;= r\omega = 0{,}080\,\text{m} \times 4{,}712\,\text{rad/s} \\[4pt]
+&amp;= \mathbf{0{,}377\,m/s}
+\end{aligned}</span></p>
+<p>Vérification : un tour fait avancer la courroie de <span class="nobr"><span class="math">\pi \times 160\,\text{mm} = 502{,}7\,\text{mm}</span>,</span> et 45 tr/min font <span class="math">0{,}75</span> tour par seconde. <span class="math">0{,}75 \times 502{,}7 = 377\,\text{mm/s}</span> ✓.<sup id="fnref2:turn"><a class="footnote-ref" href="#fn:turn">18</a></sup></p>
+<h2 id="4-un-radian-nest-pas-un-tour-complet">4. Un radian n'est pas un tour complet</h2>
+<div class="box warn">
+<p><strong>Attention à celle-ci.</strong> Au diagnostic, 2,5 rad est devenu <span class="math">5\pi</span> : « si 1 rad = 2π, alors 2,5 rad = 5π ».<sup id="fnref:diag"><a class="footnote-ref" href="#fn:diag">24</a></sup> Mais <span class="math">2\pi</span> rad, c'est le tour complet. Un radian ne vaut qu'environ <span class="math">57{,}3^\circ</span> : 2,5 rad vaut donc environ <span class="nobr"><span class="math">2{,}5 \times 57{,}3^\circ \approx 143^\circ</span>,</span> moins d'un demi-tour.</p>
+</div>
+<p>Imaginez le rayon reporté le long du cercle : 1 rad, c'est un rayon d'arc, et un tour complet en demande 6,28.<sup id="fnref2:full"><a class="footnote-ref" href="#fn:full">3</a></sup> Donc 4 rad, c'est plus qu'un demi-tour (<span class="math">\pi = 3{,}14</span> rad), mais moins qu'un tour complet :</p>
+<p><span class="math display">4\,\text{rad} \times \frac{180^\circ}{\pi} = 229{,}18^\circ</span></p>
+<p>Deux autres pièges avec les vitesses :</p>
+<ul>
+<li><strong>Les tr/min demandent le <span class="nobr"><span class="math">\div 60</span>.</span></strong> <span class="math">45 \times 2\pi = 282{,}7</span> est en rad par <strong>minute</strong> : 60 fois la valeur en rad/s.<sup id="fnref2:rpm"><a class="footnote-ref" href="#fn:rpm">15</a></sup></li>
+<li><strong>Un diamètre n'est pas un rayon.</strong> Prendre 160 mm dans l'exemple 3 doublerait la vitesse de la courroie.<sup id="fnref2:diam"><a class="footnote-ref" href="#fn:diam">17</a></sup></li>
+</ul>
+<h2 id="5-revision-du-devoir-1">5. Révision du devoir 1</h2>
+<h3 id="deux-cathetes-pas-dhypotenuse">Deux cathètes, pas d'hypoténuse</h3>
+<p>L'item 2 donnait <span class="math">a = 25{,}4</span> et <span class="nobr"><span class="math">b = 38{,}2</span>,</span> et votre note à côté demandait : « il manque une longueur de côté ? »<sup id="fnref:a1-2"><a class="footnote-ref" href="#fn:a1-2">25</a></sup> Voici pourquoi ça bloquait. La loi des sinus</p>
+<p><span class="math display">\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}</span></p>
+<p>demande un côté dont l'angle opposé est connu.<sup id="fnref:los"><a class="footnote-ref" href="#fn:los">26</a></sup> Avec deux cathètes (<em>legs</em>), le seul angle connu est <span class="nobr"><span class="math">C = 90^\circ</span>,</span> et le côté opposé, <span class="nobr"><span class="math">c</span>,</span> est justement celui qui manque. Chaque fraction de la loi contient une inconnue.</p>
+<p>SOH-CAH-TOA n'a pas besoin de <span class="nobr"><span class="math">c</span>.</span> Vu de <span class="nobr"><span class="math">A</span>,</span> le côté <span class="math">a</span> est opposé et le côté <span class="math">b</span> est adjacent, donc <span class="nobr"><span class="math">\tan A = a/b</span>.</span> Ensuite, <span class="nobr"><span class="math">B = 90^\circ - A</span>,</span> et <span class="math">c</span> vient de Pythagore.<sup id="fnref:sp47"><a class="footnote-ref" href="#fn:sp47">27</a></sup> Par exemple, avec l'angle droit en <span class="nobr"><span class="math">C</span>,</span> <span class="math">a = 52{,}0</span> et <span class="math">b = 37{,}5</span> :</p>
+<p><span class="math display">\begin{aligned}
+\tan A &amp;= \frac{a}{b} = \frac{52{,}0}{37{,}5} = 1{,}3867 \\[4pt]
+A &amp;= \arctan(1{,}3867) = \mathbf{54{,}20^\circ} \\[4pt]
+B &amp;= 90^\circ - 54{,}20^\circ = \mathbf{35{,}80^\circ} \\[4pt]
+c &amp;= \sqrt{52{,}0^2 + 37{,}5^2} = \mathbf{64{,}11}
+\end{aligned}</span></p>
+<p>Vérification : <span class="nobr"><span class="math">a &gt; b</span>,</span> donc <span class="nobr"><span class="math">A &gt; B</span>,</span> et <span class="math">c</span> est le plus grand côté ✓.<sup id="fnref:proc"><a class="footnote-ref" href="#fn:proc">28</a></sup> C'est le même geste que dans l'<a href="../inverse-trig/index.html#example-1-tan-when-you-know-both-legs">exemple 1 du devoir 1</a> (en anglais).</p>
+<h3 id="arrondir-pas-tronquer">Arrondir, pas tronquer</h3>
+<p>Aux items 1a et 6, les réponses ont été coupées après deux décimales : <span class="math">20{,}548^\circ</span> est devenu <span class="nobr"><span class="math">20{,}54^\circ</span>,</span> et <span class="math">42{,}399^\circ</span> est devenu <span class="nobr"><span class="math">42{,}39^\circ</span>.</span><sup id="fnref:a1-round"><a class="footnote-ref" href="#fn:a1-round">29</a></sup> Pour arrondir au centième, regardez le chiffre suivant, celui des millièmes. S'il vaut 4 ou moins, laissez tomber le reste. S'il vaut 5 ou plus, ajoutez 1 au chiffre des centièmes.<sup id="fnref:round"><a class="footnote-ref" href="#fn:round">30</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>La calculatrice affiche</th>
+<th>Chiffre suivant</th>
+<th>Arrondi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20,5485</td>
+<td>8 : vers le haut</td>
+<td>20,55</td>
+</tr>
+<tr>
+<td>42,3995</td>
+<td>9 : vers le haut</td>
+<td>42,40</td>
+</tr>
+<tr>
+<td>33,6249</td>
+<td>4 : on le laisse tomber</td>
+<td>33,62</td>
+</tr>
+</tbody>
+</table></div>
+<p>À la deuxième ligne, 42,39 + 0,01 donne 42,40 : la retenue passe au chiffre des dixièmes.</p>
+<p>N'arrondissez que la réponse finale, et partez des nombres donnés quand vous le pouvez. Un nombre arrondi reporté à l'étape suivante peut décaler le dernier chiffre.<sup id="fnref:final"><a class="footnote-ref" href="#fn:final">19</a></sup> À l'item 3, <span class="math">A = 90^\circ - 49{,}26^\circ = 40{,}74^\circ</span> est plus rapide que de prendre l'arcsinus du côté arrondi.<sup id="fnref2:proc"><a class="footnote-ref" href="#fn:proc">28</a></sup></p>
+<h3 id="verifiez-les-nombres-recopies">Vérifiez les nombres recopiés</h3>
+<p>Le rectangle de l'item 4 mesure 48 cm de long, mais c'est 45 cm qui s'est retrouvé sur la page : l'angle a donné <span class="math">37{,}07^\circ</span> au lieu des <span class="math">35^\circ</span> du livre. La méthode était bonne, deux fois plutôt qu'une.<sup id="fnref:a1-4"><a class="footnote-ref" href="#fn:a1-4">31</a></sup> Avant de calculer, écrivez les données et relisez-les en les comparant à l'énoncé.<sup id="fnref:polya"><a class="footnote-ref" href="#fn:polya">32</a></sup></p>
+<h2 id="6-a-lire-dans-le-livre-10-min">6. À lire dans le livre (10 min)</h2>
+<p><strong>Schaum's Outline of Trigonometry</strong>, de Moyer et Ayres, 4<sup>e</sup> édition, chapitre 1, <em>Angles and Applications</em>. Le livre est en anglais ; les pages sont dans les notes.</p>
+<ol>
+<li><strong>§1.3 et §1.4 :</strong> le radian, la conversion dans les deux sens (Example 1.3) et la longueur d'arc (Example 1.4).<sup id="fnref:r1"><a class="footnote-ref" href="#fn:r1">33</a></sup></li>
+<li><strong>§1.7, puis les Solved Problems 1.11 et 1.12 :</strong> la vitesse linéaire et la vitesse angulaire, et la vitesse d'une roue à partir de ses tours par minute.<sup id="fnref:r2"><a class="footnote-ref" href="#fn:r2">34</a></sup> Cachez chaque solution, essayez, puis comparez.</li>
+</ol>
+<p>Le Schaum's écrit les tr/min « r/min », et donne aussi certains angles en degrés et minutes. Laissez faire les minutes : nous utilisons les degrés décimaux.<sup id="fnref:min"><a class="footnote-ref" href="#fn:min">35</a></sup></p>
+<p>Passez ensuite aux <strong>exercices</strong>.</p>
+<h2 id="vocabulaire">Vocabulaire</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>radian</td>
+<td>radian</td>
+</tr>
+<tr>
+<td>angle au centre</td>
+<td>central angle</td>
+</tr>
+<tr>
+<td>longueur d'arc</td>
+<td>arc length</td>
+</tr>
+<tr>
+<td>rayon, diamètre</td>
+<td>radius, diameter</td>
+</tr>
+<tr>
+<td>circonférence</td>
+<td>circumference</td>
+</tr>
+<tr>
+<td>tour, tour complet</td>
+<td>revolution, full turn</td>
+</tr>
+<tr>
+<td>tr/min (tours par minute)</td>
+<td>rpm</td>
+</tr>
+<tr>
+<td>vitesse angulaire</td>
+<td>angular speed</td>
+</tr>
+<tr>
+<td>vitesse linéaire</td>
+<td>linear speed</td>
+</tr>
+<tr>
+<td>articulation, axe</td>
+<td>joint, axis</td>
+</tr>
+<tr>
+<td>point central de l'outil (TCP)</td>
+<td>tool centre point</td>
+</tr>
+<tr>
+<td>poulie motrice, courroie, convoyeur</td>
+<td>drive pulley, belt, conveyor</td>
+</tr>
+<tr>
+<td>cathètes, hypoténuse</td>
+<td>legs, hypotenuse</td>
+</tr>
+<tr>
+<td>arrondir au centième près</td>
+<td>round to the nearest hundredth</td>
+</tr>
+<tr>
+<td>tronquer</td>
+<td>cut off (truncate)</td>
+</tr>
+</tbody>
+</table></div>
+<p>La virgule décimale et le reste de la notation québécoise sont sur la <a href="../../french/vocabulary/index.html">page de français</a> (en anglais).</p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:corke">
+<p>Corke, <em>Robotics, Vision and Control</em> 3<sup>e</sup> éd., Nomenclature, p. xxiv (pdf 24) : les angles (le lacet, les angles d'Euler) sont en rad, et le taux de rotation, la vitesse angulaire et la vitesse de rotation d'un arbre de moteur ou d'une roue sont en rad s⁻¹.&#160;<a class="footnote-backref" href="#fnref:corke" title="Retour à la note 1 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:def">
+<p>Schaum's <em>Outline of Trigonometry</em> 4<sup>e</sup> éd., §1.3, p. 2 (pdf 13), Fig. 1.3 : un radian est l'angle au centre qui intercepte un arc égal au rayon. Washington, <em>Basic Technical Mathematics</em> SI 11<sup>e</sup> éd., §8.3, p. 259, Fig. 8.19 : la même définition.&#160;<a class="footnote-backref" href="#fnref:def" title="Retour à la note 2 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:full">
+<p>Washington §8.3, p. 259–260 : <span class="nobr"><span class="math">c/r = 2\pi</span>,</span> donc on peut reporter le rayon <span class="math">2\pi</span> fois (environ 6,28 fois) le long de la circonférence, quel que soit le rayon, et <span class="nobr"><span class="math">2\pi\,\text{rad} = 360^\circ</span>.</span> Stewart, <em>Precalculus</em> 7<sup>e</sup> éd., §6.1, p. 475 (pdf 502), Figure 10 : la mesure en radians est le nombre de rayons qui entrent dans l'arc.&#160;<a class="footnote-backref" href="#fnref:full" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:full" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:full" title="Retour à la note 3 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:size">
+<p>Stewart §6.1, p. 473 (pdf 500) : <span class="math">180^\circ = \pi</span> rad, <span class="math">1\,\text{rad} \approx 57{,}296^\circ</span> et <span class="math">1^\circ \approx 0{,}01745</span> rad ; la Figure 4 montre un angle de 1 rad. Schaum's §1.3, p. 2 (pdf 13) : <span class="nobr"><span class="math">1\,\text{rad} = 180^\circ/\pi \approx 57{,}296^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:size" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:size" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:size" title="Retour à la note 4 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:arc">
+<p>Schaum's §1.4, p. 3 (pdf 14), Fig. 1.4 : <span class="nobr"><span class="math">s = r\theta</span>,</span> longueur d'arc = rayon × angle au centre en radians. Washington §8.4, p. 264, Eq. (8.9).&#160;<a class="footnote-backref" href="#fnref:arc" title="Retour à la note 5 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:v">
+<p>Stewart §6.1, p. 477 (pdf 504) : vitesse angulaire <span class="nobr"><span class="math">\omega = \theta/t</span>,</span> vitesse linéaire <span class="nobr"><span class="math">v = s/t</span>,</span> et <span class="nobr"><span class="math">v = s/t = r\theta/t = r\omega</span>.</span> Washington §8.4, p. 265, Eqs. (8.11) et (8.12) : la même chose, en divisant les deux membres de <span class="math">s = \theta r</span> par <span class="nobr"><span class="math">t</span>.</span>&#160;<a class="footnote-backref" href="#fnref:v" title="Retour à la note 6 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:v" title="Retour à la note 6 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:only">
+<p>Stewart §6.1, p. 476 (pdf 503), note en marge : la formule <span class="math">s = r\theta</span> n'est vraie que si <span class="math">\theta</span> est mesuré en radians.&#160;<a class="footnote-backref" href="#fnref:only" title="Retour à la note 7 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:only" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:radius">
+<p>Stewart §6.1, p. 477 (pdf 504) : la vitesse angulaire ne dépend pas du rayon du cercle, seulement de l'angle, et <span class="nobr"><span class="math">v = r\omega</span>.</span>&#160;<a class="footnote-backref" href="#fnref:radius" title="Retour à la note 8 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:conv">
+<p>Washington §8.3, p. 260, Example 1 : on multiplie par <span class="math">(\pi\,\text{rad}/180^\circ)</span> pour obtenir des radians et par <span class="math">(180^\circ/\pi\,\text{rad})</span> pour obtenir des degrés, une démarche identique à toutes les conversions d'unités : on multiplie par un. Stewart §6.1, p. 473 (pdf 500), Example 1.&#160;<a class="footnote-backref" href="#fnref:conv" title="Retour à la note 9 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:conv" title="Retour à la note 9 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:conv" title="Retour à la note 9 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:frac">
+<p>Stewart §6.1, p. 475 (pdf 502) : un angle de <span class="math">\theta</span> radians intercepte la fraction <span class="math">\theta/(2\pi)</span> de la circonférence, donc <span class="nobr"><span class="math">s = \frac{\theta}{2\pi}(2\pi r) = \theta r</span>.</span>&#160;<a class="footnote-backref" href="#fnref:frac" title="Retour à la note 10 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:unitless">
+<p>Washington §8.3, p. 261 : π est le rapport de deux longueurs, donc les radians n'ont pas d'unité.&#160;<a class="footnote-backref" href="#fnref:unitless" title="Retour à la note 11 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:drop">
+<p>Washington §8.4, p. 266, Example 4 : <span class="nobr"><span class="math">v = (0{,}125\,\text{rad/s})(90{,}0\,\text{m}) = 11{,}3\,\text{m/s}</span>,</span> parce que les radians sont des nombres et n'apparaissent pas dans les unités finales.&#160;<a class="footnote-backref" href="#fnref:drop" title="Retour à la note 12 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:mode">
+<p>Washington §8.3, p. 261, Common Error et Example 4 : le mode radian sert à évaluer une fonction trigonométrique d'un angle donné en radians ; vérifiez donc le mode avant de vous fier à la calculatrice.&#160;<a class="footnote-backref" href="#fnref:mode" title="Retour à la note 13 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:arcunit">
+<p>Schaum's §1.4, p. 3 (pdf 14), la note : <span class="math">s</span> et <span class="math">r</span> peuvent être dans n'importe quelle unité de longueur, mais ce doit être la même.&#160;<a class="footnote-backref" href="#fnref:arcunit" title="Retour à la note 14 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:rpm">
+<p>Schaum's, Solved Problem 1.11, p. 7 (pdf 18) : 48 r/min font <span class="math">96\pi</span> rad/min, soit 301,6 rad/min, et diviser par 60 s/min donne <span class="math">8\pi/5</span> rad/s, soit 5,03 rad/s. Washington §8.4, p. 265 : la vitesse angulaire s'exprime aussi en °/s et en r/min, et doit être convertie en radians par unité de temps avant d'utiliser <span class="nobr"><span class="math">v = \omega r</span>.</span>&#160;<a class="footnote-backref" href="#fnref:rpm" title="Retour à la note 15 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:rpm" title="Retour à la note 15 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:vunits">
+<p>Schaum's §1.7, p. 5 (pdf 16), la note : <span class="math">v</span> et <span class="math">\omega</span> utilisent la même unité de temps, et <span class="math">r</span> et <span class="math">v</span> la même unité de longueur.&#160;<a class="footnote-backref" href="#fnref:vunits" title="Retour à la note 16 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:diam">
+<p>Stewart §6.1, p. 477 (pdf 504), Example 7 : des roues de 26 po de diamètre ont un rayon de 13 po (la moitié du diamètre). Schaum's §1.7, p. 6 (pdf 17), Example 1.8 : une roue de 18 cm de diamètre, <span class="math">v = 9(2\pi) = 18\pi</span> cm/s.&#160;<a class="footnote-backref" href="#fnref:diam" title="Retour à la note 17 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:diam" title="Retour à la note 17 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:turn">
+<p>Stewart §6.1, p. 477 (pdf 504), Example 6 : en 10 s, la pierre fait 15 tours, donc elle parcourt <span class="nobr"><span class="math">15 \times 2\pi r</span>.</span>&#160;<a class="footnote-backref" href="#fnref:turn" title="Retour à la note 18 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:turn" title="Retour à la note 18 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:turn" title="Retour à la note 18 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:final">
+<p>Washington §1.3, p. 20, Learning Tip : arrondir le résultat final, pas les étapes intermédiaires. Schaum's, Supplementary Problems 1.16 et 1.17, p. 8 (pdf 19) : les réponses donnent les radians à quatre décimales et les degrés au centième.&#160;<a class="footnote-backref" href="#fnref:final" title="Retour à la note 19 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:final" title="Retour à la note 19 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ex1">
+<p>Les mêmes conversions dans le Schaum's, Solved Problems 1.1 et 1.2, p. 6 (pdf 17), par exemple <span class="math">165{,}7^\circ = 2{,}8920</span> rad et <span class="nobr"><span class="math">2\,\text{rad} = 114{,}59^\circ</span>.</span> Washington §8.3, p. 260, Example 1 : <span class="math">18{,}0^\circ = 0{,}314</span> rad et <span class="nobr"><span class="math">2{,}000\,\text{rad} = 114{,}6^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:ex1" title="Retour à la note 20 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ex2">
+<p>Stewart §6.1, p. 476 (pdf 503), Example 4(a) : <span class="math">30^\circ = \pi/6</span> rad, puis <span class="math">s = r\theta = 10 \cdot \pi/6 = 5\pi/3</span> m. Schaum's, Solved Problem 1.3, p. 7 (pdf 18) : la pointe d'une aiguille des minutes de 12 cm en 20 min, <span class="math">s = r\theta = 8\pi = 25{,}1</span> cm.&#160;<a class="footnote-backref" href="#fnref:ex2" title="Retour à la note 21 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:belt">
+<p>Washington §8.4, p. 266, avant l'Example 6 : des poulies reliées par une courroie ont la même vitesse linéaire sur leur bord, et l'Example 6 prend la vitesse de la courroie comme celle de la poulie. Schaum's §1.7, p. 6 (pdf 17), Example 1.8 : pour une roue entraînée par une courroie, la vitesse linéaire de la courroie est celle du bord de la roue, <span class="nobr"><span class="math">v = r\omega</span>.</span>&#160;<a class="footnote-backref" href="#fnref:belt" title="Retour à la note 22 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ex3">
+<p>Schaum's, Solved Problem 1.12, p. 7–8 (pdf 18–19) : une roue de 4 pi de diamètre à 80 r/min tourne à <span class="math">8\pi/3</span> rad/s, et son bord se déplace à 16,8 pi/s. Stewart §6.1, p. 477 (pdf 504), Example 7 : une roue de vélo à 125 tr/min.&#160;<a class="footnote-backref" href="#fnref:ex3" title="Retour à la note 23 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:diag">
+<p>Votre Diagnostic 1, item B4b.&#160;<a class="footnote-backref" href="#fnref:diag" title="Retour à la note 24 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a1-2">
+<p>Votre devoir 1, item 2.&#160;<a class="footnote-backref" href="#fnref:a1-2" title="Retour à la note 25 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:los">
+<p>Schaum's §11.2, p. 110 (pdf 121) : dans tout triangle, un côté divisé par le sinus de l'angle opposé donne le même nombre pour les trois côtés.&#160;<a class="footnote-backref" href="#fnref:los" title="Retour à la note 26 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:sp47">
+<p>Schaum's, Solved Problem 4.7, p. 46 (pdf 57) : seules les deux cathètes, <span class="math">a = 43{,}9</span> et <span class="nobr"><span class="math">b = 24{,}3</span>,</span> sont données. <span class="math">\tan A = a/b</span> donne <span class="nobr"><span class="math">A = 61{,}0^\circ</span>,</span> puis <span class="math">B = 90^\circ - A = 29{,}0^\circ</span> et <span class="nobr"><span class="math">c = 50{,}2</span>.</span> Schaum's §4.1, p. 39 (pdf 50) : les angles aigus totalisent <span class="nobr"><span class="math">90^\circ</span>,</span> et le troisième côté peut venir du théorème de Pythagore.&#160;<a class="footnote-backref" href="#fnref:sp47" title="Retour à la note 27 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:proc">
+<p>Washington §4.4, p. 137, <em>Procedure for Solving a Right Triangle</em> : vérifier que le plus grand côté est opposé au plus grand angle. Le Learning Tip de la même page : partir des valeurs données quand on le peut, car une erreur dans une valeur calculée se reporte sur la suivante.&#160;<a class="footnote-backref" href="#fnref:proc" title="Retour à la note 28 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:proc" title="Retour à la note 28 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a1-round">
+<p>Votre devoir 1, items 1a et 6, et probablement l'item 3 (<span class="math">40{,}73^\circ</span> pour <span class="nobr"><span class="math">40{,}739^\circ</span>,</span> au bord de la photo).&#160;<a class="footnote-backref" href="#fnref:a1-round" title="Retour à la note 29 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:round">
+<p>Washington §1.3, p. 18, <em>Rounding Off Measured Values</em> : la règle « 5 et plus, on monte ». Si le chiffre suivant vaut 4 ou moins, on arrondit vers le bas ; s'il vaut 5 ou plus, vers le haut. Son exemple arrondit 168,2437 à 168,24.&#160;<a class="footnote-backref" href="#fnref:round" title="Retour à la note 30 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a1-4">
+<p>Votre devoir 1, item 4 : <span class="nobr"><span class="math">\arctan(34/45)</span>,</span> puis Pythagore et <span class="nobr"><span class="math">\arcsin(34/56{,}4)</span>,</span> ont tous deux donné <span class="nobr"><span class="math">37{,}07^\circ</span>.</span> Le problème du livre est le Schaum's 4.29, p. 52 (pdf 63).&#160;<a class="footnote-backref" href="#fnref:a1-4" title="Retour à la note 31 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:polya">
+<p>Stewart, Prologue, <em>Principles of Problem Solving</em>, p. P1 (pdf 24) : la première étape est de lire le problème et de se demander quelles sont les données.&#160;<a class="footnote-backref" href="#fnref:polya" title="Retour à la note 32 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:r1">
+<p>Schaum's §1.3–1.4, p. 2–3 (pdf 13–14).&#160;<a class="footnote-backref" href="#fnref:r1" title="Retour à la note 33 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:r2">
+<p>Schaum's §1.7, p. 5 (pdf 16), et Solved Problems 1.11–1.12, p. 7–8 (pdf 18–19).&#160;<a class="footnote-backref" href="#fnref:r2" title="Retour à la note 34 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:min">
+<p>Schaum's, Solved Problem 1.2(c), p. 6 (pdf 17) : <span class="math">22{,}92^\circ</span> ou <span class="nobr"><span class="math">22^\circ 55{,}2'</span>.</span> Washington §8.4, p. 265 : r/min, c'est la même chose que rpm (tr/min).&#160;<a class="footnote-backref" href="#fnref:min" title="Retour à la note 35 dans le texte">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Livres :</strong> Corke, <em>Robotics, Vision and Control: Fundamental Algorithms in Python</em>, 3<sup>e</sup> éd. · Moyer et Ayres, <em>Schaum's Outline of Trigonometry</em>, 4<sup>e</sup> éd. · Stewart, Redlin et Watson, <em>Precalculus: Mathematics for Calculus</em>, 7<sup>e</sup> éd. · Washington, Evans, Fabbroni Martin et Boue, <em>Basic Technical Mathematics with Calculus</em>, version SI, 11<sup>e</sup> éd. (un EPUB, cité par ses numéros de page imprimés). Les livres sont en anglais : les notes gardent leurs étiquettes (Example, Solved Problem, Fig.) pour que vous les retrouviez. « pdf N » est le numéro de la page dans le fichier PDF.</p></article><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="exercises.fr.html">Exercices</a></nav>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>
