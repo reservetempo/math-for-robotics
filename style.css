@@ -23,6 +23,8 @@ a { color: var(--accent); }
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   max-width: 720px; min-height: 46px; margin: 0 auto; padding: 6px 16px;
 }
+/* on a page with an EN | FR switch the bar stays at the top of the screen while scrolling */
+.top.pin { position: sticky; top: 0; z-index: 10; }
 .top .brand { font-weight: 650; text-decoration: none; color: var(--fg); letter-spacing: .01em; }
 /* the EN | FR switch at the top of a page that has a twin in the other language */
 .lang {
@@ -128,6 +130,7 @@ a.footnote-ref { font-size: .75em; font-weight: 650; text-decoration: none; padd
 .footnote li:target { background: var(--accent-soft); border-radius: 6px; color: var(--fg); }
 .footnote-backref { text-decoration: none; margin-left: 4px; }
 [id] { scroll-margin-top: 14px; }
+body:has(.top.pin) [id] { scroll-margin-top: 66px; } /* land below the pinned bar */
 /* LaTeX, rendered by KaTeX. Displays sit flush left like handwritten work and scroll sideways if too wide. */
 .katex { font-size: 1.12em; }
 .footnote .katex { font-size: 1.05em; }
