@@ -76,6 +76,10 @@ blockquote { margin: 12px 0; padding: 4px 14px; border-left: 3px solid var(--lin
 .tile .t { font-weight: 650; }
 .tile .s, .tile .c { font-size: .85rem; color: var(--muted); }
 .tile:hover { border-color: var(--accent); }
+/* the home page's link to the past assignments, drawn as a folder */
+.tile.folder { flex-direction: row; align-items: center; gap: 12px; }
+.tile.folder > span { display: flex; flex-direction: column; gap: 2px; }
+.ico { width: 30px; height: 30px; flex: none; fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
 
 .card .links.alt { font-size: .88rem; color: var(--muted); }
 .card .links.alt a { font-weight: 500; }

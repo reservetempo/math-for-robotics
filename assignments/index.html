@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past assignments · Math for Robotics</title>
+<link rel="stylesheet" href="../style.css?v=b6bb8aff">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="../index.html">Math for Robotics</a></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a> › Past assignments</nav>
+<h1>Past assignments</h1><p class="lead">Every assignment before the latest one, newest first. The latest is on the <a href="../index.html">home page</a>.</p><div class="list"><div class="card" lang="en"><p class="kind">Assignment 2 · Fri 4 Dec 2026 · Trigonometry</p><h3>Radians and angular speed</h3><p>Measure an angle by the arc it cuts off. How far the tool travels when a joint turns, and how fast it moves at a given rpm.</p><p class="links"><a href="../trigonometry/radians/index.html">Lesson</a> · <a href="../trigonometry/radians/exercises.html">Exercises</a></p><p class="links" lang="fr">En français : <a href="../trigonometry/radians/index.fr.html">Leçon</a> · <a href="../trigonometry/radians/exercises.fr.html">Exercices</a></p></div><div class="card" lang="en"><p class="kind">Assignment 1 · Thu 3 Dec 2026 · Trigonometry</p><h3>Angles from sides</h3><p>Two sides of a right triangle go in, the angle comes out. sin⁻¹, cos⁻¹ and tan⁻¹ on the calculator, and the upside-down fraction to avoid.</p><p class="links"><a href="../trigonometry/inverse-trig/index.html">Lesson</a> · <a href="../trigonometry/inverse-trig/exercises.html">Exercises</a></p></div></div>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>
