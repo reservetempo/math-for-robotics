@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The law of sines: triangles without a right angle · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="index.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=b6bb8aff">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="index.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../trigonometry/index.html">Trigonometry</a> › The law of sines: triangles without a right angle</nav>
+<p class="kind">Lesson</p><h1>The law of sines: triangles without a right angle</h1><p class="meta">Assignment 4 · Tue 8 Dec 2026 · Skills T7</p><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav><article><p>Most triangles in a robot cell have no right angle: two cameras and the part they both see, or an arm's shoulder, elbow and tool. SOH-CAH-TOA needs a <span class="math">90^\circ</span> angle; the <strong>law of sines</strong> (<em>loi des sinus</em>) works in any triangle.<sup id="fnref:oblique"><a class="footnote-ref" href="#fn:oblique">1</a></sup> It also shows something a robot programmer meets every day: the same tool position can often be reached in two ways, elbow up or elbow down.<sup id="fnref:corke-elbow"><a class="footnote-ref" href="#fn:corke-elbow">2</a></sup> The inverse kinematics of an arm is in general not unique.<sup id="fnref:corke-ik"><a class="footnote-ref" href="#fn:corke-ik">3</a></sup></p>
+<h2 id="1-the-idea">1. The idea</h2>
+<h3 id="names-for-the-six-parts">Names for the six parts</h3>
+<p>Call the three corners <span class="nobr"><span class="math">A</span>,</span> <span class="math">B</span> and <span class="nobr"><span class="math">C</span>.</span> The angle at a corner has the corner's letter, and the side across from it, the <strong>opposite side</strong> (<em>côté opposé</em>), has the same letter in lowercase:<sup id="fnref:labels"><a class="footnote-ref" href="#fn:labels">4</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 220" role="img" aria-label="A triangle with angles A, B and C at its corners. Side a is opposite angle A, side b opposite B, side c opposite C">
+<path class="d" d="M50 190 L330 190 L225 45 Z"/>
+<path class="l" d="M80 190 A30 30 0 0 0 73.1 170.9 M314.8 168.9 A26 26 0 0 0 304 190 M206.5 60.3 A24 24 0 0 0 239.1 64.4"/>
+<text class="a" x="36" y="199" text-anchor="middle">A</text>
+<text class="a" x="344" y="199" text-anchor="middle">B</text>
+<text class="a" x="225" y="34" text-anchor="middle">C</text>
+<text class="a" x="288.8" y="114.3" text-anchor="middle">a</text>
+<text class="a" x="128.6" y="111.7" text-anchor="middle">b</text>
+<text class="a" x="190" y="211" text-anchor="middle">c</text>
+</svg>
+<figcaption>Each side is named after the angle across from it: <span class="math">a</span> is opposite <span class="nobr"><span class="math">A</span>,</span> <span class="math">b</span> opposite <span class="nobr"><span class="math">B</span>,</span> <span class="math">c</span> opposite <span class="nobr"><span class="math">C</span>.</span></figcaption>
+</figure>
+
+<ul>
+<li><span class="nobr"><span class="math">A</span>,</span> <span class="math">B</span> and <span class="math">C</span> are the three <strong>angles</strong>, in degrees. They add up to <span class="nobr"><span class="math">180^\circ</span>.</span><sup id="fnref:sum180"><a class="footnote-ref" href="#fn:sum180">5</a></sup></li>
+<li><span class="nobr"><span class="math">a</span>,</span> <span class="math">b</span> and <span class="math">c</span> are the three <strong>sides</strong>, in mm or any other length unit, all in the same unit. Side <span class="math">a</span> is opposite angle <span class="nobr"><span class="math">A</span>,</span> and so on.<sup id="fnref2:labels"><a class="footnote-ref" href="#fn:labels">4</a></sup></li>
+</ul>
+<p>A triangle with no right angle is an <strong>oblique triangle</strong> (<em>triangle quelconque</em>).<sup id="fnref2:oblique"><a class="footnote-ref" href="#fn:oblique">1</a></sup></p>
+<h3 id="the-law-of-sines">The law of sines</h3>
+<p><span class="math display">\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}</span></p>
+<ul>
+<li><span class="nobr"><span class="math">a</span>,</span> <span class="nobr"><span class="math">b</span>,</span> <span class="math">c</span> are the sides, in one length unit.<sup id="fnref4:law"><a class="footnote-ref" href="#fn:law">6</a></sup></li>
+<li><span class="nobr"><span class="math">\sin A</span>,</span> <span class="nobr"><span class="math">\sin B</span>,</span> <span class="math">\sin C</span> are the sines of the angles opposite them. An angle of a triangle is between <span class="math">0^\circ</span> and <span class="nobr"><span class="math">180^\circ</span>,</span> in quadrant I or II, so its sine is positive (<a href="../any-angle/index.html#the-sign-comes-from-the-quadrant">Assignment 3, §1</a>).</li>
+</ul>
+<p>In words: each side divided by the sine of the angle across from it gives the same number.<sup id="fnref:law"><a class="footnote-ref" href="#fn:law">6</a></sup> So the longest side is across from the largest angle, and the shortest side across from the smallest.<sup id="fnref:check"><a class="footnote-ref" href="#fn:check">7</a></sup></p>
+<h3 id="it-needs-one-complete-pair">It needs one complete pair</h3>
+<p>The law is three equations in one line. Each one links two sides and their two opposite angles, and you use the one where three of the four parts are known.<sup id="fnref:three"><a class="footnote-ref" href="#fn:three">8</a></sup> So you need a side <strong>and</strong> the angle across from it, both known: a complete pair. That happens when you know<sup id="fnref:cases"><a class="footnote-ref" href="#fn:cases">9</a></sup></p>
+<ul>
+<li><strong>two angles and a side</strong> (ASA or AAS): the third angle is <span class="math">180^\circ</span> minus the other two,<sup id="fnref2:sum180"><a class="footnote-ref" href="#fn:sum180">5</a></sup> so every side has its angle;</li>
+<li><strong>two sides and the angle across from one of them</strong> (SSA).</li>
+</ul>
+<p>With two sides and the angle <strong>between</strong> them (SAS), or with three sides (SSS), no pair is complete. Those need the law of cosines, the next assignment.<sup id="fnref2:cases"><a class="footnote-ref" href="#fn:cases">9</a></sup></p>
+<p>To find a side, keep the sides on top. To find an angle, flip both fractions so the sines are on top:<sup id="fnref2:law"><a class="footnote-ref" href="#fn:law">6</a></sup></p>
+<p><span class="math display">a = \frac{b \sin A}{\sin B} \qquad \sin A = \frac{a \sin B}{b}</span></p>
+<p>The letters are the same as above. Either way, the unknown is in the top line, so it never needs flipping later.</p>
+<details class="derive">
+<summary><span class="show">Show the derivation</span><span class="hide">Hide the derivation</span></summary>
+<div class="derivation">
+<p><strong>Why the ratio is the same for every side.</strong> Drop a height, write it two ways, set them equal. Then check the case of an obtuse angle, and the case of a right angle.</p>
+<h4 id="step-1-drop-a-height">Step 1. Drop a height</h4>
+<p>From <span class="nobr"><span class="math">C</span>,</span> draw a line straight down to side <span class="nobr"><span class="math">c</span>,</span> at right angles to it. Its length is the <strong>height</strong> <span class="math">h</span> (<em>hauteur</em>). It cuts the triangle into two right triangles, and in each one <span class="math">h</span> is the side opposite an angle of the big triangle:<sup id="fnref:deriv"><a class="footnote-ref" href="#fn:deriv">10</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 220" role="img" aria-label="The same triangle with the height h dropped from C straight down to side c. h is b sin A seen from the left, and a sin B seen from the right">
+<path class="d" d="M50 190 L330 190 L225 45 Z"/>
+<path class="k" d="M225 45 L225 190"/>
+<path class="l" d="M236 190 L236 179 L225 179"/>
+<path class="l" d="M80 190 A30 30 0 0 0 73.1 170.9 M314.8 168.9 A26 26 0 0 0 304 190"/>
+<text class="a" x="36" y="199" text-anchor="middle">A</text>
+<text class="a" x="344" y="199" text-anchor="middle">B</text>
+<text class="a" x="225" y="34" text-anchor="middle">C</text>
+<text class="a" x="288.8" y="114.3" text-anchor="middle">a</text>
+<text class="a" x="128.6" y="111.7" text-anchor="middle">b</text>
+<text class="a" x="215" y="123" text-anchor="end">h</text>
+<text class="a" x="90" y="211" text-anchor="start">c</text>
+<text class="s" x="95" y="35" text-anchor="middle">h = b sin A</text>
+<text class="s" x="310" y="35" text-anchor="middle">h = a sin B</text>
+</svg>
+<figcaption>The height <span class="math">h</span> from <span class="math">C</span> makes two right triangles. In the left one, <span class="math">h</span> is opposite <span class="math">A</span> and <span class="math">b</span> is the hypotenuse; in the right one, <span class="math">h</span> is opposite <span class="math">B</span> and <span class="math">a</span> is the hypotenuse.</figcaption>
+</figure>
+<ul>
+<li><span class="math">h</span> is the height from <span class="math">C</span> to side <span class="nobr"><span class="math">c</span>,</span> in mm. It meets <span class="math">c</span> at a right angle.<sup id="fnref4:deriv"><a class="footnote-ref" href="#fn:deriv">10</a></sup></li>
+</ul>
+<p>SOH in each right triangle:<sup id="fnref2:deriv"><a class="footnote-ref" href="#fn:deriv">10</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\sin A &amp;= \frac{h}{b} \quad\Rightarrow\quad h = b \sin A \\[4pt]
+\sin B &amp;= \frac{h}{a} \quad\Rightarrow\quad h = a \sin B
+\end{aligned}</span></p>
+<h4 id="step-2-set-the-two-heights-equal">Step 2. Set the two heights equal</h4>
+<p>It's the same <span class="nobr"><span class="math">h</span>,</span> so <span class="nobr"><span class="math">b \sin A = a \sin B</span>.</span> Divide both sides by <span class="nobr"><span class="math">\sin A \sin B</span>:</span><sup id="fnref3:deriv"><a class="footnote-ref" href="#fn:deriv">10</a></sup></p>
+<p><span class="math display">\begin{aligned}
+b \sin A &amp;= a \sin B \\[4pt]
+\frac{b \sin A}{\sin A \sin B} &amp;= \frac{a \sin B}{\sin A \sin B} \\[4pt]
+\frac{b}{\sin B} &amp;= \frac{a}{\sin A}
+\end{aligned}</span></p>
+<h4 id="step-3-when-an-angle-is-obtuse">Step 3. When an angle is obtuse</h4>
+<p>If <span class="math">B</span> is more than <span class="nobr"><span class="math">90^\circ</span>,</span> the height lands outside the triangle, on side <span class="math">c</span> extended past <span class="nobr"><span class="math">B</span>:</span><sup id="fnref:obtuse"><a class="footnote-ref" href="#fn:obtuse">11</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 215" role="img" aria-label="A triangle whose angle B is obtuse. Side c is extended past B, and the height h from C meets the extension. The outside angle at B is 180 degrees minus B">
+<path class="d" d="M30 180 L200 180 L310 55 Z"/>
+<path class="u" d="M200 180 L310 180"/>
+<path class="k" d="M310 55 L310 180"/>
+<path class="l" d="M299 180 L299 169 L310 169"/>
+<path class="l" d="M64 180 A34 34 0 0 0 61 166.1 M211.9 166.5 A18 18 0 0 0 182 180"/>
+<path class="l" d="M234 180 A34 34 0 0 0 222.5 154.5"/>
+<text class="a" x="18" y="189" text-anchor="middle">A</text>
+<text class="a" x="196" y="203" text-anchor="middle">B</text>
+<text class="a" x="310" y="44" text-anchor="middle">C</text>
+<text class="a" x="265.5" y="131.7" text-anchor="middle">a</text>
+<text class="a" x="164.3" y="109.7" text-anchor="middle">b</text>
+<text class="a" x="115" y="203" text-anchor="middle">c</text>
+<text class="a" x="320" y="123" text-anchor="start">h</text>
+<text class="s" x="245.6" y="164.4" text-anchor="start">180° − B</text>
+</svg>
+<figcaption>With <span class="math">B</span> obtuse, the right triangle on the right has the outside angle <span class="math">180^\circ - B</span> at <span class="nobr"><span class="math">B</span>,</span> and <span class="math">a</span> as its hypotenuse.</figcaption>
+</figure>
+<p>In that right triangle the angle at <span class="math">B</span> is <span class="nobr"><span class="math">180^\circ - B</span>,</span> so <span class="nobr"><span class="math">h = a \sin(180^\circ - B)</span>.</span><sup id="fnref2:obtuse"><a class="footnote-ref" href="#fn:obtuse">11</a></sup> And <span class="nobr"><span class="math">\sin(180^\circ - B) = \sin B</span>:</span> for an angle in quadrant II, <span class="math">180^\circ - B</span> is its reference angle, and the sine is positive there (<a href="../any-angle/index.html#the-reference-angle">Assignment 3, §1</a>). So <span class="math">h = a \sin B</span> again, and Step 2 goes through unchanged.</p>
+<h4 id="step-4-the-third-side">Step 4. The third side</h4>
+<p>Drop the height from <span class="math">A</span> instead, onto side <span class="nobr"><span class="math">a</span>.</span> The same two steps give <span class="nobr"><span class="math">\dfrac{b}{\sin B} = \dfrac{c}{\sin C}</span>.</span> Put the two results together and you have the law of sines.<sup id="fnref:deriv2"><a class="footnote-ref" href="#fn:deriv2">12</a></sup></p>
+<h4 id="step-5-with-a-right-angle">Step 5. With a right angle</h4>
+<p>If <span class="nobr"><span class="math">C = 90^\circ</span>,</span> then <span class="nobr"><span class="math">\sin C = 1</span>,</span> and <span class="math">\dfrac{a}{\sin A} = \dfrac{c}{1}</span> gives <span class="nobr"><span class="math">\sin A = \dfrac{a}{c}</span>:</span> opposite over hypotenuse, SOH. The right-triangle sine is the special case <span class="math">C = 90^\circ</span> of the law.<sup id="fnref2:diag"><a class="footnote-ref" href="#fn:diag">13</a></sup> That's why the law worked for you in Assignment 1 whenever the hypotenuse <span class="math">c</span> was given.<sup id="fnref:a1-ok"><a class="footnote-ref" href="#fn:a1-ok">14</a></sup></p>
+</div>
+</details>
+<h2 id="2-the-method">2. The method</h2>
+<ol>
+<li><strong>Sketch</strong> the triangle. Label the corners <span class="nobr"><span class="math">A</span>,</span> <span class="nobr"><span class="math">B</span>,</span> <span class="nobr"><span class="math">C</span>,</span> the opposite sides <span class="nobr"><span class="math">a</span>,</span> <span class="nobr"><span class="math">b</span>,</span> <span class="nobr"><span class="math">c</span>,</span> and write the data on the sketch.<sup id="fnref3:labels"><a class="footnote-ref" href="#fn:labels">4</a></sup></li>
+<li><strong>Two angles known?</strong> The third is <span class="math">180^\circ</span> minus their sum.<sup id="fnref3:sum180"><a class="footnote-ref" href="#fn:sum180">5</a></sup></li>
+<li><strong>Find the complete pair:</strong> a known side with its known opposite angle.<sup id="fnref2:three"><a class="footnote-ref" href="#fn:three">8</a></sup></li>
+<li><strong>A side:</strong> side <span class="math">=</span> (pair side <span class="math">\div</span> sine of the pair angle) <span class="math">\times</span> sine of the angle across from the side you want. Use the given pair each time, not a side you just computed.<sup id="fnref:given-pair"><a class="footnote-ref" href="#fn:given-pair">15</a></sup></li>
+<li><strong>An angle (SSA):</strong> $\sin X = $ (side across from <span class="nobr"><span class="math">X</span>)</span> <span class="math">\times</span> sine of the pair angle <span class="math">\div</span> pair side, then <span class="nobr"><span class="math">X = \sin^{-1}(\ldots)</span>.</span> Then try the <strong>supplement</strong> <span class="nobr"><span class="math">180^\circ - X</span>:</span> it's a second answer if it and the known angle add up to less than <span class="nobr"><span class="math">180^\circ</span>.</span><sup id="fnref2:supp"><a class="footnote-ref" href="#fn:supp">16</a></sup> If <span class="math">\sin X</span> comes out above 1, no triangle fits the data.<sup id="fnref:nosol"><a class="footnote-ref" href="#fn:nosol">17</a></sup></li>
+<li><strong>Check:</strong> the three angles add up to <span class="nobr"><span class="math">180^\circ</span>,</span> and the longest side is across from the largest angle.<sup id="fnref4:check"><a class="footnote-ref" href="#fn:check">7</a></sup></li>
+</ol>
+<h2 id="3-three-worked-examples">3. Three worked examples</h2>
+<h3 id="example-1-two-cameras-find-a-part">Example 1: two cameras find a part</h3>
+<p>Two cameras, <span class="math">A</span> and <span class="nobr"><span class="math">B</span>,</span> look down on a conveyor from <span class="math">1200</span> mm apart. Camera <span class="math">A</span> sees a part at <span class="math">58^\circ</span> from the line <span class="nobr"><span class="math">AB</span>,</span> camera <span class="math">B</span> at <span class="nobr"><span class="math">47^\circ</span>.</span> How far is the part from each camera, and how far from the line between them?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 245" role="img" aria-label="Top view of a conveyor: cameras A and B are c = 1200 mm apart. Camera A sees the part C at 58 degrees from the line AB, camera B at 47 degrees. The distances b from A and a from B, and the height h of the part above the line AB, are asked">
+<path class="d" d="M40 215 L340 215"/>
+<path class="k" d="M40 215 L160.4 22.4 L340 215"/>
+<path class="u" d="M160.4 22.4 L160.4 215"/>
+<path class="l" d="M169.4 215 L169.4 206 L160.4 206"/>
+<path class="l" d="M74 215 A34 34 0 0 0 58 186.2 M316.8 190.1 A34 34 0 0 0 306 215"/>
+<circle class="hl" cx="160.4" cy="22.4" r="4"/>
+<circle class="ha" cx="40" cy="215" r="4"/>
+<circle class="ha" cx="340" cy="215" r="4"/>
+<text class="a" x="83.7" y="195.8" text-anchor="start">A = 58°</text>
+<text class="a" x="294.1" y="200.1" text-anchor="end">B = 47°</text>
+<text class="a" x="230" y="239" text-anchor="middle">c = 1200 mm</text>
+<text class="a" x="86.6" y="115.2" text-anchor="end">b = ?</text>
+<text class="a" x="261.9" y="112.8" text-anchor="start">a = ?</text>
+<text class="a" x="168.4" y="137.7" text-anchor="start">h = ?</text>
+<text class="s" x="170.4" y="23.4" text-anchor="start">part C</text>
+<text class="s" x="36" y="239" text-anchor="start">camera A</text>
+<text class="s" x="344" y="239" text-anchor="end">camera B</text>
+</svg>
+<figcaption>Two angles and the side between them (ASA). The part is the corner <span class="nobr"><span class="math">C</span>.</span></figcaption>
+</figure>
+
+<p>The third angle first, then the pair <span class="math">c = 1200</span> mm with <span class="nobr"><span class="math">C</span>:</span><sup id="fnref:ex1"><a class="footnote-ref" href="#fn:ex1">18</a></sup></p>
+<p><span class="math display">\begin{aligned}
+C &amp;= 180^\circ - (58^\circ + 47^\circ) = 75^\circ \\[4pt]
+b &amp;= \frac{c \sin B}{\sin C} \\[4pt]
+&amp;= \frac{1200\,\text{mm} \times \sin 47^\circ}{\sin 75^\circ} = \mathbf{908.58\,mm} \\[4pt]
+a &amp;= \frac{c \sin A}{\sin C} \\[4pt]
+&amp;= \frac{1200\,\text{mm} \times \sin 58^\circ}{\sin 75^\circ} = \mathbf{1053.56\,mm}
+\end{aligned}</span></p>
+<p>The height <span class="math">h</span> is in the right triangle on the left, opposite <span class="nobr"><span class="math">A</span>,</span> with <span class="math">b</span> as its hypotenuse. Use <span class="math">b</span> with all its digits, <span class="math">908.5837</span> mm:<sup id="fnref:final"><a class="footnote-ref" href="#fn:final">19</a></sup></p>
+<p><span class="math display">\begin{aligned}
+h &amp;= b \sin A = 908.5837\,\text{mm} \times \sin 58^\circ \\[4pt]
+&amp;= \mathbf{770.52\,mm}
+\end{aligned}</span></p>
+<p>Check: the largest angle, <span class="nobr"><span class="math">C = 75^\circ</span>,</span> is across from the longest side, <span class="math">c = 1200</span> mm, and the smallest, <span class="nobr"><span class="math">B = 47^\circ</span>,</span> across from the shortest, <span class="math">b</span> ✓.<sup id="fnref2:check"><a class="footnote-ref" href="#fn:check">7</a></sup> From the other side, <span class="math">a \sin B = 1053.5568 \times \sin 47^\circ = 770.52</span> mm, the same height ✓.<sup id="fnref:ex1b"><a class="footnote-ref" href="#fn:ex1b">20</a></sup></p>
+<div class="box french">
+<p><strong>Le même exemple en français</strong></p>
+<p>Deux caméras, <span class="math">A</span> et <span class="nobr"><span class="math">B</span>,</span> placées à <span class="math">1200</span> mm l'une de l'autre, regardent un convoyeur. La caméra <span class="math">A</span> voit une pièce à <span class="math">58^\circ</span> de la droite <span class="nobr"><span class="math">AB</span>,</span> la caméra <span class="math">B</span> à <span class="nobr"><span class="math">47^\circ</span>.</span> À quelle distance la pièce est-elle de chaque caméra, et de la droite qui les relie ?</p>
+<p><span class="math display">\begin{aligned}
+C &amp;= 180^\circ - (58^\circ + 47^\circ) = 75^\circ \\[4pt]
+b &amp;= \frac{c \sin B}{\sin C} \\[4pt]
+&amp;= \frac{1200\,\text{mm} \times \sin 47^\circ}{\sin 75^\circ} \\[4pt]
+&amp;= \mathbf{908{,}58\,mm} \\[4pt]
+a &amp;= \frac{c \sin A}{\sin C} \\[4pt]
+&amp;= \frac{1200\,\text{mm} \times \sin 58^\circ}{\sin 75^\circ} \\[4pt]
+&amp;= \mathbf{1053{,}56\,mm} \\[4pt]
+h &amp;= b \sin A \\[4pt]
+&amp;= 908{,}5837\,\text{mm} \times \sin 58^\circ \\[4pt]
+&amp;= \mathbf{770{,}52\,mm}
+\end{aligned}</span></p>
+<p>Vérification : le plus grand angle, <span class="nobr"><span class="math">C = 75^\circ</span>,</span> est opposé au plus grand côté, <span class="math">c = 1200</span> mm ✓, et <span class="math">a \sin B = 770{,}52</span> mm donne la même hauteur ✓.</p>
+<p>Mots : loi des sinus (law of sines), triangle quelconque (oblique triangle), côté opposé (opposite side), caméra, convoyeur (conveyor), pièce (part), droite (straight line), hauteur (height), l'une de l'autre (from each other).</p>
+</div>
+<h3 id="example-2-where-the-tool-meets-the-rail">Example 2: where the tool meets the rail</h3>
+<p>Seen from above, an arm's shoulder <span class="math">A</span> sits on a straight rail. The upper arm, <span class="math">c = 400</span> mm from the shoulder to the elbow <span class="nobr"><span class="math">B</span>,</span> is turned <span class="math">50^\circ</span> from the rail. The forearm, <span class="math">a = 520</span> mm, reaches the rail at the tool <span class="nobr"><span class="math">C</span>.</span> Find the angles at the tool and at the elbow, and how far along the rail the tool is from the shoulder.</p>
+<figure class="fig">
+<svg viewBox="0 0 380 245" role="img" aria-label="Top view of an arm: the shoulder A is on a rail. The upper arm c = 400 mm makes A = 50 degrees with the rail. The forearm a = 520 mm reaches the rail at the tool C. The angles B and C and the distance b along the rail are asked">
+<path class="l" d="M15 200 L365 200"/>
+<path class="d" d="M30 200 L132.8 77.4 L300.9 200"/>
+<path class="k" d="M30 200 L300.9 200"/>
+<path class="l" d="M60 200 A30 30 0 0 0 49.3 177 M118.7 94.3 A22 22 0 0 0 150.6 90.4 M273.4 180 A34 34 0 0 0 266.9 200"/>
+<circle class="hl" cx="30" cy="200" r="4"/>
+<circle class="hl" cx="132.8" cy="77.4" r="4"/>
+<circle class="hl" cx="300.9" cy="200" r="4"/>
+<text class="a" x="71.7" y="185.6" text-anchor="start">A = 50°</text>
+<text class="a" x="132.8" y="52.4" text-anchor="middle">B = ?</text>
+<text class="a" x="251.5" y="188.9" text-anchor="end">C = ?</text>
+<text class="a" x="91.4" y="139.7" text-anchor="start">c = 400 mm</text>
+<text class="a" x="225.1" y="132.4" text-anchor="start">a = 520 mm</text>
+<text class="a" x="165.4" y="227" text-anchor="middle">b = ?</text>
+<text class="s" x="134.8" y="68.4" text-anchor="start">elbow B</text>
+<text class="s" x="26" y="243" text-anchor="start">shoulder A</text>
+<text class="s" x="310.9" y="243" text-anchor="end">tool C</text>
+<text class="s" x="362" y="195" text-anchor="end">rail</text>
+</svg>
+<figcaption>Two sides and the angle across from one of them (SSA): the pair is <span class="math">a = 520</span> mm with <span class="nobr"><span class="math">A = 50^\circ</span>.</span></figcaption>
+</figure>
+
+<p>The pair is <span class="math">a</span> with <span class="nobr"><span class="math">A</span>.</span> The angle at the tool is across from <span class="nobr"><span class="math">c</span>,</span> so flip:<sup id="fnref:ex3"><a class="footnote-ref" href="#fn:ex3">21</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\sin C &amp;= \frac{c \sin A}{a} = \frac{400 \times \sin 50^\circ}{520} \\[4pt]
+&amp;= 0.58926 \\[4pt]
+C &amp;= \sin^{-1}(0.58926) = \mathbf{36.10^\circ}
+\end{aligned}</span></p>
+<p>The supplement is <span class="nobr"><span class="math">180^\circ - 36.105^\circ = 143.895^\circ</span>,</span> but <span class="math">50^\circ + 143.895^\circ</span> is more than <span class="nobr"><span class="math">180^\circ</span>:</span> no room for it. One answer.<sup id="fnref:supp"><a class="footnote-ref" href="#fn:supp">16</a></sup> That was predictable: the side across from the known angle, <span class="math">520</span> mm, is longer than the other given side, <span class="math">400</span> mm.<sup id="fnref:schaum-cases"><a class="footnote-ref" href="#fn:schaum-cases">22</a></sup></p>
+<p><span class="math display">\begin{aligned}
+B &amp;= 180^\circ - 50^\circ - 36.105^\circ = \mathbf{93.90^\circ} \\[4pt]
+b &amp;= \frac{a \sin B}{\sin A} = \frac{520\,\text{mm} \times \sin 93.895^\circ}{\sin 50^\circ} \\[4pt]
+&amp;= \mathbf{677.24\,mm}
+\end{aligned}</span></p>
+<p>Check: <span class="math">50^\circ + 36.10^\circ + 93.90^\circ = 180^\circ</span> ✓, and the largest angle <span class="math">B</span> is across from the longest side <span class="math">b</span> ✓.<sup id="fnref3:check"><a class="footnote-ref" href="#fn:check">7</a></sup></p>
+<h3 id="example-3-two-ways-to-reach-the-rail">Example 3: two ways to reach the rail</h3>
+<p>Same set-up, a different arm: the upper arm is <span class="math">c = 450</span> mm at <span class="math">A = 35^\circ</span> from the rail, and the forearm is <span class="math">a = 350</span> mm. Where can the tool touch the rail?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 230" role="img" aria-label="The upper arm c = 450 mm makes A = 35 degrees with the rail. A dashed arc of radius a = 350 mm around the elbow B meets the rail at two points, C1 and C2: two triangles fit the same data">
+<path class="l" d="M15 190 L365 190"/>
+<path class="u" d="M54.5 152.6 A157.5 157.5 0 0 0 327.3 152.6"/>
+<path class="d" d="M25 190 L190.9 73.9"/>
+<path class="k" d="M190.9 73.9 L297.3 190"/>
+<path class="k" d="M190.9 73.9 L84.5 190"/>
+<path class="l" d="M49 190 A24 24 0 0 0 44.7 176.2"/>
+<circle class="hl" cx="25" cy="190" r="4"/>
+<circle class="hl" cx="190.9" cy="73.9" r="4"/>
+<circle class="ha" cx="297.3" cy="190" r="4"/>
+<circle class="ha" cx="84.5" cy="190" r="4"/>
+<text class="a" x="21" y="215" text-anchor="start">A = 35°</text>
+<text class="a" x="99.9" y="125.5" text-anchor="end">c = 450 mm</text>
+<text class="a" x="254.4" y="127.5" text-anchor="start">a = 350 mm</text>
+<text class="a" x="69.5" y="183" text-anchor="middle">C₂</text>
+<text class="a" x="297.3" y="215" text-anchor="middle">C₁</text>
+<text class="a" x="190.9" y="60.9" text-anchor="middle">B</text>
+<text class="s" x="365" y="185" text-anchor="end">rail</text>
+</svg>
+<figcaption>The forearm's tip moves on the dashed circle of radius <span class="math">a</span> around the elbow. It crosses the rail twice, at <span class="math">C_1</span> and <span class="nobr"><span class="math">C_2</span>:</span> two triangles fit the same data.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+\sin C &amp;= \frac{c \sin A}{a} = \frac{450 \times \sin 35^\circ}{350} \\[4pt]
+&amp;= 0.73746 \\[4pt]
+C_1 &amp;= \sin^{-1}(0.73746) = 47.515^\circ \\[4pt]
+C_2 &amp;= 180^\circ - 47.515^\circ = 132.485^\circ
+\end{aligned}</span></p>
+<p>This time the supplement fits: <span class="math">35^\circ + 132.485^\circ</span> is less than <span class="nobr"><span class="math">180^\circ</span>.</span> Two triangles:<sup id="fnref:ex4"><a class="footnote-ref" href="#fn:ex4">23</a></sup></p>
+<p><span class="math display">\begin{aligned}
+B_1 &amp;= 180^\circ - 35^\circ - 47.515^\circ = 97.485^\circ \\[4pt]
+b_1 &amp;= \frac{350\,\text{mm} \times \sin 97.485^\circ}{\sin 35^\circ} \\[4pt]
+&amp;= \mathbf{605.01\,mm} \\[4pt]
+B_2 &amp;= 180^\circ - 35^\circ - 132.485^\circ = 12.515^\circ \\[4pt]
+b_2 &amp;= \frac{350\,\text{mm} \times \sin 12.515^\circ}{\sin 35^\circ} \\[4pt]
+&amp;= \mathbf{132.23\,mm}
+\end{aligned}</span></p>
+<p>The tool can touch the rail <span class="math">605.01</span> mm from the shoulder, with <span class="math">C_1 = 47.52^\circ</span> and <span class="nobr"><span class="math">B_1 = 97.48^\circ</span>,</span> or <span class="math">132.23</span> mm from it, with <span class="math">C_2 = 132.48^\circ</span> and <span class="nobr"><span class="math">B_2 = 12.52^\circ</span>.</span> Two answers come up whenever the side across from the known angle (<span class="math">350</span> mm) is shorter than the other given side (<span class="math">450</span> mm) but longer than the height <span class="math">c \sin A = 258.11</span> mm.<sup id="fnref:wash-ssa"><a class="footnote-ref" href="#fn:wash-ssa">24</a></sup> The calculator's <span class="math">\sin^{-1}</span> only shows <span class="nobr"><span class="math">C_1</span>,</span> because it answers between <span class="math">-90^\circ</span> and <span class="math">90^\circ</span> (<a href="../any-angle/index.html#2-the-method">Assignment 3, §2</a>). A robot controller faces the same choice when it picks elbow up or elbow down.<sup id="fnref2:corke-elbow"><a class="footnote-ref" href="#fn:corke-elbow">2</a></sup></p>
+<h2 id="4-the-law-of-sines-needs-one-complete-pair">4. The law of sines needs one complete pair</h2>
+<div class="box warn">
+<p><strong>Watch for this one.</strong> On the diagnostic you wrote <span class="math">\dfrac{c}{\sin 90^\circ} = \dfrac{b}{\sin B}</span> and flipped the fraction when you solved it.<sup id="fnref:diag"><a class="footnote-ref" href="#fn:diag">13</a></sup> In Assignment 1, item 2 gave a right triangle's two legs, and you wrote "missing a side length?".<sup id="fnref:a1-2"><a class="footnote-ref" href="#fn:a1-2">25</a></sup> That was the right instinct: the law of sines had nothing to start from.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 380 220" role="img" aria-label="A right triangle with legs a = 25.4 and b = 38.2 and the right angle C. The hypotenuse c and the angles A and B are unknown, so no side is known together with its opposite angle">
+<path class="d" d="M90 190 L250.4 190"/>
+<path class="d" d="M90 190 L90 83.3"/>
+<path class="k" d="M90 83.3 L250.4 190"/>
+<path class="l" d="M102 190 L102 178 L90 178"/>
+<path class="l" d="M220.4 190 A30 30 0 0 1 225.5 173.4 M110 96.6 A24 24 0 0 1 90 107.3"/>
+<text class="a" x="78" y="211" text-anchor="middle">C = 90°</text>
+<text class="a" x="264.4" y="199" text-anchor="start">A = ?</text>
+<text class="a" x="90" y="74.3" text-anchor="middle">B = ?</text>
+<text class="a" x="80" y="141.7" text-anchor="end">a = 25.4</text>
+<text class="a" x="170.2" y="215" text-anchor="middle">b = 38.2</text>
+<text class="a" x="179.1" y="128.3" text-anchor="start">c = ?</text>
+<text class="s" x="360" y="45" text-anchor="end">no side known with its angle</text>
+</svg>
+<figcaption>The only known angle is <span class="nobr"><span class="math">C = 90^\circ</span>,</span> and the side across from it, <span class="nobr"><span class="math">c</span>,</span> is unknown. Every fraction in the law has an unknown.</figcaption>
+</figure>
+
+<p>With legs <span class="math">a = 25.4</span> and <span class="nobr"><span class="math">b = 38.2</span>,</span> the law's three fractions are <span class="nobr"><span class="math">\dfrac{25.4}{\sin A}</span>,</span> <span class="math">\dfrac{38.2}{\sin B}</span> and <span class="nobr"><span class="math">\dfrac{c}{\sin 90^\circ}</span>,</span> and each has an unknown. Start with a formula that has only one: <span class="nobr"><span class="math">\tan A = \dfrac{a}{b}</span>,</span> or Pythagoras for <span class="math">c</span> (<a href="../radians/index.html#two-legs-no-hypotenuse">Assignment 2, §5</a>). You did exactly that in Assignment 2, W1.<sup id="fnref:a2-w1"><a class="footnote-ref" href="#fn:a2-w1">26</a></sup> Once <span class="math">c</span> is known, the pair <span class="math">c</span> with <span class="math">C</span> is complete and the law works.</p>
+<p>The flip goes away if you write the form with the unknown on top, as in §1: <span class="math">\sin B = \dfrac{b \sin C}{c}</span> for an angle, <span class="math">b = \dfrac{c \sin B}{\sin C}</span> for a side.<sup id="fnref3:law"><a class="footnote-ref" href="#fn:law">6</a></sup></p>
+<h2 id="5-review-from-assignment-3">5. Review from Assignment 3</h2>
+<h3 id="a-5-still-rounds-up">A 5 still rounds up</h3>
+<p>In W2a, <span class="math">47.2851^\circ</span> became <span class="nobr"><span class="math">47.28^\circ</span>.</span> The digit right after the hundredths is a 5, so it rounds up: <span class="nobr"><span class="math">47.29^\circ</span>.</span><sup id="fnref:a3-w2"><a class="footnote-ref" href="#fn:a3-w2">27</a></sup> Every other rounding in Assignment 3 was right, W1's <span class="math">1.78547 \to 1.79</span> m/s included.<sup id="fnref:a3-good"><a class="footnote-ref" href="#fn:a3-good">28</a></sup> One digit decides, the one right after the place you keep:<sup id="fnref:round"><a class="footnote-ref" href="#fn:round">29</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Calculator shows</th>
+<th>Keep to</th>
+<th>Next digit</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>47.2851</td>
+<td>47.28</td>
+<td>5: up</td>
+<td>47.29</td>
+</tr>
+<tr>
+<td>63.0751</td>
+<td>63.07</td>
+<td>5: up</td>
+<td>63.08</td>
+</tr>
+<tr>
+<td>12.3449</td>
+<td>12.34</td>
+<td>4: drop</td>
+<td>12.34</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="divide-first-round-after">Divide first, round after</h3>
+<p>In item 4 you wrote <span class="math">\sin 230^\circ = -0.77</span> and <span class="nobr"><span class="math">\cos 230^\circ = -0.64</span>,</span> then divided the rounded values: <span class="nobr"><span class="math">1.20</span>.</span> The tan key gave <span class="nobr"><span class="math">1.19</span>,</span> and you wrote both, which is a good check. The gap comes from rounding before dividing.<sup id="fnref:a3-4"><a class="footnote-ref" href="#fn:a3-4">30</a></sup> Round only the final answer.<sup id="fnref2:final"><a class="footnote-ref" href="#fn:final">19</a></sup> For example, <span class="math">\tan 140^\circ</span> from the sine and cosine (<a href="../any-angle/index.html#4-tangent-is-sine-over-cosine-not-angle-over-angle">Assignment 3, §4</a>):</p>
+<figure class="fig">
+<svg viewBox="0 0 380 240" role="img" aria-label="The unit circle with the angle 140 degrees. Its point is at x = cos 140° = minus 0.76604 and y = sin 140° = 0.64279">
+<circle class="u" cx="190" cy="125" r="95"/>
+<path class="l" d="M60 125 L330 125 M190 235 L190 15"/>
+<path class="k" d="M190 125 L117.2 63.9"/>
+<path class="d" d="M190 125 L117.2 125 M117.2 125 L117.2 63.9"/>
+<path class="l" d="M212 125 A22 22 0 0 0 173.1 110.9"/>
+<circle class="hl" cx="117.2" cy="63.9" r="4"/>
+<text class="a" x="210" y="100" text-anchor="start">140°</text>
+<text class="a" x="153.6" y="150" text-anchor="middle">cos 140° = −0.76604</text>
+<text class="a" x="109.2" y="90.5" text-anchor="end">sin 140°</text>
+<text class="a" x="109.2" y="108.5" text-anchor="end">= 0.64279</text>
+<text class="a" x="150" y="78" text-anchor="start">1</text>
+</svg>
+<figcaption>At <span class="math">140^\circ</span> the point on the unit circle is <span class="math">0.76604</span> to the left and <span class="math">0.64279</span> up.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+\tan 140^\circ &amp;= \frac{\sin 140^\circ}{\cos 140^\circ} = \frac{0.64279}{-0.76604} \\[4pt]
+&amp;= -0.83910 = \mathbf{-0.84}
+\end{aligned}</span></p>
+<p>From the rounded values, <span class="math">0.64 / (-0.77) = -0.83117</span> gives <span class="nobr"><span class="math">-0.83</span>:</span> one off in the last digit.</p>
+<h3 id="every-part-they-ask-for">Every part they ask for</h3>
+<p>W3 asked for two answers, the scientific notation <strong>then</strong> the prefix, and you gave only <span class="math">6{,}8</span> µF (the prefix was right this time).<sup id="fnref:a3-w3"><a class="footnote-ref" href="#fn:a3-w3">31</a></sup> Item 6 asked for five: <span class="nobr"><span class="math">r</span>,</span> <span class="nobr"><span class="math">\sin\theta</span>,</span> <span class="math">\cos\theta</span> and <span class="nobr"><span class="math">\tan\theta</span>,</span> then <span class="nobr"><span class="math">\theta</span>.</span> Your <span class="math">r</span> and <span class="math">\theta</span> were right, but the three values weren't written.<sup id="fnref:a3-6"><a class="footnote-ref" href="#fn:a3-6">32</a></sup> Both were French items with a list. Before you start, number the parts on your page. In « Trouvez <span class="nobr"><span class="math">r</span>,</span> <span class="nobr"><span class="math">\sin\theta</span>,</span> <span class="math">\cos\theta</span> et <span class="nobr"><span class="math">\tan\theta</span>,</span> puis <span class="math">\theta</span> », the commas, <em>et</em> (and) and <em>puis</em> (then) separate five answers.</p>
+<p>Scientific notation is a number between 1 and 10 times a power of ten.<sup id="fnref:floyd-sci"><a class="footnote-ref" href="#fn:floyd-sci">33</a></sup> Move the decimal point right until one digit is in front of it, and count the places for the negative power:<sup id="fnref:floyd-ex"><a class="footnote-ref" href="#fn:floyd-ex">34</a></sup></p>
+<p><span class="math display">\begin{aligned}
+0.000\,033\,\text{A} &amp;= 3.3 \times 10^{-5}\,\text{A} \\[4pt]
+&amp;= 33 \times 10^{-6}\,\text{A} = \mathbf{33\,\mu A}
+\end{aligned}</span></p>
+<p>That's two answers: <span class="math">3.3 \times 10^{-5}</span> A, then <span class="math">33</span> µA.<sup id="fnref:floyd12"><a class="footnote-ref" href="#fn:floyd12">35</a></sup></p>
+<h2 id="words-in-french">Words in French</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Français</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>law of sines</td>
+<td>loi des sinus</td>
+</tr>
+<tr>
+<td>oblique triangle</td>
+<td>triangle quelconque</td>
+</tr>
+<tr>
+<td>opposite side</td>
+<td>côté opposé</td>
+</tr>
+<tr>
+<td>acute angle, obtuse angle</td>
+<td>angle aigu, angle obtus</td>
+</tr>
+<tr>
+<td>supplement (180° − θ)</td>
+<td>angle supplémentaire</td>
+</tr>
+<tr>
+<td>height (of a triangle)</td>
+<td>hauteur</td>
+</tr>
+<tr>
+<td>the ambiguous case</td>
+<td>le cas ambigu</td>
+</tr>
+<tr>
+<td>two solutions, no solution</td>
+<td>deux solutions, aucune solution</td>
+</tr>
+<tr>
+<td>shoulder, elbow, upper arm, forearm</td>
+<td>épaule, coude, bras, avant-bras</td>
+</tr>
+<tr>
+<td>elbow up, elbow down</td>
+<td>coude haut, coude bas</td>
+</tr>
+<tr>
+<td>rail, conveyor, part</td>
+<td>rail, convoyeur, pièce</td>
+</tr>
+<tr>
+<td>then (in a list of answers)</td>
+<td>puis</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:oblique">
+<p>Stewart, Redlin and Watson, <em>Precalculus</em> 7e, §6.5, p. 508 (pdf 535): the trigonometric functions can also solve oblique triangles, triangles with no right angle, first with the Law of Sines and then with the Law of Cosines. Schaum's <em>Outline of Trigonometry</em> 4e, §11.1, p. 110 (pdf 121): an oblique triangle is one that does not contain a right angle.&#160;<a class="footnote-backref" href="#fnref:oblique" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:oblique" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:corke-elbow">
+<p>Corke, <em>Robotics, Vision and Control</em> 3e, §7.2, p. 282 (pdf 305): besides the left- and right-handed solutions of the PUMA 560, there are solutions with the elbow up or down (more precisely, above or below the shoulder).&#160;<a class="footnote-backref" href="#fnref:corke-elbow" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:corke-elbow" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:corke-ik">
+<p>Corke §7.2, p. 278 (pdf 301): the inverse kinematics problem, finding the joint coordinates for a desired end-effector pose, "in general is not unique": the same pose can be reached by more than one joint configuration.&#160;<a class="footnote-backref" href="#fnref:corke-ik" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:labels">
+<p>Stewart §6.5, p. 509 (pdf 536), Figure 2: the angles of a triangle are labelled <span class="nobr"><span class="math">A</span>,</span> <span class="nobr"><span class="math">B</span>,</span> <span class="math">C</span> and the lengths of the opposite sides <span class="nobr"><span class="math">a</span>,</span> <span class="nobr"><span class="math">b</span>,</span> <span class="nobr"><span class="math">c</span>.</span> Schaum's §11.1, p. 110 (pdf 121), Fig. 11.1: the same convention.&#160;<a class="footnote-backref" href="#fnref:labels" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:labels" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:labels" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sum180">
+<p>Washington, <em>Basic Technical Mathematics</em> SI 11e, §9.5, p. 298, Case 1 and Example 1: if two angles are known, the third comes from the angle sum of <span class="nobr"><span class="math">180^\circ</span>;</span> with <span class="math">A = 60.0^\circ</span> and <span class="nobr"><span class="math">B = 40.0^\circ</span>,</span> <span class="nobr"><span class="math">C = 180.0^\circ - (60.0^\circ + 40.0^\circ) = 80.0^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:sum180" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:sum180" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:sum180" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:law">
+<p>Washington §9.5, p. 297, Eq. (9.8): <span class="nobr"><span class="math">a/\sin A = b/\sin B = c/\sin C</span>,</span> a statement of proportionality between the sides and the sines of the angles opposite them; taking the reciprocals of the fractions gives another form. Stewart §6.5, p. 509 (pdf 536): the Law of Sines in the form <span class="nobr"><span class="math">\sin A/a = \sin B/b = \sin C/c</span>.</span>&#160;<a class="footnote-backref" href="#fnref:law" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:law" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:law" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:law" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:check">
+<p>Washington §9.5, p. 298, Learning Tip and Example 2: the smallest angle is opposite the shortest side and the largest angle opposite the longest side, a quick check of a solution; in Example 2, <span class="math">c = 34.35</span> is opposite the smallest angle <span class="nobr"><span class="math">C = 26.65^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:check" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:check" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:check" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:check" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:three">
+<p>Washington §9.5, p. 298, Learning Tip: Eq. (9.8) is three equations; use the one with three known parts of the triangle to find the fourth.&#160;<a class="footnote-backref" href="#fnref:three" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:three" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:cases">
+<p>Stewart §6.5, p. 509 (pdf 536): a triangle is determined by three of its parts, at least one a side; Case 1 (ASA or SAA) and Case 2 (SSA) are solved with the Law of Sines, Case 3 (SAS) and Case 4 (SSS) need the Law of Cosines. Schaum's §11.4, p. 111 (pdf 122): the table of which law to use first in each of the five cases.&#160;<a class="footnote-backref" href="#fnref:cases" title="Jump back to footnote 9 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:cases" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:deriv">
+<p>Schaum's, Solved Problem 11.1, p. 113 (pdf 124), Fig. 11.2: draw <span class="math">CD</span> perpendicular to <span class="nobr"><span class="math">AB</span>,</span> of length <span class="nobr"><span class="math">h</span>;</span> in right triangle <span class="nobr"><span class="math">ACD</span>,</span> <span class="nobr"><span class="math">h = b \sin A</span>,</span> and in right triangle <span class="nobr"><span class="math">BCD</span>,</span> <span class="nobr"><span class="math">h = a \sin B</span>,</span> so <span class="math">a \sin B = b \sin A</span> and <span class="nobr"><span class="math">a/\sin A = b/\sin B</span>.</span>&#160;<a class="footnote-backref" href="#fnref:deriv" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:deriv" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:deriv" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:deriv" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:obtuse">
+<p>Schaum's, Solved Problem 11.1, p. 113 (pdf 124), Fig. 11.3: when <span class="math">B</span> is obtuse, the perpendicular meets <span class="math">AB</span> extended, and <span class="nobr"><span class="math">h = a \sin \angle DBC = a \sin(180^\circ - B) = a \sin B</span>.</span> Washington §9.5, p. 295, Eq. (9.5): with <span class="math">C</span> obtuse, <span class="nobr"><span class="math">h = a \sin(180^\circ - C) = a \sin C</span>.</span>&#160;<a class="footnote-backref" href="#fnref:obtuse" title="Jump back to footnote 11 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:obtuse" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:deriv2">
+<p>Washington §9.5, pp. 295–296, Eqs. (9.6) and (9.7): <span class="math">c \sin A = a \sin C</span> gives <span class="nobr"><span class="math">a/\sin A = c/\sin C</span>;</span> a perpendicular from <span class="math">A</span> gives <span class="nobr"><span class="math">b/\sin B = c/\sin C</span>;</span> combined, they are the law of sines.&#160;<a class="footnote-backref" href="#fnref:deriv2" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:diag">
+<p>Your Diagnostic 1, items B3 and B8b.&#160;<a class="footnote-backref" href="#fnref:diag" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:diag" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a1-ok">
+<p>Your Assignment 1, items W2 and 3.&#160;<a class="footnote-backref" href="#fnref:a1-ok" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:given-pair">
+<p>Washington §9.5, p. 298, Example 1: <span class="math">b</span> is found from the given <span class="math">c</span> and <span class="nobr"><span class="math">C</span>,</span> not from <span class="nobr"><span class="math">a</span>:</span> <span class="math">b</span> could come from <span class="math">a</span> and <span class="nobr"><span class="math">A</span>,</span> "but any error in calculating <span class="math">a</span> would make <span class="math">b</span> in error as well".&#160;<a class="footnote-backref" href="#fnref:given-pair" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:supp">
+<p>Stewart §6.5, p. 511 (pdf 538): when <span class="nobr"><span class="math">\sin A &lt; 1</span>,</span> check both the angle and its supplement <span class="nobr"><span class="math">180^\circ - \theta</span>,</span> and keep a possibility only if the angles' sum stays under <span class="nobr"><span class="math">180^\circ</span>;</span> in Example 3, <span class="math">B = 150^\circ</span> is rejected because <span class="nobr"><span class="math">45^\circ + 150^\circ &gt; 180^\circ</span>.</span> Schaum's, Example 11.3, p. 112 (pdf 123): <span class="math">\sin C &lt; 1</span> gives an acute <span class="math">C</span> and an obtuse <span class="nobr"><span class="math">C' = 180^\circ - C</span>;</span> if <span class="nobr"><span class="math">C' + B \ge 180^\circ</span>,</span> <span class="math">C'</span> is not a solution.&#160;<a class="footnote-backref" href="#fnref:supp" title="Jump back to footnote 16 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:supp" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nosol">
+<p>Stewart §6.5, p. 512 (pdf 539), Example 5: <span class="nobr"><span class="math">A = 42^\circ</span>,</span> <span class="nobr"><span class="math">a = 70</span>,</span> <span class="math">b = 122</span> give <span class="nobr"><span class="math">\sin B = 1.17</span>,</span> and since a sine is never greater than 1, no triangle fits.&#160;<a class="footnote-backref" href="#fnref:nosol" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex1">
+<p>Stewart §6.5, p. 509 (pdf 536), Example 1 (ASA): two stations 340 mi apart see a satellite at <span class="math">60^\circ</span> and <span class="nobr"><span class="math">75^\circ</span>;</span> <span class="math">C = 45^\circ</span> and <span class="math">b = 340 \sin 60^\circ / \sin 45^\circ \approx 416</span> mi.&#160;<a class="footnote-backref" href="#fnref:ex1" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:final">
+<p>Washington §1.3, p. 20, Learning Tip: when using a calculator, round off the final result, not the intermediate steps.&#160;<a class="footnote-backref" href="#fnref:final" title="Jump back to footnote 19 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:final" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex1b">
+<p>Washington §9.5, p. 298, Example 3: two observers 1540 m apart see a helicopter at <span class="math">32.0^\circ</span> and <span class="nobr"><span class="math">44.0^\circ</span>;</span> the angle at the helicopter is <span class="math">12.0^\circ</span> and <span class="math">b = 1540 \sin 136.0^\circ / \sin 12.0^\circ = 5150</span> m.&#160;<a class="footnote-backref" href="#fnref:ex1b" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex3">
+<p>Stewart §6.5, pp. 510–511 (pdf 537–538), Example 3 (SSA, one solution): <span class="nobr"><span class="math">A = 45^\circ</span>,</span> <span class="nobr"><span class="math">a = 7\sqrt2</span>,</span> <span class="nobr"><span class="math">b = 7</span>;</span> <span class="nobr"><span class="math">\sin B = b \sin A / a = 1/2</span>,</span> so <span class="math">B = 30^\circ</span> or <span class="nobr"><span class="math">150^\circ</span>,</span> and <span class="math">150^\circ</span> is ruled out; <span class="nobr"><span class="math">C = 105^\circ</span>,</span> <span class="nobr"><span class="math">c \approx 13.5</span>.</span>&#160;<a class="footnote-backref" href="#fnref:ex3" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:schaum-cases">
+<p>Schaum's, Example 11.3, p. 112 (pdf 123): when the given angle is acute, there is one solution if the side opposite it is equal to or greater than the other given side; Example 11.4 (1): <span class="nobr"><span class="math">b = 30</span>,</span> <span class="nobr"><span class="math">c = 20</span>,</span> <span class="math">B = 40^\circ</span> has one solution.&#160;<a class="footnote-backref" href="#fnref:schaum-cases" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex4">
+<p>Stewart §6.5, pp. 511–512 (pdf 538–539), Example 4 (SSA, two solutions): <span class="nobr"><span class="math">A = 43.1^\circ</span>,</span> <span class="nobr"><span class="math">a = 186.2</span>,</span> <span class="math">b = 248.6</span> give <span class="nobr"><span class="math">\sin B = 0.91225</span>,</span> <span class="math">B_1 \approx 65.8^\circ</span> and <span class="nobr"><span class="math">B_2 \approx 114.2^\circ</span>,</span> and two triangles with <span class="math">c_1 \approx 257.8</span> and <span class="nobr"><span class="math">c_2 \approx 105.2</span>;</span> Figure 8 draws side <span class="math">a</span> in its two positions.&#160;<a class="footnote-backref" href="#fnref:ex4" title="Jump back to footnote 23 in the text">&#8617;</a></p>
+</li>
+<li id="fn:wash-ssa">
+<p>Washington §9.5, p. 298, Example 4 and the <em>Summary of Solutions</em> for SSA: with <span class="nobr"><span class="math">a = 40.0</span>,</span> <span class="nobr"><span class="math">b = 60.0</span>,</span> <span class="nobr"><span class="math">A = 30.0^\circ</span>,</span> two triangles (<span class="math">B = 48.6^\circ</span> or <span class="nobr"><span class="math">131.4^\circ</span>);</span> two solutions when <span class="nobr"><span class="math">b \sin A &lt; a &lt; b</span>,</span> none when <span class="nobr"><span class="math">a &lt; b \sin A</span>,</span> one when <span class="nobr"><span class="math">a \ge b</span>.</span>&#160;<a class="footnote-backref" href="#fnref:wash-ssa" title="Jump back to footnote 24 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a1-2">
+<p>Your Assignment 1, item 2.&#160;<a class="footnote-backref" href="#fnref:a1-2" title="Jump back to footnote 25 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a2-w1">
+<p>Your Assignment 2, item W1.&#160;<a class="footnote-backref" href="#fnref:a2-w1" title="Jump back to footnote 26 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a3-w2">
+<p>Your Assignment 3, item W2a.&#160;<a class="footnote-backref" href="#fnref:a3-w2" title="Jump back to footnote 27 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a3-good">
+<p>Your Assignment 3, items W1, W2b, W2c, 3 and 5.&#160;<a class="footnote-backref" href="#fnref:a3-good" title="Jump back to footnote 28 in the text">&#8617;</a></p>
+</li>
+<li id="fn:round">
+<p>Washington §1.3, p. 18, <em>Rounding Off Measured Values</em>: the round half up rule looks at the digit just right of the last one kept: 4 or less, round down; 5 or more, round up. Its example: 168.2437 to the hundredth is 168.24.&#160;<a class="footnote-backref" href="#fnref:round" title="Jump back to footnote 29 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a3-4">
+<p>Your Assignment 3, item 4.&#160;<a class="footnote-backref" href="#fnref:a3-4" title="Jump back to footnote 30 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a3-w3">
+<p>Your Assignment 3, item W3.&#160;<a class="footnote-backref" href="#fnref:a3-w3" title="Jump back to footnote 31 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a3-6">
+<p>Your Assignment 3, item 6.&#160;<a class="footnote-backref" href="#fnref:a3-6" title="Jump back to footnote 32 in the text">&#8617;</a></p>
+</li>
+<li id="fn:floyd-sci">
+<p>Floyd and Buchla, <em>Electronics Fundamentals</em> 8e, p. 2 (pdf 7): in scientific notation a quantity is a number between 1 and 10 (one digit to the left of the decimal point) times a power of ten.&#160;<a class="footnote-backref" href="#fnref:floyd-sci" title="Jump back to footnote 33 in the text">&#8617;</a></p>
+</li>
+<li id="fn:floyd-ex">
+<p>Floyd and Buchla, p. 3 (pdf 8), Example 2: <span class="math">0.00063 = 6.3 \times 10^{-4}</span> and <span class="nobr"><span class="math">0.000015 = 1.5 \times 10^{-5}</span>:</span> move the decimal point to the right to find the negative power of ten.&#160;<a class="footnote-backref" href="#fnref:floyd-ex" title="Jump back to footnote 34 in the text">&#8617;</a></p>
+</li>
+<li id="fn:floyd12">
+<p>Floyd and Buchla, p. 9 (pdf 14), Example 12(c): <span class="nobr"><span class="math">0.000036\,\text{A} = 36 \times 10^{-6}\,\text{A} = 36\,\mu\text{A}</span>.</span>&#160;<a class="footnote-backref" href="#fnref:floyd12" title="Jump back to footnote 35 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Books:</strong> Corke, <em>Robotics, Vision and Control: Fundamental Algorithms in Python</em>, 3rd ed. · Floyd and Buchla, <em>Electronics Fundamentals: Circuits, Devices and Applications</em>, 8th ed. · Moyer and Ayres, <em>Schaum's Outline of Trigonometry</em>, 4th ed. · Stewart, Redlin and Watson, <em>Precalculus: Mathematics for Calculus</em>, 7th ed. · Washington, Evans, Fabbroni Martin and Boue, <em>Basic Technical Mathematics with Calculus</em>, SI version, 11th ed. (an EPUB, cited by its printed page numbers). "pdf N" is the page number in the PDF file.</p></article><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>

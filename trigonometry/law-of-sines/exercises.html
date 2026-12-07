@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 4 exercises · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="exercises.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=b6bb8aff">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="exercises.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../trigonometry/index.html">Trigonometry</a> › The law of sines: triangles without a right angle</nav>
+<p class="kind">Exercises</p><h1>Assignment 4 exercises</h1><p class="meta">Assignment 4 · Tue 8 Dec 2026 · Skills T7, T5, T3, N3</p><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav><article><h2 id="warm-up">Warm-up</h2>
+<p><strong>W1.</strong> Le point <span class="nobr"><span class="math">(360, -150)</span>,</span> en mm, est sur le côté terminal d'un angle <span class="nobr"><span class="math">\theta</span>.</span> Trouvez <span class="nobr"><span class="math">r</span>,</span> <span class="nobr"><span class="math">\sin\theta</span>,</span> <span class="math">\cos\theta</span> et <span class="nobr"><span class="math">\tan\theta</span>,</span> puis l'angle <span class="math">\theta</span> entre <span class="math">0^\circ</span> et <span class="nobr"><span class="math">360^\circ</span>.</span> Arrondissez au centième près.<sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Round to the nearest hundredth: &nbsp; <span class="nobr">a) <span class="math">72.3851^\circ</span></span> &nbsp; <span class="nobr">b) <span class="math">1.0457\,\text{rad}</span></span> &nbsp; <span class="nobr">c) <span class="math">305.6649^\circ</span></span><sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<p><strong>W3.</strong> Écrivez <span class="math">0{,}000\,47\,\text{A}</span> en notation scientifique, puis en µA.<sup id="fnref:w3"><a class="footnote-ref" href="#fn:w3">3</a></sup></p>
+<h2 id="exercises">Exercises</h2>
+<p><strong>1.</strong> Sketch the triangle, then solve it: &nbsp; <span class="nobr"><span class="nobr"><span class="math">A = 50^\circ</span>,</span></span> <span class="nobr"><span class="nobr"><span class="math">B = 68^\circ</span>,</span></span> <span class="nobr"><span class="nobr"><span class="math">c = 230</span>.</span></span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">4</a></sup></p>
+<p><strong>2.</strong> Solve for all possible triangles: &nbsp; <span class="nobr"><span class="nobr"><span class="math">a = 28</span>,</span></span> <span class="nobr"><span class="nobr"><span class="math">b = 15</span>,</span></span> <span class="nobr"><span class="nobr"><span class="math">A = 110^\circ</span>.</span></span><sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">5</a></sup></p>
+<p><strong>3.</strong> To find the distance across a river, a surveyor picks points <span class="math">A</span> and <span class="nobr"><span class="math">B</span>,</span> 200 ft apart on one bank, and a point <span class="math">C</span> on the other bank. She measures <span class="math">\angle BAC = 82^\circ</span> and <span class="nobr"><span class="math">\angle ABC = 52^\circ</span>.</span> How far is it from <span class="math">A</span> to <span class="nobr"><span class="math">C</span>?</span><sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">6</a></sup></p>
+<p><strong>4.</strong> Two cameras, <span class="math">A</span> and <span class="nobr"><span class="math">B</span>,</span> are 1500 mm apart above a conveyor. Camera <span class="math">A</span> sees a part at <span class="math">64^\circ</span> from the line <span class="nobr"><span class="math">AB</span>,</span> camera <span class="math">B</span> at <span class="nobr"><span class="math">49^\circ</span>.</span> How far is the part from each camera, and how far from the line <span class="nobr"><span class="math">AB</span>?</span><sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">7</a></sup></p>
+<p><strong>5.</strong> Vu de dessus, l'épaule <span class="math">A</span> d'un bras est sur un rail. Le bras, de l'épaule au coude <span class="nobr"><span class="math">B</span>,</span> mesure 350 mm et fait un angle de <span class="math">40^\circ</span> avec le rail. L'avant-bras mesure 425 mm et touche le rail à l'outil <span class="nobr"><span class="math">C</span>.</span> Trouvez l'angle à l'outil, l'angle au coude, puis la distance de l'épaule à l'outil le long du rail.<sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">8</a></sup></p>
+<p><strong>6.</strong> An arm's shoulder <span class="math">A</span> is on a rail. Its upper arm is 500 mm long and makes <span class="math">30^\circ</span> with the rail; its forearm is 380 mm long. Find every place where the tool can touch the rail: for each one, the angle at the tool, the angle at the elbow, and the distance from the shoulder along the rail.<sup id="fnref:p6"><a class="footnote-ref" href="#fn:p6">9</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Retests your Assignment 3, items 6 and 4: write all five answers, and if you get <span class="math">\tan\theta</span> from <span class="math">\sin\theta</span> and <span class="nobr"><span class="math">\cos\theta</span>,</span> divide their full values. Answer in either language. Review: <a href="index.html#every-part-they-ask-for">lesson §5, every part they ask for</a>, and <a href="index.html#divide-first-round-after">divide first, round after</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>Retests your Assignment 3, item W2a. Review: <a href="index.html#a-5-still-rounds-up">lesson §5, a 5 still rounds up</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w3">
+<p>Retests your Diagnostic 1, items A3 and A3a, and Assignment 3, item W3: two answers, the power of ten first, then the prefix. Review: <a href="index.html#every-part-they-ask-for">lesson §5, every part they ask for</a>.&#160;<a class="footnote-backref" href="#fnref:w3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Stewart, Redlin and Watson, <em>Precalculus</em> 7th ed., §6.5, Exercise 13, p. 514 (pdf 541). The answers are at the back of the book, p. A45 (pdf 1026). Method: <a href="index.html#2-the-method">lesson §2</a> and <a href="index.html#example-1-two-cameras-find-a-part">Example 1</a>.&#160;<a class="footnote-backref" href="#fnref:p1" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>Stewart, §6.5, Exercise 19, p. 514 (pdf 541). Answer p. A45 (pdf 1026). Check the supplement too. Method: <a href="index.html#example-2-where-the-tool-meets-the-rail">lesson Example 2</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>Stewart, §6.5, Exercise 33, p. 514 (pdf 541), with a figure. Answer p. A45 (pdf 1026). Method: <a href="index.html#example-1-two-cameras-find-a-part">lesson Example 1</a>.&#160;<a class="footnote-backref" href="#fnref:p3" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>Method: <a href="index.html#example-1-two-cameras-find-a-part">lesson Example 1</a>.&#160;<a class="footnote-backref" href="#fnref:p4" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Method: <a href="index.html#example-2-where-the-tool-meets-the-rail">lesson Example 2</a>.&#160;<a class="footnote-backref" href="#fnref:p5" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p6">
+<p>Method: <a href="index.html#example-3-two-ways-to-reach-the-rail">lesson Example 3</a>.&#160;<a class="footnote-backref" href="#fnref:p6" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></article><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>
