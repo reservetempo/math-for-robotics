@@ -188,3 +188,5 @@ svg text.s { fill: var(--muted); font-size: 13px; }
   .card, .box { break-inside: avoid; }
   details.derive > summary { display: none; }
 }
+/* a cropped photo of the learner's own page, in a lesson's review (the learner's rule, 2026-12-08) */
+figure.fig.photo img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; }

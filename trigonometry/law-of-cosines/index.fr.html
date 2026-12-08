@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La loi des cosinus : deux côtés et l&#x27;angle compris, ou trois côtés · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="index.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../trigonometry/index.html">Trigonométrie</a> › La loi des cosinus : deux côtés et l&#x27;angle compris, ou trois côtés</nav>
+<p class="kind">Leçon</p><h1>La loi des cosinus : deux côtés et l&#x27;angle compris, ou trois côtés</h1><p class="meta">Devoir 5 · mer. 9 déc. 2026 · Compétences T8, T7, T3, N3, N1</p><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="exercises.fr.html">Exercices</a></nav><article><p>La loi des sinus demande un côté et l'angle qui lui fait face. Avec deux côtés et l'angle <strong>entre</strong> eux (CAC, <em>SAS</em> en anglais), ou avec trois côtés (CCC, <em>SSS</em>), il n'y a pas de telle paire, et c'est la <strong>loi des cosinus</strong> (<em>law of cosines</em>) qui prend le relais.<sup id="fnref:why"><a class="footnote-ref" href="#fn:why">1</a></sup> C'est la formule de la première étape de la cinématique inverse d'un bras à deux segments : à partir des deux longueurs et de la distance jusqu'à la cible, elle donne l'angle du coude.<sup id="fnref:corke-ik"><a class="footnote-ref" href="#fn:corke-ik">2</a></sup> Et comme avec la loi des sinus, il y a en général deux façons d'y arriver, coude haut ou coude bas.<sup id="fnref:corke-278"><a class="footnote-ref" href="#fn:corke-278">3</a></sup></p>
+<h2 id="1-lidee">1. L'idée</h2>
+<h3 id="le-troisieme-cote-a-partir-de-deux-cotes-et-de-langle-compris">Le troisième côté à partir de deux côtés et de l'angle compris</h3>
+<figure class="fig">
+<svg viewBox="0 0 380 220" role="img" aria-label="Un triangle avec les angles A, B et C. Les deux côtés a et b se rencontrent en C. Le côté c, opposé à C, est celui que donne la formule">
+<path class="d" d="M330 190 L225 45 L50 190"/>
+<path class="k" d="M50 190 L330 190"/>
+<path class="l" d="M206.5 60.3 A24 24 0 0 0 239.1 64.4"/>
+<text class="a" x="36" y="199" text-anchor="middle">A</text>
+<text class="a" x="344" y="199" text-anchor="middle">B</text>
+<text class="a" x="225" y="34" text-anchor="middle">C</text>
+<text class="a" x="225" y="90" text-anchor="middle">C</text>
+<text class="a" x="288.8" y="114.3" text-anchor="middle">a</text>
+<text class="a" x="128.6" y="111.7" text-anchor="middle">b</text>
+<text class="a" x="190" y="211" text-anchor="middle">c</text>
+</svg>
+<figcaption>Les côtés <span class="math">a</span> et <span class="math">b</span> se rencontrent au sommet <span class="nobr"><span class="math">C</span>,</span> et l'angle <span class="math">C</span> est celui qu'ils forment. Le côté <span class="math">c</span> lui fait face.</figcaption>
+</figure>
+
+<p><span class="math display">c^2 = a^2 + b^2 - 2ab\cos C</span></p>
+<ul>
+<li><span class="math">a</span> et <span class="math">b</span> sont deux côtés, en mm ou dans n'importe quelle unité de longueur (la même pour les deux).<sup id="fnref2:law"><a class="footnote-ref" href="#fn:law">4</a></sup></li>
+<li><span class="math">C</span> est l'angle <strong>entre</strong> eux, au sommet où ils se rencontrent : l'<strong>angle compris</strong> (<em>included angle</em>), en degrés.<sup id="fnref3:law"><a class="footnote-ref" href="#fn:law">4</a></sup></li>
+<li><span class="math">c</span> est le troisième côté, opposé à <span class="nobr"><span class="math">C</span>,</span> dans la même unité que <span class="math">a</span> et <span class="nobr"><span class="math">b</span>.</span></li>
+</ul>
+<p>En mots : le carré d'un côté est la somme des carrés des deux autres, moins deux fois leur produit multiplié par le cosinus de l'angle qu'ils forment.<sup id="fnref:words"><a class="footnote-ref" href="#fn:words">5</a></sup> La même loi, écrite pour les deux autres sommets :<sup id="fnref:law"><a class="footnote-ref" href="#fn:law">4</a></sup></p>
+<p><span class="math display">\begin{aligned}
+a^2 &amp;= b^2 + c^2 - 2bc\cos A \\[4pt]
+b^2 &amp;= a^2 + c^2 - 2ac\cos B
+\end{aligned}</span></p>
+<p>Chaque fois, le côté à gauche fait face à l'angle à droite, et les deux autres côtés sont ceux qui forment cet angle.</p>
+<p><strong>Si <span class="nobr"><span class="math">C = 90^\circ</span>,</span></strong> <span class="nobr"><span class="math">\cos 90^\circ = 0</span>,</span> le dernier terme disparaît et on retrouve Pythagore, <span class="nobr"><span class="math">c^2 = a^2 + b^2</span>.</span><sup id="fnref:pyth"><a class="footnote-ref" href="#fn:pyth">6</a></sup> <strong>Si <span class="math">C</span> est obtus,</strong> son cosinus est négatif (<a href="../any-angle/index.fr.html#le-signe-vient-du-quadrant">devoir 3, §1</a>), donc le dernier terme s'ajoute : <span class="math">c</span> sort plus long que ce que donnerait Pythagore.<sup id="fnref:stewart-ex3"><a class="footnote-ref" href="#fn:stewart-ex3">7</a></sup></p>
+<h3 id="un-angle-a-partir-des-trois-cotes">Un angle à partir des trois côtés</h3>
+<p>On isole <span class="math">\cos C</span> dans la même loi : on passe <span class="math">2ab\cos C</span> à gauche, <span class="math">c^2</span> à droite, et on divise par <span class="math">2ab</span> :<sup id="fnref:angleform"><a class="footnote-ref" href="#fn:angleform">8</a></sup></p>
+<p><span class="math display">\cos C = \frac{a^2 + b^2 - c^2}{2ab}</span></p>
+<p>Les lettres sont celles de la figure ci-dessus, mais maintenant les trois côtés sont connus et <span class="math">C</span> est l'inconnue. Ensuite, <span class="nobr"><span class="math">C = \arccos(\ldots)</span>.</span> La touche cosinus ne laisse jamais de choix : chaque angle de <span class="math">0^\circ</span> à <span class="math">180^\circ</span> a son propre cosinus, et <span class="math">\arccos</span> répond dans cet intervalle, angles obtus compris.<sup id="fnref:unique"><a class="footnote-ref" href="#fn:unique">9</a></sup> La loi des sinus ne peut pas en faire autant : un angle et son supplément ont le même sinus.<sup id="fnref2:unique"><a class="footnote-ref" href="#fn:unique">9</a></sup></p>
+<details class="derive">
+<summary><span class="show">Voir la démonstration</span><span class="hide">Masquer la démonstration</span></summary>
+<div class="derivation">
+<p><strong>Pourquoi la formule fonctionne.</strong> On abaisse une hauteur, puis on applique Pythagore deux fois. Des morceaux s'annulent, et il reste la loi.</p>
+<h4 id="etape-1-abaisser-une-hauteur">Étape 1. Abaisser une hauteur</h4>
+<p>Tournez le triangle pour que le côté <span class="math">b</span> soit à plat, avec <span class="math">C</span> à gauche. De <span class="nobr"><span class="math">B</span>,</span> tracez une droite jusqu'au côté <span class="nobr"><span class="math">b</span>,</span> perpendiculaire à celui-ci. Sa longueur est la hauteur <span class="nobr"><span class="math">h</span>,</span> et son pied est <span class="nobr"><span class="math">D</span>.</span><sup id="fnref:deriv-w"><a class="footnote-ref" href="#fn:deriv-w">10</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 230" role="img" aria-label="Le côté b est à plat, de C à A. La hauteur h descend de B jusqu'au point D sur le côté b. De C à D, il y a a cos C, et de D à A, b moins a cos C. Le côté a va de C à B, le côté c de B à A">
+<path class="d" d="M40 190 L340 190 L150 50 Z"/>
+<path class="k" d="M150 50 L150 190"/>
+<path class="l" d="M161 190 L161 179 L150 179"/>
+<path class="l" d="M70 190 A30 30 0 0 0 58.5 166.4"/>
+<circle class="hl" cx="150" cy="190" r="3"/>
+<text class="a" x="28" y="199" text-anchor="middle">C</text>
+<text class="a" x="352" y="199" text-anchor="middle">A</text>
+<text class="a" x="150" y="38" text-anchor="middle">B</text>
+<text class="a" x="150" y="211" text-anchor="middle">D</text>
+<text class="a" x="85" y="117" text-anchor="end">a</text>
+<text class="a" x="252" y="113" text-anchor="start">c</text>
+<text class="a" x="140" y="128" text-anchor="end">h</text>
+<text class="s" x="90" y="211" text-anchor="middle">a cos C</text>
+<text class="s" x="250" y="211" text-anchor="middle">b − a cos C</text>
+</svg>
+<figcaption>La hauteur <span class="math">h</span> coupe le côté <span class="math">b</span> en deux morceaux : <span class="math">a\cos C</span> de <span class="math">C</span> à <span class="nobr"><span class="math">D</span>,</span> et le reste, <span class="nobr"><span class="math">b - a\cos C</span>,</span> de <span class="math">D</span> à <span class="nobr"><span class="math">A</span>.</span></figcaption>
+</figure>
+<ul>
+<li><span class="math">h</span> est la hauteur issue de <span class="math">B</span> sur le côté <span class="nobr"><span class="math">b</span>,</span> en mm. Elle rencontre <span class="math">b</span> à angle droit en <span class="nobr"><span class="math">D</span>.</span><sup id="fnref5:deriv-w"><a class="footnote-ref" href="#fn:deriv-w">10</a></sup></li>
+<li><span class="math">a\cos C</span> est le morceau de <span class="math">b</span> entre <span class="math">C</span> et <span class="nobr"><span class="math">D</span>.</span> Dans le triangle rectangle <span class="nobr"><span class="math">CDB</span>,</span> <span class="math">a</span> est l'hypoténuse et <span class="math">CD</span> est le côté adjacent à <span class="nobr"><span class="math">C</span>,</span> donc <span class="math">CD = a\cos C</span> (CAH, <a href="../inverse-trig/index.html">devoir 1</a>, en anglais).<sup id="fnref4:deriv-s"><a class="footnote-ref" href="#fn:deriv-s">11</a></sup></li>
+<li><span class="math">b - a\cos C</span> est le reste de <span class="nobr"><span class="math">b</span>,</span> de <span class="math">D</span> à <span class="nobr"><span class="math">A</span>.</span><sup id="fnref5:deriv-s"><a class="footnote-ref" href="#fn:deriv-s">11</a></sup></li>
+</ul>
+<h4 id="etape-2-pythagore-a-gauche">Étape 2. Pythagore à gauche</h4>
+<p>Dans le triangle rectangle <span class="nobr"><span class="math">CDB</span>,</span> l'hypoténuse est <span class="math">a</span> et les deux cathètes sont <span class="math">h</span> et <span class="math">a\cos C</span> :</p>
+<p><span class="math display">\begin{aligned}
+a^2 &amp;= h^2 + (a\cos C)^2 \\[4pt]
+h^2 &amp;= a^2 - a^2\cos^2 C
+\end{aligned}</span></p>
+<p>(<span class="math">\cos^2 C</span> veut dire <span class="nobr"><span class="math">(\cos C)^2</span>.)</span></p>
+<h4 id="etape-3-pythagore-a-droite">Étape 3. Pythagore à droite</h4>
+<p>Dans le triangle rectangle <span class="nobr"><span class="math">DAB</span>,</span> l'hypoténuse est <span class="math">c</span> et les cathètes sont <span class="math">h</span> et <span class="math">b - a\cos C</span> :<sup id="fnref2:deriv-w"><a class="footnote-ref" href="#fn:deriv-w">10</a></sup></p>
+<p><span class="math display">c^2 = h^2 + (b - a\cos C)^2</span></p>
+<h4 id="etape-4-remplacer-letape-2-dans-letape-3">Étape 4. Remplacer l'étape 2 dans l'étape 3</h4>
+<p>On remplace <span class="nobr"><span class="math">h^2</span>,</span> et on développe le carré, <span class="math">(b - x)^2 = b^2 - 2bx + x^2</span> :</p>
+<p><span class="math display">\begin{aligned}
+c^2 &amp;= a^2 - a^2\cos^2 C + (b - a\cos C)^2 \\[4pt]
+&amp;= a^2 - a^2\cos^2 C + b^2 - 2ab\cos C \\
+&amp;\qquad + a^2\cos^2 C \\[4pt]
+&amp;= a^2 + b^2 - 2ab\cos C
+\end{aligned}</span></p>
+<p>Les deux termes <span class="math">a^2\cos^2 C</span> s'annulent, et il reste la loi des cosinus.<sup id="fnref:deriv-s"><a class="footnote-ref" href="#fn:deriv-s">11</a></sup> (Les livres terminent plutôt avec <span class="math">\sin^2 C + \cos^2 C = 1</span> ; prendre Pythagore pour <span class="nobr"><span class="math">h^2</span>,</span> c'est le même fait.<sup id="fnref3:deriv-w"><a class="footnote-ref" href="#fn:deriv-w">10</a></sup>)</p>
+<h4 id="etape-5-quand-c-est-obtus">Étape 5. Quand C est obtus</h4>
+<p>Si <span class="math">C</span> dépasse <span class="nobr"><span class="math">90^\circ</span>,</span> <span class="math">B</span> penche au-delà de <span class="nobr"><span class="math">C</span>,</span> et la hauteur tombe sur le prolongement du côté <span class="math">b</span> vers la gauche :<sup id="fnref2:deriv-s"><a class="footnote-ref" href="#fn:deriv-s">11</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 220" role="img" aria-label="Un angle C obtus. Le côté b va de C à A. B est au-dessus et à gauche de C, et la hauteur h rencontre le prolongement du côté b vers la gauche, en D. De D à A, il y a b plus le morceau de D à C">
+<path class="d" d="M150 190 L340 190 L60 60 Z"/>
+<path class="u" d="M60 190 L150 190"/>
+<path class="k" d="M60 60 L60 190"/>
+<path class="l" d="M71 190 L71 179 L60 179"/>
+<path class="l" d="M180 190 A30 30 0 0 0 132.9 165.3"/>
+<text class="a" x="150" y="211" text-anchor="middle">C</text>
+<text class="a" x="352" y="199" text-anchor="middle">A</text>
+<text class="a" x="60" y="48" text-anchor="middle">B</text>
+<text class="a" x="48" y="199" text-anchor="middle">D</text>
+<text class="a" x="112" y="112" text-anchor="start">a</text>
+<text class="a" x="210" y="112" text-anchor="start">c</text>
+<text class="a" x="52" y="128" text-anchor="end">h</text>
+<text class="a" x="245" y="211" text-anchor="middle">b</text>
+<text class="s" x="105" y="211" text-anchor="middle">−a cos C</text>
+</svg>
+<figcaption>Avec <span class="math">C</span> obtus, <span class="math">\cos C</span> est négatif, donc le morceau de <span class="math">D</span> à <span class="math">C</span> vaut <span class="nobr"><span class="math">-a\cos C</span>,</span> une longueur positive.</figcaption>
+</figure>
+<p>Dans le triangle rectangle <span class="nobr"><span class="math">DCB</span>,</span> l'angle en <span class="math">C</span> vaut <span class="nobr"><span class="math">180^\circ - C</span>,</span> donc <span class="nobr"><span class="math">DC = a\cos(180^\circ - C) = -a\cos C</span>,</span> une longueur positive puisque <span class="math">\cos C</span> est négatif.<sup id="fnref3:deriv-s"><a class="footnote-ref" href="#fn:deriv-s">11</a></sup> Alors <span class="math">DA = b + DC = b - a\cos C</span> : la même expression qu'à l'étape 1, et les étapes 2 à 4 restent valables telles quelles.<sup id="fnref4:deriv-w"><a class="footnote-ref" href="#fn:deriv-w">10</a></sup></p>
+<h4 id="etape-6-avec-un-angle-droit">Étape 6. Avec un angle droit</h4>
+<p>Si <span class="nobr"><span class="math">C = 90^\circ</span>,</span> <span class="math">D</span> tombe sur <span class="nobr"><span class="math">C</span>,</span> <span class="nobr"><span class="math">a\cos 90^\circ = 0</span>,</span> <span class="nobr"><span class="math">h = a</span>,</span> et l'étape 3 devient Pythagore, <span class="nobr"><span class="math">c^2 = a^2 + b^2</span>.</span><sup id="fnref2:pyth"><a class="footnote-ref" href="#fn:pyth">6</a></sup> La loi des cosinus, c'est Pythagore avec un terme de correction pour les angles qui ne valent pas <span class="nobr"><span class="math">90^\circ</span>.</span></p>
+</div>
+</details>
+<h2 id="2-la-methode">2. La méthode</h2>
+<p><strong>Quelle loi d'abord ?</strong> Regardez ce qui est donné :<sup id="fnref:which"><a class="footnote-ref" href="#fn:which">12</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Données</th>
+<th>Loi</th>
+<th>On trouve d'abord</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deux angles et un côté (ACA, AAC)</td>
+<td>sinus</td>
+<td>le troisième angle, puis les côtés</td>
+</tr>
+<tr>
+<td>deux côtés et l'angle opposé à l'un d'eux (CCA)</td>
+<td>sinus</td>
+<td>l'angle opposé au deuxième côté ; vérifier son supplément</td>
+</tr>
+<tr>
+<td>deux côtés et l'angle compris (CAC)</td>
+<td><strong>cosinus</strong></td>
+<td>le troisième côté</td>
+</tr>
+<tr>
+<td>trois côtés (CCC)</td>
+<td><strong>cosinus</strong></td>
+<td>le plus grand angle</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Deux côtés et l'angle compris (CAC) :</strong><sup id="fnref:steps"><a class="footnote-ref" href="#fn:steps">13</a></sup></p>
+<ol>
+<li><strong>Esquissez</strong> et nommez. Appelez <span class="math">C</span> l'angle donné, pour que les côtés donnés soient <span class="math">a</span> et <span class="nobr"><span class="math">b</span>.</span></li>
+<li><strong>Le troisième côté :</strong> <span class="nobr"><span class="math">c^2 = a^2 + b^2 - 2ab\cos C</span>,</span> puis la racine carrée. Calculez <span class="math">2ab\cos C</span> comme un seul nombre d'abord, puis soustrayez-le (§4). Gardez tous les chiffres de <span class="nobr"><span class="math">c</span>.</span></li>
+<li><strong>Le plus petit angle :</strong> celui qui fait face au plus court de <span class="math">a</span> et <span class="nobr"><span class="math">b</span>.</span> Prenez la loi des sinus, ou encore la loi des cosinus. Le plus petit angle n'est jamais obtus, donc <span class="math">\arcsin</span> ne peut pas vous tromper.<sup id="fnref:common-error"><a class="footnote-ref" href="#fn:common-error">14</a></sup></li>
+<li><strong>Le troisième angle :</strong> <span class="math">180^\circ</span> moins les deux autres.</li>
+</ol>
+<p><strong>Trois côtés (CCC) :</strong><sup id="fnref2:steps"><a class="footnote-ref" href="#fn:steps">13</a></sup></p>
+<ol>
+<li><strong>Le plus grand angle d'abord,</strong> opposé au plus grand côté : <span class="nobr"><span class="math">\cos C = \dfrac{a^2 + b^2 - c^2}{2ab}</span>,</span> puis <span class="nobr"><span class="math">\arccos</span>.</span> Si le cosinus est négatif, l'angle est obtus, et <span class="math">\arccos</span> le montre.<sup id="fnref:sss-tip"><a class="footnote-ref" href="#fn:sss-tip">15</a></sup></li>
+<li><strong>Un deuxième angle,</strong> encore par la loi des cosinus ou par la loi des sinus (les deux angles qui restent sont aigus).<sup id="fnref2:sss-tip"><a class="footnote-ref" href="#fn:sss-tip">15</a></sup></li>
+<li><strong>Le troisième angle :</strong> <span class="math">180^\circ</span> moins les deux autres, avec les valeurs non arrondies.</li>
+</ol>
+<p><strong>Vérification :</strong> les angles font <span class="math">180^\circ</span> au total, et le plus grand côté fait face au plus grand angle.<sup id="fnref2:angleform"><a class="footnote-ref" href="#fn:angleform">8</a></sup></p>
+<h2 id="3-trois-exemples-resolus">3. Trois exemples résolus</h2>
+<h3 id="exemple-1-deux-pieces-une-camera-cac">Exemple 1 : deux pièces, une caméra (CAC)</h3>
+<p>Une caméra <span class="math">C</span> voit la pièce <span class="math">A</span> à <span class="math">900</span> mm et la pièce <span class="math">B</span> à <span class="math">1200</span> mm, avec <span class="math">48^\circ</span> entre ses deux lignes de visée. Quelle distance sépare les pièces ? Quel angle la droite <span class="math">AB</span> fait-elle avec chaque ligne de visée ?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 230" role="img" aria-label="Une caméra C voit la pièce A à b = 900 mm et la pièce B à a = 1200 mm, avec C = 48 degrés entre les deux lignes de visée. La distance c entre les pièces est demandée">
+<path class="d" d="M40 200 L300 154.2 M40 200 L144.9 32.1"/>
+<path class="k" d="M144.9 32.1 L300 154.2"/>
+<path class="l" d="M73.5 194.1 A34 34 0 0 0 58 171.2"/>
+<circle class="hl" cx="40" cy="200" r="4"/>
+<circle class="ha" cx="144.9" cy="32.1" r="4"/>
+<circle class="ha" cx="300" cy="154.2" r="4"/>
+<text class="a" x="82" y="175" text-anchor="start">C = 48°</text>
+<text class="a" x="190" y="206" text-anchor="middle">a = 1200 mm</text>
+<text class="a" x="97" y="96" text-anchor="end">b = 900 mm</text>
+<text class="a" x="232" y="86" text-anchor="start">c = ?</text>
+<text class="s" x="36" y="222" text-anchor="start">caméra C</text>
+<text class="s" x="154" y="30" text-anchor="start">pièce A</text>
+<text class="s" x="306" y="150" text-anchor="start">pièce B</text>
+</svg>
+<figcaption>Deux côtés et l'angle compris (CAC) : aucun côté n'est connu avec l'angle qui lui fait face.</figcaption>
+</figure>
+
+<p>Le troisième côté, en calculant <span class="math">2ab\cos C</span> d'abord :<sup id="fnref:ex1"><a class="footnote-ref" href="#fn:ex1">16</a></sup></p>
+<p><span class="math display">\begin{aligned}
+2ab\cos C &amp;= 2 \times 1200 \times 900 \times \cos 48^\circ \\[4pt]
+&amp;= 1\,445\,322{,}11 \\[4pt]
+c^2 &amp;= 1200^2 + 900^2 - 1\,445\,322{,}11 \\[4pt]
+&amp;= 804\,677{,}89 \\[4pt]
+c &amp;= \sqrt{804\,677{,}89} = \mathbf{897{,}04\,mm}
+\end{aligned}</span></p>
+<p>Le plus petit angle fait face au plus court côté donné, <span class="math">b = 900</span> mm. Loi des sinus, avec <span class="math">c = 897{,}0384</span> mm (tous les chiffres) :<sup id="fnref:wash-ex1"><a class="footnote-ref" href="#fn:wash-ex1">17</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\sin B &amp;= \frac{b \sin C}{c} = \frac{900 \times \sin 48^\circ}{897{,}0384} \\[4pt]
+&amp;= 0{,}74561 \\[4pt]
+B &amp;= \arcsin(0{,}74561) = \mathbf{48{,}21^\circ} \\[4pt]
+A &amp;= 180^\circ - 48^\circ - 48{,}2105^\circ = \mathbf{83{,}79^\circ}
+\end{aligned}</span></p>
+<p>Les pièces sont à <span class="math">897{,}04</span> mm l'une de l'autre. Vérification : le plus grand angle, <span class="nobr"><span class="math">A = 83{,}79^\circ</span>,</span> fait face au plus grand côté, <span class="math">a = 1200</span> mm ✓.<sup id="fnref3:angleform"><a class="footnote-ref" href="#fn:angleform">8</a></sup></p>
+<h3 id="exemple-2-langle-du-coude-a-partir-de-trois-longueurs-ccc">Exemple 2 : l'angle du coude à partir de trois longueurs (CCC)</h3>
+<p>Un bras à deux segments a un bras <span class="math">b = 400</span> mm (de l'épaule <span class="math">A</span> au coude <span class="nobr"><span class="math">C</span>)</span> et un avant-bras <span class="math">a = 300</span> mm (du coude <span class="math">C</span> à l'outil <span class="nobr"><span class="math">B</span>).</span> L'outil doit atteindre un point à <span class="math">c = 550</span> mm de l'épaule. Trouvez les trois angles du triangle.</p>
+<figure class="fig">
+<svg viewBox="0 0 380 230" role="img" aria-label="Un bras à deux segments : épaule A, coude C, outil B. Le bras b = 400 mm, l'avant-bras a = 300 mm, et l'outil est à c = 550 mm de l'épaule. L'angle du coude C est demandé. Un trait pointillé prolonge le bras au-delà du coude, et l'angle entre ce prolongement et l'avant-bras est l'angle de l'articulation, 180 degrés moins C">
+<path class="d" d="M40 190 L226.2 72.9 L342.5 190"/>
+<path class="k" d="M40 190 L342.5 190"/>
+<path class="u" d="M226.2 72.9 L285.4 35.6"/>
+<path class="l" d="M205.9 85.7 A24 24 0 0 0 243.1 89.9"/>
+<path class="l" d="M243.1 62.3 A20 20 0 0 1 240.3 87.1"/>
+<path class="l" d="M70 190 A30 30 0 0 0 65.4 174"/>
+<circle class="hl" cx="40" cy="190" r="4"/>
+<circle class="hl" cx="226.2" cy="72.9" r="4"/>
+<circle class="ha" cx="342.5" cy="190" r="4"/>
+<text class="a" x="226" y="114" text-anchor="middle">C = ?</text>
+<text class="a" x="120" y="122" text-anchor="end">b = 400 mm</text>
+<text class="a" x="292" y="128" text-anchor="start">a = 300 mm</text>
+<text class="a" x="191" y="213" text-anchor="middle">c = 550 mm</text>
+<text class="s" x="250" y="76" text-anchor="start">180° − C</text>
+<text class="s" x="214" y="62" text-anchor="end">coude C</text>
+<text class="s" x="36" y="213" text-anchor="start">épaule A</text>
+<text class="s" x="346" y="213" text-anchor="end">outil B</text>
+</svg>
+<figcaption>Trois côtés (CCC). L'angle du coude <span class="math">C</span> fait face au plus grand côté, <span class="nobr"><span class="math">c</span>.</span> Le robot mesure l'angle de son articulation à partir de la ligne du bras : il vaut donc <span class="nobr"><span class="math">180^\circ - C</span>.</span></figcaption>
+</figure>
+
+<p>Le plus grand angle d'abord : <span class="nobr"><span class="math">C</span>,</span> opposé au plus grand côté <span class="math">c</span> :<sup id="fnref:ex2"><a class="footnote-ref" href="#fn:ex2">18</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\cos C &amp;= \frac{a^2 + b^2 - c^2}{2ab} \\[4pt]
+&amp;= \frac{300^2 + 400^2 - 550^2}{2 \times 300 \times 400} \\[4pt]
+&amp;= \frac{-52\,500}{240\,000} = -0{,}21875 \\[4pt]
+C &amp;= \arccos(-0{,}21875) = \mathbf{102{,}64^\circ}
+\end{aligned}</span></p>
+<p>Le cosinus est négatif, donc le coude est ouvert au-delà de l'angle droit, et <span class="math">\arccos</span> donne directement l'angle obtus. Un deuxième angle, à l'épaule, opposé à <span class="math">a</span> :</p>
+<p><span class="math display">\begin{aligned}
+\cos A &amp;= \frac{b^2 + c^2 - a^2}{2bc} \\[4pt]
+&amp;= \frac{400^2 + 550^2 - 300^2}{2 \times 400 \times 550} \\[4pt]
+&amp;= 0{,}84659 \\[4pt]
+A &amp;= \arccos(0{,}84659) = \mathbf{32{,}16^\circ} \\[4pt]
+B &amp;= 180^\circ - 102{,}6356^\circ - 32{,}1572^\circ \\[4pt]
+&amp;= \mathbf{45{,}21^\circ}
+\end{aligned}</span></p>
+<p>Vérification : <span class="nobr"><span class="math">102{,}64^\circ + 32{,}16^\circ + 45{,}21^\circ = 180{,}01^\circ</span>,</span> seulement parce que chacun est arrondi ; avec tous les chiffres, on a <span class="math">180^\circ</span> ✓.<sup id="fnref:final"><a class="footnote-ref" href="#fn:final">19</a></sup></p>
+<p>Un robot mesure l'articulation de son coude à partir de la ligne du bras, donc l'angle de l'articulation vaut <span class="nobr"><span class="math">180^\circ - 102{,}64^\circ = 77{,}36^\circ</span>.</span> Corke obtient le même nombre avec <span class="nobr"><span class="math">\arccos\big((550^2 - 400^2 - 300^2)/(2 \times 400 \times 300)\big)</span>,</span> la loi des cosinus avec le signe du cosinus inversé.<sup id="fnref2:corke-ik"><a class="footnote-ref" href="#fn:corke-ik">2</a></sup> Le bras peut aussi plier de l'autre côté (coude haut ou coude bas) : le même triangle, en miroir.<sup id="fnref3:corke-ik"><a class="footnote-ref" href="#fn:corke-ik">2</a></sup></p>
+<h3 id="exemple-3-un-coude-ouvert-cac-obtus">Exemple 3 : un coude ouvert (CAC, obtus)</h3>
+<p>Le bras mesure <span class="math">a = 450</span> mm (de l'épaule <span class="math">B</span> au coude <span class="nobr"><span class="math">C</span>),</span> l'avant-bras <span class="math">b = 350</span> mm (du coude <span class="math">C</span> à l'outil <span class="nobr"><span class="math">A</span>),</span> et le coude est ouvert à <span class="nobr"><span class="math">C = 115^\circ</span>.</span> À quelle distance de l'épaule est l'outil, et quels sont les angles à l'épaule et à l'outil ?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 230" role="img" aria-label="Épaule B, coude C, outil A. Le bras a = 450 mm et l'avant-bras b = 350 mm se rencontrent au coude, à C = 115 degrés. La distance c de l'épaule à l'outil est demandée">
+<path class="d" d="M40 190 L222.9 93 L351.4 190"/>
+<path class="k" d="M40 190 L351.4 190"/>
+<path class="l" d="M203.5 103.3 A22 22 0 0 0 240.5 106.3"/>
+<circle class="hl" cx="40" cy="190" r="4"/>
+<circle class="hl" cx="222.9" cy="93" r="4"/>
+<circle class="ha" cx="351.4" cy="190" r="4"/>
+<text class="a" x="222" y="138" text-anchor="middle">C = 115°</text>
+<text class="a" x="120" y="128" text-anchor="end">a = 450 mm</text>
+<text class="a" x="286" y="128" text-anchor="start">b = 350 mm</text>
+<text class="a" x="196" y="213" text-anchor="middle">c = ?</text>
+<text class="s" x="222.9" y="80" text-anchor="middle">coude C</text>
+<text class="s" x="36" y="213" text-anchor="start">épaule B</text>
+<text class="s" x="355" y="213" text-anchor="end">outil A</text>
+</svg>
+<figcaption>Deux côtés et l'angle compris, avec un angle obtus.</figcaption>
+</figure>
+
+<p><span class="math">\cos 115^\circ</span> est négatif, donc <span class="math">2ab\cos C</span> est négatif, et le soustraire revient à l'ajouter :<sup id="fnref:ex3"><a class="footnote-ref" href="#fn:ex3">20</a></sup></p>
+<p><span class="math display">\begin{aligned}
+2ab\cos C &amp;= 2 \times 450 \times 350 \times \cos 115^\circ \\[4pt]
+&amp;= -133\,124{,}75 \\[4pt]
+c^2 &amp;= 450^2 + 350^2 + 133\,124{,}75 \\[4pt]
+&amp;= 458\,124{,}75 \\[4pt]
+c &amp;= \sqrt{458\,124{,}75} = \mathbf{676{,}85\,mm}
+\end{aligned}</span></p>
+<p>C'est plus long que <span class="math">\sqrt{450^2 + 350^2} = 570{,}09</span> mm, la portée avec le coude à <span class="nobr"><span class="math">90^\circ</span>,</span> comme il se doit pour un coude ouvert. Le plus petit angle est à l'épaule, opposé au segment le plus court, <span class="math">b</span> :<sup id="fnref2:wash-ex1"><a class="footnote-ref" href="#fn:wash-ex1">17</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\sin B &amp;= \frac{b \sin C}{c} \\[4pt]
+&amp;= \frac{350 \times \sin 115^\circ}{676{,}8491} \\[4pt]
+&amp;= 0{,}46866 \\[4pt]
+B &amp;= \arcsin(0{,}46866) = \mathbf{27{,}95^\circ} \\[4pt]
+A &amp;= 180^\circ - 115^\circ - 27{,}9469^\circ \\[4pt]
+&amp;= \mathbf{37{,}05^\circ}
+\end{aligned}</span></p>
+<p>Vérification : le plus grand angle, <span class="nobr"><span class="math">115^\circ</span>,</span> fait face au plus grand côté, <span class="math">676{,}85</span> mm ✓.</p>
+<h2 id="4-lordre-compte-dans-le-terme-2ab-cos-c">4. L'ordre compte dans le terme 2ab cos C</h2>
+<div class="box warn">
+<p><strong>Attention à celui-ci.</strong> Au diagnostic, les deux items sur la loi des cosinus sont restés vides, avec « forgot this » et « forgot this too ».<sup id="fnref:diag"><a class="footnote-ref" href="#fn:diag">21</a></sup> C'étaient B9 (deux côtés, 400 mm et 300 mm, avec <span class="math">120^\circ</span> entre eux) et B10 (l'angle opposé à <span class="math">a = 7</span> dans un triangle de côtés 7, 5 et 6). Ce sont les cas CAC et CCC du §2, et vous les retrouverez dans les exercices de ce devoir.</p>
+</div>
+<p>L'erreur courante avec cette formule touche la priorité des opérations. La multiplication passe avant la soustraction,<sup id="fnref:order"><a class="footnote-ref" href="#fn:order">22</a></sup> donc <span class="math">2ab\cos C</span> est un seul produit, calculé avant toute soustraction. Avec les nombres de l'exemple 3 :</p>
+<p>Juste, le produit d'abord :</p>
+<p><span class="math display">\begin{aligned}
+&amp; 450^2 + 350^2 \\
+&amp;\quad - (2 \times 450 \times 350 \times \cos 115^\circ) \\[4pt]
+&amp;= 325\,000 - (-133\,124{,}75) \\[4pt]
+&amp;= 458\,124{,}75
+\end{aligned}</span></p>
+<p>Faux, la soustraction d'abord :</p>
+<p><span class="math display">\begin{aligned}
+&amp; (450^2 + 350^2 - 2 \times 450 \times 350) \\
+&amp;\quad \times \cos 115^\circ \\[4pt]
+&amp;= 10\,000 \times (-0{,}42262) \\[4pt]
+&amp;= -4226{,}18
+\end{aligned}</span></p>
+<p>Le mauvais ordre donne un <span class="math">c^2</span> négatif, et la touche racine carrée affiche <em>Error</em>. À la calculatrice, tapez toute la ligne d'un coup (elle respecte la priorité des opérations), ou calculez <span class="math">2ab\cos C</span> d'abord et soustrayez-le.</p>
+<h2 id="5-revision-du-devoir-4">5. Révision du devoir 4</h2>
+<p>Le devoir 4 était bon : les items 1, 3 et 4 étaient justes du début à la fin, l'item 6 a trouvé les deux triangles, et W1 a obtenu <span class="math">\theta</span> de trois façons et l'a placé dans le quadrant IV. Trois choses à corriger.</p>
+<h3 id="arrondir-vers-le-haut-a-partir-de-5-et-garder-tous-les-chiffres">Arrondir vers le haut à partir de 5, et garder tous les chiffres</h3>
+<figure class="fig photo"><img src="a4-w2.jpg" alt="W2 manuscrit : a) 72,39°, b) 1,04 rad, c) 305,66°" loading="lazy"><figcaption>Votre W2. En b), <span class="nobr"><span class="math">1{,}0457 \to 1{,}04</span>.</span></figcaption></figure>
+
+<p>W2a et W2c étaient justes (<span class="nobr"><span class="math">72{,}39^\circ</span>,</span> et <span class="math">305{,}66^\circ</span> sans arrondir le 9 d'abord). En b), <span class="math">1{,}0457</span> rad est devenu <span class="math">1{,}04</span> : le chiffre après les centièmes est un 5, donc on arrondit vers le haut, à <span class="math">1{,}05</span> rad.<sup id="fnref:a4-w2"><a class="footnote-ref" href="#fn:a4-w2">23</a></sup> Un seul chiffre décide, celui juste à droite de la position gardée : 4 ou moins, on le laisse tomber ; 5 ou plus, on arrondit vers le haut.<sup id="fnref:round"><a class="footnote-ref" href="#fn:round">24</a></sup> Les radians suivent la même règle :</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>La calculatrice affiche</th>
+<th>On garde</th>
+<th>Chiffre suivant</th>
+<th>Réponse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,7854 rad</td>
+<td>0,78</td>
+<td>5 : vers le haut</td>
+<td>0,79 rad</td>
+</tr>
+<tr>
+<td>2,6351 rad</td>
+<td>2,63</td>
+<td>5 : vers le haut</td>
+<td>2,64 rad</td>
+</tr>
+<tr>
+<td>15,0049°</td>
+<td>15,00</td>
+<td>4 : on laisse</td>
+<td>15,00°</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig photo"><img src="a4-5-b.jpg" alt="Item 5 manuscrit : B1 = 180° − C1 − A = 108,04°, puis b1 = 425 mm × sin 108,04° / sin 40° = 628,68 mm" loading="lazy"><figcaption>Votre item 5 : <span class="math">B</span> a été gardé à <span class="nobr"><span class="math">108{,}04^\circ</span>,</span> à partir de <span class="math">C</span> arrondi à <span class="nobr"><span class="math">31{,}96^\circ</span>.</span></figcaption></figure>
+
+<figure class="fig photo"><img src="a4-6-c2.jpg" alt="Item 6 manuscrit : C2 = 180° − B2 − A = 11,14°, puis c2 = 500 mm × sin 11,14° / sin 138,86° = 146,84 mm" loading="lazy"><figcaption>Votre item 6 : <span class="math">c_2</span> à partir des angles arrondis <span class="math">11{,}14^\circ</span> et <span class="nobr"><span class="math">138{,}86^\circ</span>.</span></figcaption></figure>
+
+<p>L'autre arrondi concerne les angles qu'on reporte à l'étape suivante. À l'item 5, <span class="math">C = 31{,}9619^\circ</span> a été arrondi à <span class="nobr"><span class="math">31{,}96^\circ</span>,</span> donc <span class="math">B</span> est devenu <span class="math">108{,}04^\circ</span> au lieu de <span class="nobr"><span class="math">108{,}0381^\circ</span>,</span> et <span class="math">b = 628{,}68</span> mm au lieu de <span class="math">628{,}69</span> mm. À l'item 6, <span class="math">C_2 = 11{,}1395^\circ</span> reporté comme <span class="math">11{,}14^\circ</span> a donné <span class="math">c_2 = 146{,}84</span> mm pour <span class="math">146{,}83</span> mm.<sup id="fnref:a4-56"><a class="footnote-ref" href="#fn:a4-56">25</a></sup> En W1, vous avez travaillé directement à partir des fractions, sans rien arrondir en chemin : ce sont donc les angles qui passent entre les mailles. N'arrondissez que la réponse finale ;<sup id="fnref2:final"><a class="footnote-ref" href="#fn:final">19</a></sup> gardez un angle qui resservira dans la mémoire de la calculatrice (Ans, ou STO), ou écrivez-le avec quatre décimales.</p>
+<p>Par exemple, un bras sur un rail, avec l'avant-bras <span class="math">a = 460</span> mm opposé à <span class="math">A = 38^\circ</span> et le bras <span class="math">c = 360</span> mm :</p>
+<p><span class="math display">\begin{aligned}
+\sin C &amp;= \frac{360 \times \sin 38^\circ}{460} \\[4pt]
+&amp;= 0{,}48182 \\[4pt]
+C &amp;= 28{,}8045^\circ \\[4pt]
+B &amp;= 180^\circ - 38^\circ - 28{,}8045^\circ \\[4pt]
+&amp;= 113{,}1955^\circ \\[4pt]
+b &amp;= \frac{460 \times \sin 113{,}1955^\circ}{\sin 38^\circ} \\[4pt]
+&amp;= \mathbf{686{,}77\,mm}
+\end{aligned}</span></p>
+<p>Avec <span class="math">C</span> arrondi d'abord à <span class="nobr"><span class="math">28{,}80^\circ</span>,</span> <span class="math">B = 113{,}20^\circ</span> et <span class="math">b = 686{,}74</span> mm : trois unités d'écart sur le dernier chiffre.</p>
+<h3 id="toutes-les-parties-sous-la-forme-demandee">Toutes les parties, sous la forme demandée</h3>
+<figure class="fig photo"><img src="a4-w1.jpg" alt="W1 manuscrit : r = racine de 360² + 150² = 390 ; sin θ = y/r, θ = sin⁻¹(−150/390) = −22,62 ; cos θ = x/r, θ = cos⁻¹(360/390) = 22,62 ; θ = tan⁻¹(−150/360) = −22,62 ; angle de 0° à 360° : 337,38°" loading="lazy"><figcaption>Votre W1 : <span class="math">r</span> et <span class="math">\theta</span> y sont, et les trois fractions, mais pas les valeurs de <span class="nobr"><span class="math">\sin\theta</span>,</span> <span class="math">\cos\theta</span> et <span class="nobr"><span class="math">\tan\theta</span>.</span></figcaption></figure>
+
+<p>W1 demandait cinq réponses : <span class="nobr"><span class="math">r</span>,</span> <span class="nobr"><span class="math">\sin\theta</span>,</span> <span class="nobr"><span class="math">\cos\theta</span>,</span> <span class="nobr"><span class="math">\tan\theta</span>,</span> puis <span class="nobr"><span class="math">\theta</span>.</span> Vos <span class="math">r = 390</span> et <span class="math">\theta = 337{,}38^\circ</span> sont justes, et trouver <span class="math">\theta</span> de trois façons était une bonne vérification. Les fractions <span class="nobr"><span class="math">-150/390</span>,</span> <span class="math">360/390</span> et <span class="math">-150/360</span> sont sur la page, mais seulement à l'intérieur de <span class="nobr"><span class="math">\arcsin</span>,</span> <span class="math">\arccos</span> et <span class="math">\arctan</span> ; les trois valeurs demandées ne sont pas écrites : <span class="nobr"><span class="math">\sin\theta = -0{,}38</span>,</span> <span class="nobr"><span class="math">\cos\theta = 0{,}92</span>,</span> <span class="nobr"><span class="math">\tan\theta = -0{,}42</span>.</span><sup id="fnref:a4-w1"><a class="footnote-ref" href="#fn:a4-w1">26</a></sup> C'est comme l'item 6 du devoir 3. Écrivez chacune sur sa propre ligne de réponse, avec <span class="math">\sin\theta = y/r</span> et <span class="nobr"><span class="math">\cos\theta = x/r</span>,</span><sup id="fnref:defs"><a class="footnote-ref" href="#fn:defs">27</a></sup> et <span class="math">\tan\theta = y/x</span> (<a href="../any-angle/index.fr.html#sinus-cosinus-et-tangente-a-partir-dun-point">devoir 3, §1</a>). Pour le point <span class="math">(-240 ; 70)</span> :</p>
+<p><span class="math display">\begin{aligned}
+r &amp;= \sqrt{(-240)^2 + 70^2} = \mathbf{250} \\[4pt]
+\sin\theta &amp;= \frac{70}{250} = \mathbf{0{,}28} \\[4pt]
+\cos\theta &amp;= \frac{-240}{250} = \mathbf{-0{,}96} \\[4pt]
+\tan\theta &amp;= \frac{70}{-240} = \mathbf{-0{,}29} \\[4pt]
+\theta &amp;= 180^\circ - 16{,}2602^\circ = \mathbf{163{,}74^\circ}
+\end{aligned}</span></p>
+<p>Cinq réponses en gras pour cinq demandées.</p>
+<figure class="fig photo"><img src="a4-w3.jpg" alt="W3 manuscrit : 470 µA ou 470 × 10⁻⁶" loading="lazy"><figcaption>Votre W3 : <span class="math">470 \times 10^{-6}</span> est la forme ingénieur.</figcaption></figure>
+
+<p>En W3, vous avez écrit les deux formes cette fois, et <span class="math">470</span> µA est juste, avec la virgule à la bonne place.<sup id="fnref:a4-w3"><a class="footnote-ref" href="#fn:a4-w3">28</a></sup> Mais <span class="math">470 \times 10^{-6}</span> est en <strong>notation ingénieur</strong> : un à trois chiffres devant la virgule, et une puissance de dix multiple de 3, celle qui correspond à un préfixe.<sup id="fnref:floyd-eng"><a class="footnote-ref" href="#fn:floyd-eng">29</a></sup> La <strong>notation scientifique</strong> a exactement un chiffre devant la virgule, de 1 à 9.<sup id="fnref:floyd-sci"><a class="footnote-ref" href="#fn:floyd-sci">30</a></sup> Donc <span class="math">0{,}000\,47</span> A s'écrit <span class="math">4{,}7 \times 10^{-4}</span> A en notation scientifique. Par exemple :<sup id="fnref:floyd-ex"><a class="footnote-ref" href="#fn:floyd-ex">31</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Valeur</th>
+<th>Scientifique</th>
+<th>Ingénieur</th>
+<th>Préfixe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,000 82 A</td>
+<td>8,2 × 10⁻⁴ A</td>
+<td>820 × 10⁻⁶ A</td>
+<td>820 µA</td>
+</tr>
+<tr>
+<td>0,0056 A</td>
+<td>5,6 × 10⁻³ A</td>
+<td>5,6 × 10⁻³ A</td>
+<td>5,6 mA</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quand la puissance de la forme scientifique est déjà un multiple de 3, les deux formes sont identiques, comme à la deuxième ligne.</p>
+<h3 id="un-triangle-ou-deux">Un triangle ou deux</h3>
+<figure class="fig photo"><img src="a4-2.jpg" alt="Item 2 manuscrit : a = 28, b = 15, A = 110°, une esquisse et la note : Seulement un triangle possible ? Avec A > 90°..." loading="lazy"><figcaption>Votre item 2 : la bonne idée, puis un arrêt.</figcaption></figure>
+
+<p>À l'item 2, vous avez écrit « Seulement un triangle possible ? Avec <span class="nobr"><span class="math">A &gt; 90^\circ</span>...</span> » puis plus rien.<sup id="fnref:a4-2"><a class="footnote-ref" href="#fn:a4-2">32</a></sup> La réponse est oui. Un triangle n'a de place que pour un seul angle obtus : quand l'angle donné est obtus, les deux autres sont aigus et le supplément ne peut jamais convenir. Il y a alors <strong>un</strong> triangle si le côté opposé à l'angle obtus est le plus long des côtés donnés, et <strong>aucun</strong> s'il est plus court ou égal.<sup id="fnref:schaum-obtuse"><a class="footnote-ref" href="#fn:schaum-obtuse">33</a></sup> Il suffisait donc de continuer avec la loi des sinus, comme pour tout cas CCA. Par exemple, <span class="nobr"><span class="math">A = 118^\circ</span>,</span> <span class="nobr"><span class="math">a = 40</span>,</span> <span class="math">b = 25</span> (<span class="nobr"><span class="math">a &gt; b</span>,</span> donc un triangle) :</p>
+<p><span class="math display">\begin{aligned}
+\sin B &amp;= \frac{25 \times \sin 118^\circ}{40} \\[4pt]
+&amp;= 0{,}55184 \\[4pt]
+B &amp;= \arcsin(0{,}55184) = \mathbf{33{,}49^\circ} \\[4pt]
+C &amp;= 180^\circ - 118^\circ - 33{,}4935^\circ \\[4pt]
+&amp;= \mathbf{28{,}51^\circ} \\[4pt]
+c &amp;= \frac{40 \times \sin 28{,}5065^\circ}{\sin 118^\circ} \\[4pt]
+&amp;= \mathbf{21{,}62}
+\end{aligned}</span></p>
+<p>Le supplément, <span class="nobr"><span class="math">146{,}51^\circ</span>,</span> plus <span class="math">118^\circ</span> dépasse largement <span class="math">180^\circ</span> : pas de deuxième triangle, comme prévu.</p>
+<figure class="fig photo"><img src="a4-5-question.jpg" alt="Item 5 manuscrit : sin C = sin 40° × 350 mm / 425 mm, C1 = 31,96°, C2 = 180° − 31,96° = 148,04°, marqué Erreur ici ; Triangle 2 : B2 = 180° − C2 − A, problème c'est négatif ? ou le deuxième triangle n'est pas possible ?" loading="lazy"><figcaption>Votre item 5 : « Erreur ici », et la question.</figcaption></figure>
+
+<p>À l'item 5, vous avez marqué « Erreur ici » à côté de <span class="math">C_2 = 148{,}04^\circ</span> et demandé si un <span class="math">B_2</span> négatif veut dire que le deuxième triangle n'est pas possible.<sup id="fnref:a4-5"><a class="footnote-ref" href="#fn:a4-5">34</a></sup> Il n'y a pas d'erreur : <span class="math">C_2 = 148{,}04^\circ</span> est le bon supplément, et <span class="math">B_2 = 180^\circ - 148{,}04^\circ - 40^\circ = -8{,}04^\circ</span> est la vérification. Un angle négatif veut dire que <span class="math">C_2</span> et <span class="math">A</span> dépassent déjà <span class="math">180^\circ</span> à eux deux : <strong>le deuxième triangle n'existe pas</strong>. C'est le test du supplément du <a href="../law-of-sines/index.fr.html#2-la-methode">devoir 4, §2, étape 5</a>, sous une autre forme.<sup id="fnref:supp"><a class="footnote-ref" href="#fn:supp">35</a></sup> Vous pouviez aussi le voir avant tout calcul : le côté opposé au <span class="math">40^\circ</span> donné, <span class="math">425</span> mm, est plus long que l'autre côté donné, <span class="math">350</span> mm, donc il y a un seul triangle.<sup id="fnref:schaum-acute"><a class="footnote-ref" href="#fn:schaum-acute">36</a></sup></p>
+<h3 id="les-fractions-sans-calculatrice">Les fractions sans calculatrice</h3>
+<p>Deux items du diagnostic attendent encore : A1b (diviser des fractions) et A1c (priorité des opérations), tous deux vides.<sup id="fnref:diag-a1"><a class="footnote-ref" href="#fn:diag-a1">37</a></sup> Pour diviser par une fraction, on la renverse et on multiplie :<sup id="fnref:stewart-frac"><a class="footnote-ref" href="#fn:stewart-frac">38</a></sup></p>
+<p><span class="math display">\frac{3}{4} \div \frac{9}{8} = \frac{3}{4} \times \frac{8}{9} = \frac{24}{36} = \mathbf{\frac{2}{3}}</span></p>
+<p>Avec un produit et une soustraction, le produit passe d'abord, comme au §4 :<sup id="fnref2:order"><a class="footnote-ref" href="#fn:order">22</a></sup></p>
+<p><span class="math display">\frac{5}{6} - \frac{1}{2} \times \frac{2}{3} = \frac{5}{6} - \frac{2}{6} = \frac{3}{6} = \mathbf{\frac{1}{2}}</span></p>
+<h2 id="vocabulaire">Vocabulaire</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>loi des cosinus</td>
+<td>law of cosines</td>
+</tr>
+<tr>
+<td>angle compris (entre deux côtés)</td>
+<td>included angle</td>
+</tr>
+<tr>
+<td>deux côtés et l'angle compris (CAC)</td>
+<td>two sides and the included angle (SAS)</td>
+</tr>
+<tr>
+<td>trois côtés (CCC)</td>
+<td>three sides (SSS)</td>
+</tr>
+<tr>
+<td>le plus grand angle, le plus grand côté</td>
+<td>the largest angle, the longest side</td>
+</tr>
+<tr>
+<td>carré, racine carrée</td>
+<td>square, square root</td>
+</tr>
+<tr>
+<td>priorité des opérations</td>
+<td>order of operations</td>
+</tr>
+<tr>
+<td>articulation (d'un robot)</td>
+<td>joint</td>
+</tr>
+<tr>
+<td>atteindre</td>
+<td>to reach</td>
+</tr>
+<tr>
+<td>notation scientifique, notation ingénieur</td>
+<td>scientific notation, engineering notation</td>
+</tr>
+<tr>
+<td>aucune solution, une seule solution</td>
+<td>no solution, one solution</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:why">
+<p>Stewart, Redlin et Watson, <em>Precalculus</em> 7<sup>e</sup> éd., §6.6, p. 516 (pdf 543) : la loi des sinus ne s'applique pas directement quand on connaît deux côtés et l'angle compris, ou les trois côtés (Cases 3 et 4) ; dans ces deux cas, c'est la loi des cosinus qui s'applique. Washington, <em>Basic Technical Mathematics</em> version SI 11<sup>e</sup> éd., §9.6, p. 300 : la loi des cosinus sert au Case 3 (SAS) et au Case 4 (SSS) ; une fois qu'elle a donné un autre élément, la loi des sinus termine souvent la résolution plus facilement.&#160;<a class="footnote-backref" href="#fnref:why" title="Retour à la note 1 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:corke-ik">
+<p>Corke, <em>Robotics, Vision and Control</em> 3<sup>e</sup> éd., §7.2.1.1, p. 279 (pdf 302) : pour le bras plan à deux articulations, en élevant au carré et en additionnant les deux équations de la cinématique directe, il ne reste qu'une inconnue, l'articulation du coude <span class="nobr"><span class="math">q_1</span>,</span> qui vaut <span class="math">\arccos\big((x^2 + y^2 - a_1^2 - a_2^2)/(2a_1a_2)\big)</span> ; les deux solutions sont un <span class="math">q_1</span> positif ou négatif, les deux configurations qui atteignent le même point. Une note en marge : <span class="math">\arccos</span> répond dans les quadrants 1 et 2.&#160;<a class="footnote-backref" href="#fnref:corke-ik" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:corke-ik" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:corke-ik" title="Retour à la note 2 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:corke-278">
+<p>Corke §7.2, p. 278 (pdf 301) : la cinématique inverse trouve les coordonnées articulaires pour une pose voulue de l'effecteur, et en général n'est pas unique : une pose peut être atteinte par plus d'une configuration des articulations.&#160;<a class="footnote-backref" href="#fnref:corke-278" title="Retour à la note 3 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:law">
+<p>Stewart §6.6, p. 516 (pdf 543), Figure 1 : dans tout triangle <span class="nobr"><span class="math">ABC</span>,</span> <span class="nobr"><span class="math">a^2 = b^2 + c^2 - 2bc\cos A</span>,</span> <span class="nobr"><span class="math">b^2 = a^2 + c^2 - 2ac\cos B</span>,</span> <span class="nobr"><span class="math">c^2 = a^2 + b^2 - 2ab\cos C</span>.</span> <em>Schaum's Outline of Trigonometry</em> 4<sup>e</sup> éd., §11.3, p. 110 (pdf 121) : les trois mêmes équations, avec le cosinus de l'angle compris (<em>the included angle</em>).&#160;<a class="footnote-backref" href="#fnref:law" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:law" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:law" title="Retour à la note 4 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:words">
+<p>Stewart §6.6, p. 517 (pdf 544) : en mots, le carré de n'importe quel côté égale la somme des carrés des deux autres côtés, moins deux fois le produit de ces deux côtés multiplié par le cosinus de l'angle compris.&#160;<a class="footnote-backref" href="#fnref:words" title="Retour à la note 5 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:pyth">
+<p>Stewart §6.6, p. 517 (pdf 544) : si l'un des angles, <span class="nobr"><span class="math">C</span>,</span> est droit, <span class="math">\cos C = 0</span> et la loi des cosinus se réduit au théorème de Pythagore, <span class="nobr"><span class="math">c^2 = a^2 + b^2</span>,</span> qui en est un cas particulier.&#160;<a class="footnote-backref" href="#fnref:pyth" title="Retour à la note 6 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:pyth" title="Retour à la note 6 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:stewart-ex3">
+<p>Stewart §6.6, p. 518 (pdf 545), Example 3 (SAS) : <span class="nobr"><span class="math">A = 46{,}5^\circ</span>,</span> <span class="nobr"><span class="math">b = 10{,}5</span>,</span> <span class="math">c = 18{,}0</span> donnent <span class="math">a \approx 13{,}2</span> ; ensuite <span class="nobr"><span class="math">\cos C = -0{,}142532</span>,</span> négatif, et <span class="nobr"><span class="math">C \approx 98{,}2^\circ</span>,</span> obtus.&#160;<a class="footnote-backref" href="#fnref:stewart-ex3" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:angleform">
+<p>Stewart §6.6, p. 517 (pdf 544), Example 2 (SSS) : côtés 5, 8 et 12 ; en isolant <span class="math">\cos A</span> dans la loi, <span class="nobr"><span class="math">\cos A = (b^2 + c^2 - a^2)/(2bc) = 0{,}953125</span>,</span> <span class="nobr"><span class="math">A \approx 18^\circ</span>,</span> <span class="nobr"><span class="math">B \approx 29^\circ</span>,</span> <span class="math">C \approx 133^\circ</span> (<span class="nobr"><span class="math">\cos C = -0{,}6875</span>),</span> et additionner les trois angles est une bonne vérification. Schaum's, Example 11.6, p. 112 (pdf 123) : avec trois côtés, on isole chaque angle dans la loi des cosinus, et on vérifie avec <span class="nobr"><span class="math">A + B + C = 180^\circ</span>.</span>&#160;<a class="footnote-backref" href="#fnref:angleform" title="Retour à la note 8 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:angleform" title="Retour à la note 8 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:angleform" title="Retour à la note 8 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:unique">
+<p>Stewart §6.6, p. 518 (pdf 545) : connaître le sinus d'un angle ne fixe pas l'angle, puisque <span class="math">\theta</span> et <span class="math">180^\circ - \theta</span> ont le même sinus ; l'ambiguïté n'existe pas avec la loi des cosinus, parce que chaque angle entre <span class="math">0^\circ</span> et <span class="math">180^\circ</span> a un cosinus unique.&#160;<a class="footnote-backref" href="#fnref:unique" title="Retour à la note 9 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:unique" title="Retour à la note 9 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:deriv-w">
+<p>Washington §9.6, p. 300, Fig. 9.66 et Eqs. (9.9)–(9.13) : la hauteur <span class="math">h</span> sur le côté <span class="nobr"><span class="math">c</span>,</span> <span class="math">a^2 = h^2 + x^2</span> par Pythagore, et <span class="math">x = c - b\cos A</span> (<span class="math">A</span> aigu) ou <span class="math">x = b\cos A - c</span> (<span class="math">A</span> obtus), qui donnent le même carré ; en développant et avec <span class="math">\sin^2 A + \cos^2 A = 1</span> (Eq. 9.12, tirée de <span class="nobr"><span class="math">x^2 + y^2 = r^2</span>),</span> on obtient <span class="nobr"><span class="math">a^2 = b^2 + c^2 - 2bc\cos A</span>.</span>&#160;<a class="footnote-backref" href="#fnref:deriv-w" title="Retour à la note 10 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:deriv-w" title="Retour à la note 10 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:deriv-w" title="Retour à la note 10 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:deriv-w" title="Retour à la note 10 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref5:deriv-w" title="Retour à la note 10 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:deriv-s">
+<p>Schaum's, Solved Problem 11.3, p. 114 (pdf 125), Fig. 11.5 : avec la hauteur <span class="math">h = a\sin B</span> et <span class="nobr"><span class="math">DB = a\cos B</span>,</span> <span class="math">AD = c - a\cos B</span> ; quand <span class="math">B</span> est obtus, <span class="math">BD = a\cos(180^\circ - B) = -a\cos B</span> et encore <span class="nobr"><span class="math">AD = c - a\cos B</span>,</span> donc <span class="math">b^2 = c^2 + a^2 - 2ca\cos B</span> dans les deux cas.&#160;<a class="footnote-backref" href="#fnref:deriv-s" title="Retour à la note 11 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:deriv-s" title="Retour à la note 11 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:deriv-s" title="Retour à la note 11 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:deriv-s" title="Retour à la note 11 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref5:deriv-s" title="Retour à la note 11 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:which">
+<p>Schaum's, §11.4, p. 111 (pdf 122) : les cinq cas de triangles quelconques et un tableau de la loi à utiliser en premier : les sinus pour deux angles et un côté, et pour deux côtés avec l'angle opposé à l'un d'eux ; les cosinus pour le troisième côté à partir de deux côtés et de l'angle compris, et pour n'importe quel angle à partir des trois côtés.&#160;<a class="footnote-backref" href="#fnref:which" title="Retour à la note 12 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:steps">
+<p>Washington §9.6, p. 302, <em>Common Steps for Solving</em> : SAS, la loi des cosinus pour le troisième côté, la loi des sinus pour le plus petit angle inconnu (opposé au plus court côté), puis la somme des angles ; SSS, la loi des cosinus pour le plus grand angle (opposé au plus grand côté), la loi des sinus pour un deuxième angle, puis la somme des angles.&#160;<a class="footnote-backref" href="#fnref:steps" title="Retour à la note 13 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:steps" title="Retour à la note 13 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:common-error">
+<p>Washington §9.6, p. 302, <em>Common Error</em> : dans l'Example 1, trouver <span class="math">B</span> par la loi des sinus donne <span class="nobr"><span class="math">75{,}6^\circ</span>,</span> l'angle de référence du <span class="math">B = 104{,}4^\circ</span> obtus ; seul le plus grand angle peut dépasser <span class="nobr"><span class="math">90^\circ</span>,</span> donc on trouve d'abord le plus petit angle inconnu, et le plus grand par soustraction.&#160;<a class="footnote-backref" href="#fnref:common-error" title="Retour à la note 14 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:sss-tip">
+<p>Washington §9.6, p. 302, Learning Tip : pour SSS, trouver d'abord le plus grand angle, opposé au plus grand côté ; cela évite le cas ambigu si on passe ensuite à la loi des sinus et qu'il y a un angle obtus.&#160;<a class="footnote-backref" href="#fnref:sss-tip" title="Retour à la note 15 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:sss-tip" title="Retour à la note 15 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ex1">
+<p>Stewart §6.6, p. 517 (pdf 544), Example 1 : la longueur d'un tunnel à partir de deux côtés, 212 pi et 388 pi, et des <span class="math">82{,}4^\circ</span> entre eux : <span class="nobr"><span class="math">c^2 = 212^2 + 388^2 - 2(212)(388)\cos 82{,}4^\circ = 173\,730{,}2367</span>,</span> <span class="math">c \approx 416{,}8</span> pi.&#160;<a class="footnote-backref" href="#fnref:ex1" title="Retour à la note 16 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:wash-ex1">
+<p>Washington §9.6, p. 301, Example 1 (SAS) : <span class="nobr"><span class="math">a = 45{,}0</span>,</span> <span class="nobr"><span class="math">b = 67{,}0</span>,</span> <span class="math">C = 35{,}0^\circ</span> ; la loi des cosinus donne <span class="nobr"><span class="math">c = 39{,}7</span>,</span> la loi des sinus <span class="nobr"><span class="math">A = 40{,}6^\circ</span>,</span> et <span class="math">B = 180^\circ - (35{,}0^\circ + 40{,}6^\circ) = 104{,}4^\circ</span> par soustraction.&#160;<a class="footnote-backref" href="#fnref:wash-ex1" title="Retour à la note 17 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:wash-ex1" title="Retour à la note 17 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ex2">
+<p>Washington §9.6, p. 302, Example 3 (SSS) : une ferme de toit de côtés 4,93 m, 2,16 m et 4,26 m ; le plus grand côté est 4,93, donc son angle d'abord : <span class="nobr"><span class="math">\cos A = (2{,}16^2 + 4{,}26^2 - 4{,}93^2)/(2 \times 2{,}16 \times 4{,}26)</span>,</span> <span class="math">A = 94{,}6^\circ</span> ; puis <span class="math">B = 25{,}9^\circ</span> par la loi des sinus et <span class="math">C = 59{,}5^\circ</span> par soustraction.&#160;<a class="footnote-backref" href="#fnref:ex2" title="Retour à la note 18 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:final">
+<p>Washington §1.3, p. 20, Learning Tip : avec une calculatrice, arrondissez le résultat final, pas les étapes intermédiaires.&#160;<a class="footnote-backref" href="#fnref:final" title="Retour à la note 19 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:final" title="Retour à la note 19 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ex3">
+<p>Washington §9.6, p. 302, Example 2 : deux forces de 78,0 N et 45,0 N avec <span class="math">105{,}0^\circ</span> entre elles dans le triangle ; <span class="math">F = \sqrt{78{,}0^2 + 45{,}0^2 - 2(78{,}0)(45{,}0)\cos 105{,}0^\circ} = 99{,}6</span> N, un angle compris obtus.&#160;<a class="footnote-backref" href="#fnref:ex3" title="Retour à la note 20 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:diag">
+<p>Votre Diagnostic 1, items B9 et B10.&#160;<a class="footnote-backref" href="#fnref:diag" title="Retour à la note 21 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:order">
+<p>Washington §1.2, <em>Order of Operations</em> et Example 5 (dans l'EPUB, entre les pp. 11 et 12) : les parenthèses d'abord, puis les exposants, puis la multiplication et la division, puis l'addition et la soustraction ; <span class="math">16 - 2 \times 3</span> donne <span class="nobr"><span class="math">16 - 6 = 10</span>,</span> parce que la multiplication passe avant la soustraction.&#160;<a class="footnote-backref" href="#fnref:order" title="Retour à la note 22 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:order" title="Retour à la note 22 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a4-w2">
+<p>Votre devoir 4, item W2.&#160;<a class="footnote-backref" href="#fnref:a4-w2" title="Retour à la note 23 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:round">
+<p>Washington §1.3, p. 18, <em>Rounding Off Measured Values</em> : la règle « round half up » regarde le chiffre juste à droite du dernier gardé : 4 ou moins, on arrondit vers le bas ; 5 ou plus, vers le haut. Les calculatrices arrondissent de la même façon.&#160;<a class="footnote-backref" href="#fnref:round" title="Retour à la note 24 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a4-56">
+<p>Votre devoir 4, items 5 et 6.&#160;<a class="footnote-backref" href="#fnref:a4-56" title="Retour à la note 25 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a4-w1">
+<p>Votre devoir 4, item W1.&#160;<a class="footnote-backref" href="#fnref:a4-w1" title="Retour à la note 26 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:defs">
+<p>Washington §9.6, p. 300 : par les définitions des fonctions trigonométriques, <span class="math">\sin\theta = y/r</span> et <span class="nobr"><span class="math">\cos\theta = x/r</span>,</span> avec <span class="nobr"><span class="math">x^2 + y^2 = r^2</span>.</span>&#160;<a class="footnote-backref" href="#fnref:defs" title="Retour à la note 27 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a4-w3">
+<p>Votre devoir 4, item W3.&#160;<a class="footnote-backref" href="#fnref:a4-w3" title="Retour à la note 28 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:floyd-eng">
+<p>Floyd et Buchla, <em>Electronics Fundamentals</em> 8<sup>e</sup> éd., p. 5 (pdf 10) : en notation ingénieur, un nombre a un à trois chiffres à gauche de la virgule et la puissance de dix est un multiple de trois ; <span class="math">33\,000 = 33 \times 10^3</span> en notation ingénieur, <span class="math">3{,}3 \times 10^4</span> en notation scientifique ; <span class="nobr"><span class="math">0{,}045 = 45 \times 10^{-3}</span>,</span> ou <span class="nobr"><span class="math">4{,}5 \times 10^{-2}</span>.</span>&#160;<a class="footnote-backref" href="#fnref:floyd-eng" title="Retour à la note 29 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:floyd-sci">
+<p>Floyd et Buchla, p. 2 (pdf 7) : en notation scientifique, une quantité est un nombre entre 1 et 10 (un chiffre à gauche de la virgule) multiplié par une puissance de dix ; <span class="nobr"><span class="math">0{,}00022 = 2{,}2 \times 10^{-4}</span>.</span>&#160;<a class="footnote-backref" href="#fnref:floyd-sci" title="Retour à la note 30 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:floyd-ex">
+<p>Floyd et Buchla, p. 6 (pdf 11), Example 10 : <span class="math">0{,}0022 = 2{,}2 \times 10^{-3}</span> et <span class="math">0{,}00033 = 330 \times 10^{-6}</span> en notation ingénieur ; p. 9 (pdf 14), Example 12 : <span class="nobr"><span class="math">0{,}000036\,\text{A} = 36 \times 10^{-6}\,\text{A} = 36\,\mu\text{A}</span>.</span>&#160;<a class="footnote-backref" href="#fnref:floyd-ex" title="Retour à la note 31 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a4-2">
+<p>Votre devoir 4, item 2.&#160;<a class="footnote-backref" href="#fnref:a4-2" title="Retour à la note 32 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:schaum-obtuse">
+<p>Schaum's, Example 11.3, p. 112 (pdf 123) : quand l'angle donné est obtus, il n'y a pas de solution si le côté qui lui fait face est plus court que l'autre côté donné ou égal à celui-ci, et une solution s'il est plus long ; Example 11.4 (3) et (4) : <span class="nobr"><span class="math">b = 30</span>,</span> <span class="nobr"><span class="math">c = 20</span>,</span> <span class="math">B = 140^\circ</span> a une solution, <span class="nobr"><span class="math">b = 20</span>,</span> <span class="nobr"><span class="math">c = 30</span>,</span> <span class="math">B = 140^\circ</span> aucune.&#160;<a class="footnote-backref" href="#fnref:schaum-obtuse" title="Retour à la note 33 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a4-5">
+<p>Votre devoir 4, item 5.&#160;<a class="footnote-backref" href="#fnref:a4-5" title="Retour à la note 34 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:supp">
+<p>Schaum's, Example 11.3, p. 112 (pdf 123) : <span class="math">\sin C &lt; 1</span> donne un <span class="math">C</span> aigu et un <span class="math">C' = 180^\circ - C</span> obtus, et si <span class="nobr"><span class="math">C' + B \ge 180^\circ</span>,</span> <span class="math">C'</span> n'est pas une solution.&#160;<a class="footnote-backref" href="#fnref:supp" title="Retour à la note 35 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:schaum-acute">
+<p>Schaum's, Example 11.3, p. 112 (pdf 123) : quand l'angle donné est aigu, il y a une solution si le côté qui lui fait face est égal ou supérieur à l'autre côté donné.&#160;<a class="footnote-backref" href="#fnref:schaum-acute" title="Retour à la note 36 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:diag-a1">
+<p>Votre Diagnostic 1, items A1b et A1c.&#160;<a class="footnote-backref" href="#fnref:diag-a1" title="Retour à la note 37 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:stewart-frac">
+<p>Stewart §1.1, p. 5 (pdf 32), <em>Properties of Fractions</em>, propriété 2 : pour diviser des fractions, on renverse le diviseur et on multiplie ; <span class="nobr"><span class="math">\frac{2}{3} \div \frac{5}{7} = \frac{2}{3} \cdot \frac{7}{5} = \frac{14}{15}</span>.</span>&#160;<a class="footnote-backref" href="#fnref:stewart-frac" title="Retour à la note 38 dans le texte">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Livres :</strong> Corke, <em>Robotics, Vision and Control: Fundamental Algorithms in Python</em>, 3<sup>e</sup> éd. · Floyd et Buchla, <em>Electronics Fundamentals: Circuits, Devices and Applications</em>, 8<sup>e</sup> éd. · Moyer et Ayres, <em>Schaum's Outline of Trigonometry</em>, 4<sup>e</sup> éd. · Stewart, Redlin et Watson, <em>Precalculus: Mathematics for Calculus</em>, 7<sup>e</sup> éd. · Washington, Evans, Fabbroni Martin et Boue, <em>Basic Technical Mathematics with Calculus</em>, version SI, 11<sup>e</sup> éd. (un EPUB, cité par ses numéros de page imprimés quand il en a). Les livres sont en anglais : les notes gardent leurs étiquettes (Example, Solved Problem, Fig.) pour que vous les retrouviez. « pdf N » est le numéro de la page dans le fichier PDF.</p></article><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="exercises.fr.html">Exercices</a></nav>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>

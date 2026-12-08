@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 5 exercises · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="exercises.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="exercises.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../trigonometry/index.html">Trigonometry</a> › The law of cosines: two sides and the angle between, or three sides</nav>
+<p class="kind">Exercises</p><h1>Assignment 5 exercises</h1><p class="meta">Assignment 5 · Wed 9 Dec 2026 · Skills T8, T7, N3, T3, N1</p><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav><article><h2 id="warm-up">Warm-up</h2>
+<p><strong>W1.</strong> Écrivez <span class="math">0{,}000\,068\,\text{A}</span> en notation scientifique, puis en notation ingénieur, puis en µA.<sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Round to the nearest hundredth: &nbsp; <span class="nobr">a) <span class="math">2.0857\,\text{rad}</span></span> &nbsp; <span class="nobr">b) <span class="math">48.6349^\circ</span></span> &nbsp; <span class="nobr">c) <span class="math">117.395^\circ</span></span><sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<p><strong>W3.</strong> Without a calculator: &nbsp; <span class="nobr">a) <span class="math">\dfrac{5}{6} \div \dfrac{10}{9}</span></span> &nbsp; <span class="nobr">b) <span class="math">\dfrac{7}{8} - \dfrac{1}{2} \times \dfrac{3}{4}</span></span><sup id="fnref:w3"><a class="footnote-ref" href="#fn:w3">3</a></sup></p>
+<h2 id="exercises">Exercises</h2>
+<p><strong>1.</strong> Solve the triangle: &nbsp; <span class="nobr"><span class="nobr"><span class="math">a = 3.0</span>,</span></span> <span class="nobr"><span class="nobr"><span class="math">b = 4.0</span>,</span></span> <span class="nobr"><span class="nobr"><span class="math">C = 53^\circ</span>.</span></span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">4</a></sup></p>
+<p><strong>2.</strong> Solve the triangle: &nbsp; <span class="nobr"><span class="nobr"><span class="math">a = 20</span>,</span></span> <span class="nobr"><span class="nobr"><span class="math">b = 25</span>,</span></span> <span class="nobr"><span class="nobr"><span class="math">c = 22</span>.</span></span><sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">5</a></sup></p>
+<p><strong>3.</strong> A two-link arm has an upper arm of 520 mm and a forearm of 380 mm, with the elbow open at <span class="math">132^\circ</span> between them. How far is the tool from the shoulder? Then find the angle at the shoulder and the angle at the tool.<sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">6</a></sup></p>
+<p><strong>4.</strong> Un bras à deux segments : le bras (de l'épaule au coude) mesure 450 mm, l'avant-bras (du coude à l'outil) 350 mm, et l'outil est à 600 mm de l'épaule. Trouvez l'angle au coude, l'angle à l'épaule et l'angle à l'outil, puis vérifiez que leur somme donne <span class="nobr"><span class="math">180^\circ</span>.</span><sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">7</a></sup></p>
+<p><strong>5.</strong> Solve for all possible triangles, or show that none exists: &nbsp; <span class="nobr">a) <span class="nobr"><span class="math">A = 125^\circ</span>,</span> <span class="nobr"><span class="math">a = 46</span>,</span> <span class="math">b = 30</span></span> &nbsp; <span class="nobr">b) <span class="nobr"><span class="math">A = 125^\circ</span>,</span> <span class="nobr"><span class="math">a = 30</span>,</span> <span class="math">b = 46</span></span><sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">8</a></sup></p>
+<p><strong>6.</strong> Don't solve. For each triangle, say which law you use first and which part it gives you: &nbsp; <span class="nobr">a) <span class="nobr"><span class="math">A = 38^\circ</span>,</span> <span class="nobr"><span class="math">B = 71^\circ</span>,</span> <span class="math">c = 15</span></span> &nbsp; <span class="nobr">b) <span class="nobr"><span class="math">a = 12</span>,</span> <span class="nobr"><span class="math">b = 17</span>,</span> <span class="math">C = 64^\circ</span></span> &nbsp; <span class="nobr">c) <span class="nobr"><span class="math">a = 9</span>,</span> <span class="nobr"><span class="math">b = 14</span>,</span> <span class="math">A = 33^\circ</span></span> &nbsp; <span class="nobr">d) <span class="nobr"><span class="math">a = 8</span>,</span> <span class="nobr"><span class="math">b = 11</span>,</span> <span class="math">c = 15</span></span><sup id="fnref:p6"><a class="footnote-ref" href="#fn:p6">9</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Retests your Assignment 4, item W3 (scientific notation has one digit before the decimal point) and Diagnostic 1, item A3: three answers. Answer in either language. Review: <a href="index.html#every-part-in-the-form-they-ask-for">lesson §5, every part, in the form they ask for</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>Retests your Assignment 4, item W2b: a 5 rounds up, in radians too. Review: <a href="index.html#round-half-up-and-carry-every-digit">lesson §5, round half up</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w3">
+<p>Retests your Diagnostic 1, items A1b and A1c. Review: <a href="index.html#fractions-without-a-calculator">lesson §5, fractions without a calculator</a>.&#160;<a class="footnote-backref" href="#fnref:w3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Stewart, Redlin and Watson, <em>Precalculus</em> 7th ed., §6.6, Exercise 13, p. 521 (pdf 548). The answers are at the back of the book, p. A45 (pdf 1026). Method: <a href="index.html#2-the-method">lesson §2</a> and <a href="index.html#example-1-two-parts-one-camera-sas">Example 1</a>.&#160;<a class="footnote-backref" href="#fnref:p1" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>Stewart, §6.6, Exercise 15, p. 521 (pdf 548). Answer p. A45 (pdf 1026). Method: <a href="index.html#example-2-the-elbow-angle-from-three-lengths-sss">lesson Example 2</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>Retests your Diagnostic 1, item B9 (the third side from two sides and the angle between them). Keep every digit of the third side and of the first angle. Method: <a href="index.html#example-3-an-open-elbow-sas-obtuse">lesson Example 3</a> and <a href="index.html#4-order-matters-in-the-2ab-cos-c-term">§4</a>.&#160;<a class="footnote-backref" href="#fnref:p3" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>Retests your Diagnostic 1, item B10 (an angle from three sides), and four answers in a French list (your Assignment 4, item W1). Method: <a href="index.html#example-2-the-elbow-angle-from-three-lengths-sss">lesson Example 2</a>.&#160;<a class="footnote-backref" href="#fnref:p4" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Retests your Assignment 4, item 2: an obtuse given angle. Review: <a href="index.html#one-triangle-or-two">lesson §5, one triangle or two</a>.&#160;<a class="footnote-backref" href="#fnref:p5" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p6">
+<p>Method: <a href="index.html#2-the-method">lesson §2, which law first?</a>&#160;<a class="footnote-backref" href="#fnref:p6" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></article><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>
