@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4–20 mA scaling: from the current to the measured value, and back · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="index.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="index.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../algebra/index.html">Numbers and algebra</a> › 4–20 mA scaling: from the current to the measured value, and back</nav>
+<p class="kind">Lesson</p><h1>4–20 mA scaling: from the current to the measured value, and back</h1><p class="meta">Assignment 6 · Mon 14 Dec 2026 · Skills AL5, N3, N1, N2, T8</p><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav><article><h2 id="1-the-formulas">1. The formulas</h2>
+<p>A transmitter sends 4 mA at the bottom of its range and 20 mA at the top, on a straight line.<sup id="fnref:kup-line"><a class="footnote-ref" href="#fn:kup-line">1</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 240" role="img" aria-label="A graph of the measured value PV against the current I. The line goes from PVmin at 4 mA to PVmax at 20 mA. The run is 16 mA, the rise is PVmax minus PVmin, and the slope is m. A point on the line is labelled (I, PV)">
+<path class="l" d="M70 200 L360 200 M70 200 L70 30"/>
+<path class="u" d="M70 170 L350 170 M70 50 L350 50 M126 200 L126 170 M350 200 L350 50"/>
+<path class="k" d="M126 170 L350 50"/>
+<circle class="hl" cx="126" cy="170" r="4"/>
+<circle class="hl" cx="350" cy="50" r="4"/>
+<circle class="ha" cx="238" cy="110" r="4"/>
+<text class="s" x="70" y="216" text-anchor="middle">0</text>
+<text class="a" x="126" y="216" text-anchor="middle">4</text>
+<text class="a" x="350" y="216" text-anchor="middle">20</text>
+<text class="s" x="215" y="234" text-anchor="middle">I (mA)</text>
+<text class="s" x="70" y="22" text-anchor="middle">PV</text>
+<text class="a" x="64" y="174" text-anchor="end">PVmin</text>
+<text class="a" x="64" y="54" text-anchor="end">PVmax</text>
+<text class="a" x="228" y="100" text-anchor="end">(I, PV)</text>
+<text class="a" x="290" y="64" text-anchor="end">m</text>
+<text class="s" x="238" y="188" text-anchor="middle">16 mA</text>
+<text class="s" x="344" y="124" text-anchor="end">PVmax − PVmin</text>
+</svg>
+<figcaption>The line through <span class="math">(4, PV_{\min})</span> and <span class="nobr"><span class="math">(20, PV_{\max})</span>.</span> Its slope <span class="math">m</span> is the rise over the run.</figcaption>
+</figure>
+
+<ul>
+<li><span class="nobr"><span class="math">I</span>:</span> the loop current (mA), from 4 to 20.</li>
+<li><span class="nobr"><span class="math">PV</span>:</span> the measured value, the <strong>process variable</strong> (<em>variable de procédé</em>), in its own unit (kPa, °C, m).</li>
+<li><span class="nobr"><span class="math">PV_{\min}</span>,</span> <span class="nobr"><span class="math">PV_{\max}</span>:</span> the ends of the <strong>range</strong> (<em>plage de mesure</em>), sent as 4 mA and as 20 mA. <span class="math">PV_{\max} - PV_{\min}</span> is the <strong>span</strong> (<em>étendue</em>).</li>
+<li><span class="nobr"><span class="math">m</span>:</span> the slope, in units per mA (kPa/mA).</li>
+</ul>
+<p>The slope, then the value from the current:<sup id="fnref2:kup-line"><a class="footnote-ref" href="#fn:kup-line">1</a></sup><sup id="fnref:slope"><a class="footnote-ref" href="#fn:slope">2</a></sup></p>
+<p><span class="math display">m = \frac{PV_{\max} - PV_{\min}}{20 - 4}</span></p>
+<p><span class="math display">PV = PV_{\min} + m\,(I - 4)</span></p>
+<p>The current from the value:<sup id="fnref:pointslope"><a class="footnote-ref" href="#fn:pointslope">3</a></sup></p>
+<p><span class="math display">I = 4 + \frac{PV - PV_{\min}}{m}</span></p>
+<p>In the form <span class="nobr"><span class="math">PV = mI + b</span>,</span> the intercept is <span class="nobr"><span class="math">b = PV_{\min} - 4m</span>,</span> not <span class="nobr"><span class="math">PV_{\min}</span>.</span> Keep all its digits.<sup id="fnref:notlrv"><a class="footnote-ref" href="#fn:notlrv">4</a></sup></p>
+<details class="derive">
+<summary><span class="show">Show the derivation</span><span class="hide">Hide the derivation</span></summary>
+<div class="derivation">
+<p>A line has one slope, so the slope from <span class="math">(4, PV_{\min})</span> to any point <span class="math">(I, PV)</span> is <span class="math">m</span> too.<sup id="fnref2:slope"><a class="footnote-ref" href="#fn:slope">2</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 240" role="img" aria-label="The same line. From the point at 4 mA and PVmin to the point (I, PV), the run is I minus 4 and the rise is PV minus PVmin">
+<path class="l" d="M70 200 L360 200 M70 200 L70 30"/>
+<path class="u" d="M70 170 L126 170 M126 200 L126 170"/>
+<path class="d" d="M126 170 L350 50"/>
+<path class="k" d="M126 170 L238 170 L238 110"/>
+<circle class="hl" cx="126" cy="170" r="4"/>
+<circle class="ha" cx="238" cy="110" r="4"/>
+<text class="s" x="70" y="216" text-anchor="middle">0</text>
+<text class="a" x="126" y="216" text-anchor="middle">4</text>
+<text class="s" x="215" y="234" text-anchor="middle">I (mA)</text>
+<text class="s" x="70" y="22" text-anchor="middle">PV</text>
+<text class="a" x="64" y="174" text-anchor="end">PVmin</text>
+<text class="a" x="228" y="100" text-anchor="end">(I, PV)</text>
+<text class="a" x="182" y="188" text-anchor="middle">I − 4</text>
+<text class="a" x="244" y="148" text-anchor="start">PV − PVmin</text>
+</svg>
+<figcaption>Run <span class="nobr"><span class="math">I - 4</span>,</span> rise <span class="nobr"><span class="math">PV - PV_{\min}</span>.</span></figcaption>
+</figure>
+<p>Rise over run, then solve for <span class="nobr"><span class="math">PV</span>,</span> then for <span class="nobr"><span class="math">I</span>:</span><sup id="fnref2:pointslope"><a class="footnote-ref" href="#fn:pointslope">3</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\frac{PV - PV_{\min}}{I - 4} &amp;= m \\[4pt]
+PV &amp;= PV_{\min} + m\,(I - 4) \\[4pt]
+&amp;= mI + (PV_{\min} - 4m) \\[4pt]
+I &amp;= 4 + \frac{PV - PV_{\min}}{m}
+\end{aligned}</span></p>
+</div>
+</details>
+<h2 id="2-check-points">2. Check points</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Current (mA)</th>
+<th>4</th>
+<th>8</th>
+<th>12</th>
+<th>16</th>
+<th>20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Of the range (%)</td>
+<td>0</td>
+<td>25</td>
+<td>50</td>
+<td>75</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p>A current below 4 mA is not a value: at 3.6 mA or less, the transmitter has failed, and a cut wire gives no current at all.<sup id="fnref:table"><a class="footnote-ref" href="#fn:table">5</a></sup><sup id="fnref:namur"><a class="footnote-ref" href="#fn:namur">6</a></sup><sup id="fnref:live"><a class="footnote-ref" href="#fn:live">7</a></sup></p>
+<h2 id="3-three-worked-examples">3. Three worked examples</h2>
+<h3 id="example-1-air-pressure-in-a-robot-cell">Example 1: air pressure in a robot cell</h3>
+<p>A pressure transmitter ranged 0 to 1000 kPa sends 12.8 mA. Find the pressure, and <span class="math">P</span> as a function of <span class="nobr"><span class="math">I</span>.</span></p>
+<figure class="fig">
+<svg viewBox="0 0 380 240" role="img" aria-label="A graph of the pressure P against the current I. The line goes from 0 kPa at 4 mA to 1000 kPa at 20 mA. At I = 12.8 mA, the pressure P is asked">
+<path class="l" d="M70 200 L360 200 M70 200 L70 30"/>
+<path class="u" d="M70 170 L126 170 M70 50 L350 50 M126 200 L126 170 M350 200 L350 50 M249.2 200 L249.2 104"/>
+<path class="d" d="M126 170 L350 50"/>
+<path class="k" d="M70 104 L249.2 104"/>
+<circle class="hl" cx="126" cy="170" r="4"/>
+<circle class="hl" cx="350" cy="50" r="4"/>
+<circle class="ha" cx="249.2" cy="104" r="4"/>
+<text class="s" x="70" y="216" text-anchor="middle">0</text>
+<text class="s" x="126" y="216" text-anchor="middle">4</text>
+<text class="a" x="249.2" y="216" text-anchor="middle">I = 12.8</text>
+<text class="s" x="350" y="216" text-anchor="middle">20</text>
+<text class="s" x="215" y="234" text-anchor="middle">I (mA)</text>
+<text class="s" x="70" y="22" text-anchor="middle">P (kPa)</text>
+<text class="s" x="64" y="174" text-anchor="end">0</text>
+<text class="s" x="64" y="54" text-anchor="end">1000</text>
+<text class="a" x="64" y="108" text-anchor="end">P = ?</text>
+</svg>
+<figcaption>From the current to the pressure.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+m &amp;= \frac{1000 - 0}{16} = 62.5\,\text{kPa/mA} \\[4pt]
+P &amp;= 0 + 62.5\,(12.8 - 4) \\[4pt]
+&amp;= 62.5 \times 8.8 = \mathbf{550\,kPa} \\[4pt]
+P &amp;= 62.5I - 250
+\end{aligned}</span></p>
+<p>Check: <span class="nobr"><span class="math">(12.8 - 4)/16 = 0.55</span>,</span> and 55 % of 1000 kPa is 550 kPa ✓.<sup id="fnref:ex1"><a class="footnote-ref" href="#fn:ex1">8</a></sup><sup id="fnref:perunit"><a class="footnote-ref" href="#fn:perunit">9</a></sup></p>
+<h3 id="example-2-a-range-that-starts-below-zero">Example 2: a range that starts below zero</h3>
+<p>A temperature transmitter ranged −20 °C to 180 °C sends 9.6 mA. Find <span class="nobr"><span class="math">T</span>.</span></p>
+<figure class="fig">
+<svg viewBox="0 0 380 240" role="img" aria-label="A graph of the temperature T against the current I. The line goes from minus 20 degrees C at 4 mA to 180 degrees C at 20 mA. At I = 9.6 mA, the temperature T is asked">
+<path class="l" d="M70 200 L360 200 M70 200 L70 30"/>
+<path class="u" d="M70 170 L126 170 M70 50 L350 50 M126 200 L126 170 M350 200 L350 50 M204.4 200 L204.4 128"/>
+<path class="d" d="M126 170 L350 50"/>
+<path class="k" d="M70 128 L204.4 128"/>
+<circle class="hl" cx="126" cy="170" r="4"/>
+<circle class="hl" cx="350" cy="50" r="4"/>
+<circle class="ha" cx="204.4" cy="128" r="4"/>
+<text class="s" x="70" y="216" text-anchor="middle">0</text>
+<text class="s" x="126" y="216" text-anchor="middle">4</text>
+<text class="a" x="204.4" y="216" text-anchor="middle">I = 9.6</text>
+<text class="s" x="350" y="216" text-anchor="middle">20</text>
+<text class="s" x="215" y="234" text-anchor="middle">I (mA)</text>
+<text class="s" x="70" y="22" text-anchor="middle">T (°C)</text>
+<text class="s" x="64" y="174" text-anchor="end">−20</text>
+<text class="s" x="64" y="54" text-anchor="end">180</text>
+<text class="a" x="64" y="132" text-anchor="end">T = ?</text>
+</svg>
+<figcaption><span class="math">PV_{\min}</span> is negative, so the span is <span class="nobr"><span class="math">180 - (-20)</span>.</span></figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+m &amp;= \frac{180 - (-20)}{16} = 12.5\,\text{°C/mA} \\[4pt]
+T &amp;= -20 + 12.5\,(9.6 - 4) \\[4pt]
+&amp;= -20 + 70 = \mathbf{50\,°C} \\[4pt]
+T &amp;= 12.5I - 70
+\end{aligned}</span></p>
+<p><span class="nobr"><span class="math">b = -20 - 4 \times 12.5 = -70</span>,</span> not <span class="nobr"><span class="math">-20</span>.</span><sup id="fnref:ex2"><a class="footnote-ref" href="#fn:ex2">10</a></sup><sup id="fnref2:notlrv"><a class="footnote-ref" href="#fn:notlrv">4</a></sup></p>
+<h3 id="example-3-the-current-for-an-alarm">Example 3: the current for an alarm</h3>
+<p>A coolant flow transmitter on a welding torch is ranged 1 to 5 L/min. The PLC must alarm at 2.2 L/min. What current is that?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 240" role="img" aria-label="A graph of the flow Q against the current I. The line goes from 1 L/min at 4 mA to 5 L/min at 20 mA. At Q = 2.2 L/min, the current I is asked">
+<path class="l" d="M70 200 L360 200 M70 200 L70 30"/>
+<path class="u" d="M70 170 L126 170 M70 50 L350 50 M126 200 L126 170 M350 200 L350 50 M70 134 L193.2 134"/>
+<path class="d" d="M126 170 L350 50"/>
+<path class="k" d="M193.2 134 L193.2 200"/>
+<circle class="hl" cx="126" cy="170" r="4"/>
+<circle class="hl" cx="350" cy="50" r="4"/>
+<circle class="ha" cx="193.2" cy="134" r="4"/>
+<text class="s" x="70" y="216" text-anchor="middle">0</text>
+<text class="s" x="126" y="216" text-anchor="middle">4</text>
+<text class="a" x="193.2" y="216" text-anchor="middle">I = ?</text>
+<text class="s" x="350" y="216" text-anchor="middle">20</text>
+<text class="s" x="215" y="234" text-anchor="middle">I (mA)</text>
+<text class="s" x="70" y="22" text-anchor="middle">Q (L/min)</text>
+<text class="s" x="64" y="174" text-anchor="end">1</text>
+<text class="s" x="64" y="54" text-anchor="end">5</text>
+<text class="a" x="64" y="138" text-anchor="end">Q = 2.2</text>
+</svg>
+<figcaption>From the value back to the current.</figcaption>
+</figure>
+
+<ul>
+<li><span class="nobr"><span class="math">Q</span>:</span> the flow rate (L/min).</li>
+</ul>
+<p><span class="math display">\begin{aligned}
+m &amp;= \frac{5 - 1}{16} = 0.25\,(\text{L/min})/\text{mA} \\[4pt]
+I &amp;= 4 + \frac{2.2 - 1}{0.25} \\[4pt]
+&amp;= 4 + 4.8 = \mathbf{8.8\,mA}
+\end{aligned}</span></p>
+<p>Check: 8.8 mA is between 4 and 20 mA ✓.<sup id="fnref:ex3"><a class="footnote-ref" href="#fn:ex3">11</a></sup></p>
+<h2 id="4-review-from-assignment-5">4. Review from Assignment 5</h2>
+<h3 id="w1-scientific-notation-again">W1: scientific notation, again</h3>
+<figure class="fig photo"><img src="a5-w1.jpg" alt="Handwritten W1, with 68 × 10⁻⁶ under scientifique circled in red" loading="lazy"></figure>
+
+<p>That's the engineering form. Scientific has one digit before the point: <span class="nobr"><span class="math">0.000\,068\,\text{A} = \mathbf{6.8 \times 10^{-5}\,A}</span>.</span> Write the unit too.<sup id="fnref:a5-w1"><a class="footnote-ref" href="#fn:a5-w1">12</a></sup><sup id="fnref:floyd-sci"><a class="footnote-ref" href="#fn:floyd-sci">13</a></sup></p>
+<h3 id="w3-b-multiply-before-you-subtract">W3 b): multiply before you subtract</h3>
+<figure class="fig photo"><img src="a5-w3.jpg" alt="Handwritten W3, with the answer 9/32 to part b circled in red" loading="lazy"></figure>
+
+<p>The product first, then the difference:<sup id="fnref:a5-w3"><a class="footnote-ref" href="#fn:a5-w3">14</a></sup><sup id="fnref:order"><a class="footnote-ref" href="#fn:order">15</a></sup></p>
+<p><span class="math display">\frac{7}{8} - \frac{1}{2} \times \frac{3}{4} = \frac{7}{8} - \frac{3}{8} = \frac{4}{8} = \mathbf{\frac{1}{2}}</span></p>
+<h3 id="item-1-the-last-angle-by-subtraction">Item 1: the last angle by subtraction</h3>
+<figure class="fig photo"><img src="a5-1.jpg" alt="Handwritten item 1, with B = 79.4° circled in red" loading="lazy"></figure>
+
+<p><span class="math display">\begin{aligned}
+c &amp;= 3.2491 \\[4pt]
+\sin A &amp;= \frac{3.0 \sin 53^\circ}{3.2491} = 0.73741 \\[4pt]
+A &amp;= \mathbf{47.51^\circ} \\[4pt]
+B &amp;= 180^\circ - 53^\circ - 47.5116^\circ \\[4pt]
+&amp;= \mathbf{79.49^\circ}
+\end{aligned}</span></p>
+<p><span class="math">\sin^{-1}</span> never gives an obtuse angle, and near <span class="math">90^\circ</span> a rounded <span class="math">c</span> moves it: <span class="math">3.25</span> gave <span class="nobr"><span class="math">79.40^\circ</span>.</span><sup id="fnref:a5-1"><a class="footnote-ref" href="#fn:a5-1">16</a></sup><sup id="fnref:wash-err"><a class="footnote-ref" href="#fn:wash-err">17</a></sup><sup id="fnref:final"><a class="footnote-ref" href="#fn:final">18</a></sup></p>
+<h3 id="items-3-and-4-name-each-angle-then-check-the-sum">Items 3 and 4: name each angle, then check the sum</h3>
+<figure class="fig photo"><img src="a5-4.jpg" alt="Handwritten item 4, with A = 48.19° and B = 35.43° circled in red: the angles are not named and the sum is not written" loading="lazy"></figure>
+
+<p>Item 4: elbow <span class="nobr"><span class="math">\mathbf{96.38^\circ}</span>,</span> shoulder <span class="nobr"><span class="math">\mathbf{35.43^\circ}</span>,</span> tool <span class="nobr"><span class="math">\mathbf{48.19^\circ}</span>;</span> <span class="math">96.38^\circ + 35.43^\circ + 48.19^\circ = 180.00^\circ</span> ✓. Item 3: shoulder <span class="nobr"><span class="math">\mathbf{20.04^\circ}</span>,</span> tool <span class="nobr"><span class="math">\mathbf{27.96^\circ}</span>.</span><sup id="fnref:a5-34"><a class="footnote-ref" href="#fn:a5-34">19</a></sup></p>
+<h3 id="power-of-a-power-diagnostic-a2b">Power of a power (Diagnostic A2b)</h3>
+<p>Multiply the exponents:<sup id="fnref:diag-a2b"><a class="footnote-ref" href="#fn:diag-a2b">20</a></sup><sup id="fnref:exp"><a class="footnote-ref" href="#fn:exp">21</a></sup></p>
+<p><span class="math display">(2a^2b)^3 = 2^3 a^{2 \times 3} b^3 = \mathbf{8a^6b^3}</span></p>
+<h2 id="words-in-french">Words in French</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Français</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>transmitter, 4–20 mA current loop</td>
+<td>transmetteur, boucle de courant 4-20 mA</td>
+</tr>
+<tr>
+<td>measured value, process variable</td>
+<td>valeur mesurée, variable de procédé</td>
+</tr>
+<tr>
+<td>range, span</td>
+<td>plage de mesure, étendue</td>
+</tr>
+<tr>
+<td>slope, intercept</td>
+<td>pente, ordonnée à l'origine</td>
+</tr>
+<tr>
+<td>linear interpolation</td>
+<td>interpolation linéaire</td>
+</tr>
+<tr>
+<td>fault, cut wire</td>
+<td>défaut, fil coupé</td>
+</tr>
+<tr>
+<td>order of operations</td>
+<td>priorité des opérations</td>
+</tr>
+<tr>
+<td>power of a power</td>
+<td>puissance d'une puissance</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:kup-line">
+<p>Kuphaldt, <em>Lessons in Industrial Instrumentation</em> 2.32, §13.2, pp. 867–868 (pdf 894–895): a 4 to 20 mA signal stands for 0 to 100 % on a linear scale, so it follows <span class="nobr"><span class="math">y = mx + b</span>;</span> the slope is rise over run, <span class="nobr"><span class="math">(20 - 4)/(100 - 0) = 16/100</span>,</span> and <span class="math">b = 4</span> from the point (0 %, 4 mA). p. 869 (pdf 896): 34.7 % is 9.552 mA.&#160;<a class="footnote-backref" href="#fnref:kup-line" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:kup-line" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:slope">
+<p>Stewart, Redlin and Watson, <em>Precalculus</em> 7e, §1.10, p. 107 (pdf 134): the slope of the line through <span class="math">(x_1, y_1)</span> and <span class="math">(x_2, y_2)</span> is <span class="nobr"><span class="math">m = \text{rise}/\text{run} = (y_2 - y_1)/(x_2 - x_1)</span>,</span> and it doesn't depend on which two points are chosen (similar triangles, Figure 3).&#160;<a class="footnote-backref" href="#fnref:slope" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:slope" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pointslope">
+<p>Stewart §1.10, p. 108 (pdf 135): the point-slope form <span class="nobr"><span class="math">y - y_1 = m(x - x_1)</span>,</span> from setting the slope between <span class="math">(x_1, y_1)</span> and any point <span class="math">(x, y)</span> equal to <span class="nobr"><span class="math">m</span>;</span> p. 109 (pdf 136), Example 3: the line through two given points, slope first, then the point-slope form.&#160;<a class="footnote-backref" href="#fnref:pointslope" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:pointslope" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:notlrv">
+<p>Kuphaldt §13.2.3, p. 874 (pdf 901), note 4: a common misconception is that <span class="math">b</span> always equals the lower range value; that's true only for a range that starts at zero. In that example, 50 to 140 °F, <span class="nobr"><span class="math">b = -4.89</span>.</span>&#160;<a class="footnote-backref" href="#fnref:notlrv" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:notlrv" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:table">
+<p>Kuphaldt §13.2, p. 867 (pdf 894): the graph of current against signal, with 4, 8, 12, 16 and 20 mA at 0, 25, 50, 75 and 100 %.&#160;<a class="footnote-backref" href="#fnref:table" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:namur">
+<p>Kuphaldt §13.7.7, p. 915 (pdf 942), <em>NAMUR signal levels</em>: a wire break shows as no current at all; an output of 3.6 mA or less means the sensing transducer failed low, 3.8 to 4.0 mA is under-range, 20.5 to 21.0 mA is over-range, and 21.0 mA or more means it failed high.&#160;<a class="footnote-backref" href="#fnref:namur" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:live">
+<p>Kuphaldt §13.1, p. 864 (pdf 891): 4–20 mA is a "live zero" standard, because its range begins at a value other than zero; that tells a real 0 % signal apart from a failed one, such as a severed cable.&#160;<a class="footnote-backref" href="#fnref:live" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex1">
+<p>Kuphaldt §13.2.6, pp. 880–881 (pdf 907–908): a PLC scales its analog card's counts, 3277 at 4 mA and 16384 at 20 mA, to 0–700 GPM; the slope is <span class="nobr"><span class="math">700/13107</span>,</span> and <span class="math">b = -175</span> comes from the point (3277 counts, 0 GPM): <span class="nobr"><span class="math">y = (700/13107)x - 175</span>.</span>&#160;<a class="footnote-backref" href="#fnref:ex1" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:perunit">
+<p>Kuphaldt §13.2.2, p. 871 (pdf 898): a flow of 204 GPM on a 0–350 GPM range is <span class="math">204/350 = 0.583</span> per unit, 58.3 % of the range.&#160;<a class="footnote-backref" href="#fnref:perunit" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex2">
+<p>Kuphaldt §13.2.4, pp. 876–877 (pdf 903–904): a pH transmitter ranged 4 to 10 pH, with the current on the horizontal axis and the pH on the vertical one; the slope is <span class="math">6/16</span> and <span class="math">b = 2.5</span> (not 4), because the range doesn't start at zero.&#160;<a class="footnote-backref" href="#fnref:ex2" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex3">
+<p>Kuphaldt §13.2.3, pp. 873–875 (pdf 900–902): a temperature transmitter ranged 50 to 140 °F; the current for a given temperature, by the line's equation or by subtracting the live zero and dividing by the span, <span class="nobr"><span class="math">(79 - 50)/(140 - 50) = 0.3222</span>,</span> then <span class="nobr"><span class="math">16 \times 32.22/100 + 4</span>.</span>&#160;<a class="footnote-backref" href="#fnref:ex3" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a5-w1">
+<p>Your Assignment 5, item W1.&#160;<a class="footnote-backref" href="#fnref:a5-w1" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:floyd-sci">
+<p>Floyd and Buchla, <em>Electronics Fundamentals</em> 8e, p. 2 (pdf 7): in scientific notation a quantity is a number between 1 and 10 (one digit to the left of the decimal point) times a power of ten; <span class="nobr"><span class="math">0.00022 = 2.2 \times 10^{-4}</span>.</span> p. 5 (pdf 10): in engineering notation the power of ten is a multiple of three, with one to three digits to the left of the decimal point; <span class="math">0.045</span> is <span class="math">45 \times 10^{-3}</span> in engineering notation and <span class="math">4.5 \times 10^{-2}</span> in scientific.&#160;<a class="footnote-backref" href="#fnref:floyd-sci" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a5-w3">
+<p>Your Assignment 5, item W3 b).&#160;<a class="footnote-backref" href="#fnref:a5-w3" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:order">
+<p>Washington, <em>Basic Technical Mathematics</em> SI 11e, §1.2, <em>Order of Operations</em> and Example 5 (in the EPUB after the p. 12 marker, locations 62–63): multiplication and division before addition and subtraction; <span class="math">16 - 2 \times 3</span> is <span class="nobr"><span class="math">16 - 6 = 10</span>,</span> because multiplication takes priority over subtraction.&#160;<a class="footnote-backref" href="#fnref:order" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a5-1">
+<p>Your Assignment 5, item 1.&#160;<a class="footnote-backref" href="#fnref:a5-1" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:wash-err">
+<p>Washington §9.6, p. 302, <em>Common Error</em>: after finding <span class="nobr"><span class="math">c</span>,</span> solving for the larger angle <span class="math">B</span> by the law of sines gave <span class="nobr"><span class="math">75.6^\circ</span>,</span> its reference angle, not the obtuse <span class="nobr"><span class="math">B = 104.4^\circ</span>.</span> Only the largest angle can be over <span class="nobr"><span class="math">90^\circ</span>,</span> so find the smaller unknown angle first (across from the shorter known side) and the larger one by subtraction.&#160;<a class="footnote-backref" href="#fnref:wash-err" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:final">
+<p>Washington §1.3, p. 20, Learning Tip: with a calculator, round off the final result, not the intermediate steps.&#160;<a class="footnote-backref" href="#fnref:final" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a5-34">
+<p>Your Assignment 5, items 3 and 4.&#160;<a class="footnote-backref" href="#fnref:a5-34" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:diag-a2b">
+<p>Your Diagnostic 1, item A2b.&#160;<a class="footnote-backref" href="#fnref:diag-a2b" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:exp">
+<p>Stewart §1.2, p. 14 (pdf 41), <em>Laws of Exponents</em>: Law 3, <span class="nobr"><span class="math">(a^m)^n = a^{mn}</span>,</span> "to raise a power to a new power, multiply the exponents"; Law 4, <span class="nobr"><span class="math">(ab)^n = a^nb^n</span>.</span> p. 15 (pdf 42), Example 3: <span class="math">(b^4)^5 = b^{20}</span> and <span class="nobr"><span class="math">(3x)^3 = 27x^3</span>.</span>&#160;<a class="footnote-backref" href="#fnref:exp" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Books:</strong> Floyd and Buchla, <em>Electronics Fundamentals: Circuits, Devices and Applications</em>, 8th ed. · Kuphaldt, <em>Lessons in Industrial Instrumentation</em>, version 2.32 · Stewart, Redlin and Watson, <em>Precalculus: Mathematics for Calculus</em>, 7th ed. · Washington, Evans, Fabbroni Martin and Boue, <em>Basic Technical Mathematics with Calculus</em>, SI version, 11th ed. (an EPUB, cited by its printed page numbers where it has them, otherwise by its location). "pdf N" is the page number in the PDF file.</p></article><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>

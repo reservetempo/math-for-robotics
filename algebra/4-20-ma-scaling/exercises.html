@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 6 exercises · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="exercises.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="exercises.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../algebra/index.html">Numbers and algebra</a> › 4–20 mA scaling: from the current to the measured value, and back</nav>
+<p class="kind">Exercises</p><h1>Assignment 6 exercises</h1><p class="meta">Assignment 6 · Mon 14 Dec 2026 · Skills AL5, N3, N1, N2, T4, T8</p><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav><article><h2 id="warm-up">Warm-up</h2>
+<p><strong>W1.</strong> Écrivez en notation scientifique : &nbsp; <span class="nobr">a) <span class="math">0{,}000\,052\,\text{A}</span></span> &nbsp; <span class="nobr">b) <span class="math">27\,000\,\Omega</span></span><sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Without a calculator: &nbsp; <span class="nobr">a) <span class="math">\dfrac{5}{6} - \dfrac{1}{3} \times \dfrac{3}{4}</span></span> &nbsp; <span class="nobr">b) <span class="math">(3a^2)^3</span></span><sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<p><strong>W3.</strong> A 450 mm arm turns through 1.8 rad. How far does its tip travel? What is 1.8 rad in degrees?<sup id="fnref:w3"><a class="footnote-ref" href="#fn:w3">3</a></sup></p>
+<h2 id="exercises">Exercises</h2>
+<p><strong>1.</strong> A controller sends 8.55 mA to a control valve that is shut at 4 mA and wide open at 20 mA. How far open is the valve, in %?<sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">4</a></sup></p>
+<p><strong>2.</strong> A pressure transmitter outputs 4 mA at 0 kPa and 20 mA at 450 kPa. &nbsp; <span class="nobr">a) How many kPa per mA?</span> &nbsp; <span class="nobr">b) Write</span> <span class="math">P</span> as a function of <span class="nobr"><span class="math">I</span>,</span> in the form <span class="nobr"><span class="math">P = mI + b</span>.</span> &nbsp; <span class="nobr">c) What</span> pressure does 15.2 mA mean? &nbsp; <span class="nobr">d) What</span> current should you read at 99 kPa?<sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">5</a></sup></p>
+<p><strong>3.</strong> Un transmetteur de température est étalonné de −40 °C à 110 °C, avec une sortie de 4 à 20 mA. &nbsp; <span class="nobr">a) Calculez</span> la pente, en °C/mA. &nbsp; <span class="nobr">b) Écrivez</span> <span class="math">T</span> en fonction de <span class="nobr"><span class="math">I</span>,</span> sous la forme <span class="nobr"><span class="math">T = mI + b</span>.</span> &nbsp; <span class="nobr">c) Quelle</span> température correspond à 6,4 mA ? &nbsp; <span class="nobr">d) Quel</span> courant lirez-vous à 35 °C ?<sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">6</a></sup></p>
+<p><strong>4.</strong> A level transmitter on a hydraulic tank is ranged 0 to 3.2 m. The PLC reads 2.6 mA. &nbsp; <span class="nobr">a) What</span> level does the formula give? &nbsp; <span class="nobr">b) What</span> does this reading tell you?<sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">7</a></sup></p>
+<p><strong>5.</strong> Solve the triangle: &nbsp; <span class="nobr"><span class="nobr"><span class="math">a = 4.0</span>,</span></span> <span class="nobr"><span class="nobr"><span class="math">b = 9.0</span>,</span></span> <span class="nobr"><span class="nobr"><span class="math">C = 40^\circ</span>.</span></span><sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">8</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Retests your Assignment 5, item W1, and Assignment 4, item W3. Review: <a href="index.html#w1-scientific-notation-again">lesson §4, W1</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>a) retests your Assignment 5, item W3 b), and Diagnostic 1, item A1c; b) your Diagnostic 1, item A2b. Review: <a href="index.html#w3-b-multiply-before-you-subtract">lesson §4, W3 b)</a> and <a href="index.html#power-of-a-power-diagnostic-a2b">power of a power</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w3">
+<p>Retests your Diagnostic 1, items B4b and B5a. Review: <a href="../../trigonometry/radians/index.html#how-far-the-arc-length">Assignment 2, the arc length</a> and <a href="../../trigonometry/radians/index.html#4-one-radian-is-not-a-full-turn">one radian is not a full turn</a>.&#160;<a class="footnote-backref" href="#fnref:w3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Kuphaldt, <em>Lessons in Industrial Instrumentation</em> 2.32, §13.2.1, p. 870 (pdf 897). The solution and the answer are on the same page: cover them. Method: <a href="index.html#1-the-formulas">lesson §1</a>.&#160;<a class="footnote-backref" href="#fnref:p1" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>Retests your Diagnostic 1, items A8b (keep every digit of <span class="nobr"><span class="math">b</span>)</span> and A8d (the current must come out between 4 and 20 mA). Method: <a href="index.html#example-1-air-pressure-in-a-robot-cell">lesson Example 1</a> and <a href="index.html#example-3-the-current-for-an-alarm">Example 3</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>Four answers, one per letter of the French list (your Assignment 5, item 4). Method: <a href="index.html#example-2-a-range-that-starts-below-zero">lesson Example 2</a>.&#160;<a class="footnote-backref" href="#fnref:p3" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>Retests your Diagnostic 1, item A8d: a current below 4 mA. Review: <a href="index.html#2-check-points">lesson §2</a>.&#160;<a class="footnote-backref" href="#fnref:p4" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Retests your Assignment 5, item 1: the last angle by subtraction. Review: <a href="index.html#item-1-the-last-angle-by-subtraction">lesson §4, item 1</a> and <a href="../../trigonometry/law-of-cosines/index.html#2-which-law-first">Assignment 5 §2, which law first</a>.&#160;<a class="footnote-backref" href="#fnref:p5" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></article><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>
