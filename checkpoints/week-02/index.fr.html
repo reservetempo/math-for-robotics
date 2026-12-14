@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point de contrôle de la semaine 2 : révision, puis 8 problèmes · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="index.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../checkpoints/index.html">Points de contrôle</a> › Point de contrôle de la semaine 2 : révision, puis 8 problèmes</nav>
+<p class="kind">Leçon</p><h1>Point de contrôle de la semaine 2 : révision, puis 8 problèmes</h1><p class="meta">Devoir 7 · mar. 15 déc. 2026 · Compétences AL5, N2, N3</p><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="checkpoint.fr.html">Point de contrôle</a></nav><article><h2 id="1-les-formules">1. Les formules</h2>
+<p>Un signal 4-20 mA vaut 0 % à 4 mA et 100 % à 20 mA : on compte donc à partir de 4 mA, et non de 0.<sup id="fnref:kup-line"><a class="footnote-ref" href="#fn:kup-line">1</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 168" role="img" aria-label="Une droite graduée du courant, de 0 à 20 mA. La partie de 0 à 4 mA est en pointillé. 4 mA vaut 0 pour cent, 20 mA vaut 100 pour cent, et le courant I vaut x pour cent. La longueur de 4 à I est I moins 4, et la longueur de 4 à 20 est 16 mA">
+<path class="u" d="M30 90 L94 90"/>
+<path class="d" d="M94 90 L350 90"/>
+<path class="k" d="M94 90 L238 90"/>
+<path class="l" d="M30 84 L30 96 M94 82 L94 98 M350 82 L350 98"/>
+<path class="l" d="M94 46 L238 46 M94 40 L94 52 M238 40 L238 52"/>
+<path class="l" d="M94 134 L350 134 M94 128 L94 140 M350 128 L350 140"/>
+<circle class="ha" cx="238" cy="90" r="4.5"/>
+<text class="s" x="30" y="74" text-anchor="middle">0 mA</text>
+<text class="a" x="94" y="74" text-anchor="middle">4 mA</text>
+<text class="a" x="238" y="74" text-anchor="middle">I</text>
+<text class="a" x="350" y="74" text-anchor="middle">20 mA</text>
+<text class="a" x="94" y="116" text-anchor="middle">0 %</text>
+<text class="a" x="238" y="116" text-anchor="middle">x</text>
+<text class="a" x="350" y="116" text-anchor="middle">100 %</text>
+<text class="a" x="166" y="36" text-anchor="middle">I − 4</text>
+<text class="s" x="222" y="156" text-anchor="middle">20 − 4 = 16 mA</text>
+</svg>
+<figcaption><span class="math">x</span> est la longueur <span class="math">I - 4</span> en proportion de l'étendue de <span class="nobr"><span class="math">16\,\text{mA}</span>.</span></figcaption>
+</figure>
+
+<ul>
+<li><span class="math">I</span> : le courant de la boucle (mA), de 4 à 20.</li>
+<li><span class="math">x</span> : le <strong>pourcentage de la plage</strong> (<em>percent of the range</em>) (%) : l'ouverture d'une vanne, la vitesse d'un variateur, le niveau d'un réservoir.</li>
+</ul>
+<p>Le pourcentage à partir du courant, puis le courant à partir du pourcentage :<sup id="fnref:kup-valve"><a class="footnote-ref" href="#fn:kup-valve">2</a></sup><sup id="fnref:kup-pu"><a class="footnote-ref" href="#fn:kup-pu">3</a></sup></p>
+<p><span class="math display">x = \frac{I - 4}{16} \times 100</span></p>
+<p><span class="math display">I = 4 + 16 \times \frac{x}{100}</span></p>
+<details class="derive">
+<summary><span class="show">Voir la démonstration</span><span class="hide">Masquer la démonstration</span></summary>
+<div class="derivation">
+<p>C'est la droite du devoir 6, avec 0 % et 100 % comme bornes de la plage.<sup id="fnref2:kup-line"><a class="footnote-ref" href="#fn:kup-line">1</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 240" role="img" aria-label="Un graphique du pourcentage x en fonction du courant I. La droite va de 0 pour cent à 4 mA jusqu'à 100 pour cent à 20 mA. Du point à 4 mA jusqu'au point (I ; x), la course est I moins 4 et la montée est x">
+<path class="l" d="M70 170 L360 170 M70 170 L70 30"/>
+<path class="u" d="M70 50 L350 50 M350 170 L350 50"/>
+<path class="d" d="M126 170 L350 50"/>
+<path class="k" d="M126 170 L238 170 L238 110"/>
+<circle class="hl" cx="126" cy="170" r="4"/>
+<circle class="hl" cx="350" cy="50" r="4"/>
+<circle class="ha" cx="238" cy="110" r="4"/>
+<text class="s" x="70" y="188" text-anchor="middle">0</text>
+<text class="a" x="126" y="188" text-anchor="middle">4</text>
+<text class="a" x="350" y="188" text-anchor="middle">20</text>
+<text class="s" x="215" y="222" text-anchor="middle">I (mA)</text>
+<text class="s" x="70" y="22" text-anchor="middle">x (%)</text>
+<text class="s" x="62" y="174" text-anchor="end">0</text>
+<text class="s" x="62" y="54" text-anchor="end">100</text>
+<text class="a" x="182" y="188" text-anchor="middle">I − 4</text>
+<text class="a" x="246" y="146" text-anchor="start">x</text>
+<text class="a" x="228" y="100" text-anchor="end">(I ; x)</text>
+</svg>
+<figcaption>Course <span class="nobr"><span class="math">I - 4</span>,</span> montée <span class="nobr"><span class="math">x</span>.</span></figcaption>
+</figure>
+<p>La pente est la même pour les deux triangles ; on isole <span class="nobr"><span class="math">x</span>,</span> puis <span class="math">I</span> :<sup id="fnref4:kup-valve"><a class="footnote-ref" href="#fn:kup-valve">2</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\frac{x - 0}{I - 4} &amp;= \frac{100 - 0}{20 - 4} = \frac{100}{16} \\[4pt]
+x &amp;= \frac{I - 4}{16} \times 100 \\[4pt]
+I - 4 &amp;= 16 \times \frac{x}{100} \\[4pt]
+I &amp;= 4 + 16 \times \frac{x}{100}
+\end{aligned}</span></p>
+</div>
+</details>
+<h2 id="2-deux-exemples-resolus">2. Deux exemples résolus</h2>
+<h3 id="exemple-1-de-combien-la-vanne-est-elle-ouverte">Exemple 1 : de combien la vanne est-elle ouverte ?</h3>
+<p>La vanne proportionnelle d'une pince est fermée à 4 mA et grande ouverte à 20 mA. Elle reçoit 16,8 mA.</p>
+<figure class="fig">
+<svg viewBox="0 0 380 130" role="img" aria-label="La droite graduée du courant. De 4 mA, qui vaut 0 pour cent, à I = 16,8 mA, il y a 12,8 mA. 20 mA vaut 100 pour cent. On cherche l'ouverture x à 16,8 mA">
+<path class="u" d="M30 90 L94 90"/>
+<path class="d" d="M94 90 L350 90"/>
+<path class="k" d="M94 90 L298.8 90"/>
+<path class="l" d="M30 84 L30 96 M94 82 L94 98 M350 82 L350 98"/>
+<path class="l" d="M94 46 L298.8 46 M94 40 L94 52 M298.8 40 L298.8 52"/>
+<circle class="ha" cx="298.8" cy="90" r="4.5"/>
+<text class="s" x="30" y="74" text-anchor="middle">0</text>
+<text class="s" x="94" y="74" text-anchor="middle">4</text>
+<text class="a" x="284" y="74" text-anchor="middle">I = 16,8</text>
+<text class="s" x="350" y="74" text-anchor="middle">20</text>
+<text class="s" x="94" y="116" text-anchor="middle">0 %</text>
+<text class="a" x="284" y="116" text-anchor="middle">x = ?</text>
+<text class="s" x="350" y="116" text-anchor="middle">100 %</text>
+<text class="a" x="196" y="36" text-anchor="middle">16,8 − 4 = 12,8 mA</text>
+</svg>
+<figcaption>Du courant au pourcentage.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+x &amp;= \frac{16{,}8 - 4}{16} \times 100 \\[4pt]
+&amp;= \frac{12{,}8}{16} \times 100 = \mathbf{80\,\%}
+\end{aligned}</span></p>
+<p>Vérification : 16 mA vaut 75 %, donc 16,8 mA est juste au-dessus ✓. Sans le <span class="math">-4</span> : <span class="nobr"><span class="math">16{,}8/16 = 105\,\%</span>,</span> impossible.<sup id="fnref2:kup-valve"><a class="footnote-ref" href="#fn:kup-valve">2</a></sup><sup id="fnref:kup-table"><a class="footnote-ref" href="#fn:kup-table">4</a></sup></p>
+<h3 id="exemple-2-le-courant-pour-la-vitesse-dun-variateur">Exemple 2 : le courant pour la vitesse d'un variateur</h3>
+<p>Un variateur de vitesse va de 0 % à 4 mA jusqu'à 100 % à 20 mA. Quel courant demande 45 % ?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 130" role="img" aria-label="La droite graduée du courant. 4 mA vaut 0 pour cent et 20 mA vaut 100 pour cent. On cherche le courant I à x = 45 pour cent ; il est à 45 pour cent de 16 mA après 4 mA">
+<path class="u" d="M30 90 L94 90"/>
+<path class="d" d="M94 90 L350 90"/>
+<path class="k" d="M94 90 L209.2 90"/>
+<path class="l" d="M30 84 L30 96 M94 82 L94 98 M350 82 L350 98"/>
+<path class="l" d="M94 46 L209.2 46 M94 40 L94 52 M209.2 40 L209.2 52"/>
+<circle class="ha" cx="209.2" cy="90" r="4.5"/>
+<text class="s" x="30" y="74" text-anchor="middle">0</text>
+<text class="s" x="94" y="74" text-anchor="middle">4</text>
+<text class="a" x="209.2" y="74" text-anchor="middle">I = ?</text>
+<text class="s" x="350" y="74" text-anchor="middle">20</text>
+<text class="s" x="94" y="116" text-anchor="middle">0 %</text>
+<text class="a" x="209.2" y="116" text-anchor="middle">x = 45 %</text>
+<text class="s" x="350" y="116" text-anchor="middle">100 %</text>
+<text class="a" x="151.6" y="36" text-anchor="middle">45 % de 16 mA</text>
+</svg>
+<figcaption>Du pourcentage au courant.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+I &amp;= 4 + 16 \times 0{,}45 \\[4pt]
+&amp;= 4 + 7{,}2 = \mathbf{11{,}2\,mA}
+\end{aligned}</span></p>
+<p>Vérification : entre 8 mA (25 %) et 12 mA (50 %) ✓.<sup id="fnref:kup-pct"><a class="footnote-ref" href="#fn:kup-pct">5</a></sup><sup id="fnref2:kup-table"><a class="footnote-ref" href="#fn:kup-table">4</a></sup></p>
+<h2 id="3-revision-du-devoir-6">3. Révision du devoir 6</h2>
+<h3 id="item-1-soustraire-dabord-les-4-ma">Item 1 : soustraire d'abord les 4 mA</h3>
+<figure class="fig photo"><img src="a6-1.jpg" alt="L'item 1 écrit à la main, 8,55 mA sur 20 mA moins 4 mA, fois 100 %, avec le 8,55 mA du haut encerclé en rouge" loading="lazy"></figure>
+
+<p><span class="math display">\begin{aligned}
+x &amp;= \frac{8{,}55 - 4}{16} \times 100 \\[4pt]
+&amp;= \frac{4{,}55}{16} \times 100 = \mathbf{28{,}44\,\%}
+\end{aligned}</span></p>
+<p>Vérification : 8 mA vaut 25 %, donc 8,55 mA est juste au-dessus ✓.<sup id="fnref:a6-1"><a class="footnote-ref" href="#fn:a6-1">6</a></sup><sup id="fnref3:kup-valve"><a class="footnote-ref" href="#fn:kup-valve">2</a></sup></p>
+<h3 id="w2-b-33-donne-27">W2 b) : 3³ donne 27</h3>
+<figure class="fig photo"><img src="a6-w2.jpg" alt="L'item W2 b écrit à la main, 3³a⁶ = 9a⁶, avec le 9a⁶ encerclé en rouge" loading="lazy"></figure>
+
+<p>Les exposants sont justes. Ensuite, trois 3 multipliés :<sup id="fnref:a6-w2"><a class="footnote-ref" href="#fn:a6-w2">7</a></sup><sup id="fnref:stew-exp"><a class="footnote-ref" href="#fn:stew-exp">8</a></sup></p>
+<p><span class="math display">(3a^2)^3 = 3^3 a^6 = (3 \times 3 \times 3)\,a^6 = \mathbf{27a^6}</span></p>
+<h3 id="w1-et-item-2-a-ecrire-lunite">W1 et item 2 a) : écrire l'unité</h3>
+<figure class="fig photo"><img src="a6-w1.jpg" alt="L'item W1 écrit à la main, avec les places vides après 5,2 × 10⁻⁵ et 2,7 × 10⁴ encerclées en rouge" loading="lazy"></figure>
+
+<figure class="fig photo"><img src="a6-2.jpg" alt="L'item 2 a écrit à la main, avec la place vide après 28.125 encerclée en rouge" loading="lazy"></figure>
+
+<p><span class="nobr"><span class="math">5{,}2 \times 10^{-5}\,\mathbf{A}</span>,</span> <span class="nobr"><span class="math">2{,}7 \times 10^{4}\,\mathbf{\Omega}</span>,</span> <span class="nobr"><span class="math">28{,}125\,\textbf{kPa/mA}</span>.</span> À l'item 1, %, et non °.<sup id="fnref:a6-w1"><a class="footnote-ref" href="#fn:a6-w1">9</a></sup><sup id="fnref:wash-unit"><a class="footnote-ref" href="#fn:wash-unit">10</a></sup></p>
+<h2 id="vocabulaire">Vocabulaire</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pourcentage de la plage</td>
+<td>percent of the range</td>
+</tr>
+<tr>
+<td>vanne de régulation, vanne proportionnelle</td>
+<td>control valve, proportional valve</td>
+</tr>
+<tr>
+<td>fermée, grande ouverte</td>
+<td>shut, wide open</td>
+</tr>
+<tr>
+<td>variateur de vitesse</td>
+<td>motor drive</td>
+</tr>
+<tr>
+<td>base, exposant</td>
+<td>base, exponent</td>
+</tr>
+<tr>
+<td>unité de mesure</td>
+<td>unit of measurement</td>
+</tr>
+<tr>
+<td>réducteur, rapport de réduction</td>
+<td>gearbox, gear ratio</td>
+</tr>
+<tr>
+<td>point de contrôle</td>
+<td>checkpoint</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:kup-line">
+<p>Kuphaldt, <em>Lessons in Industrial Instrumentation</em> 2.32, §13.2, pp. 867–868 (pdf 894–895) : un signal de 4 à 20 mA représente 0 à 100 % sur une échelle linéaire ; à partir des points (0 % ; 4 mA) et (100 % ; 20 mA), la pente est <span class="math">(20 - 4)/(100 - 0) = 16/100</span> et l'ordonnée à l'origine est 4 mA, le zéro décalé (<em>live zero</em>).&#160;<a class="footnote-backref" href="#fnref:kup-line" title="Retour à la note 1 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:kup-line" title="Retour à la note 1 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:kup-valve">
+<p>Kuphaldt §13.2.1, p. 870 (pdf 897), <em>controller output to valve</em> : 4 mA est fermée et 20 mA grande ouverte ; à partir de <span class="nobr"><span class="math">8{,}55 = (16/100)x + 4</span>,</span> on soustrait d'abord le 4, <span class="nobr"><span class="math">4{,}55 = (16/100)x</span>,</span> puis <span class="nobr"><span class="math">x = 28{,}4\,\%</span>.</span>&#160;<a class="footnote-backref" href="#fnref:kup-valve" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:kup-valve" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:kup-valve" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:kup-valve" title="Retour à la note 2 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:kup-pu">
+<p>Kuphaldt §13.2.8, p. 887 (pdf 914) : pour trouver la proportion (<em>per unit</em>), on soustrait le bas de la plage et on divise par l'étendue ; pour revenir, on multiplie par l'étendue et on ajoute le bas de la plage. Premier exemple de la page : <span class="math">10{,}6\,\text{mA}</span> donne <span class="nobr"><span class="math">(10{,}6 - 4)/16 = 41{,}25\,\%</span>.</span>&#160;<a class="footnote-backref" href="#fnref:kup-pu" title="Retour à la note 3 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:kup-table">
+<p>Kuphaldt §13.2, p. 867 (pdf 894) : le graphique du courant en fonction du signal, avec 4, 8, 12, 16 et 20 mA à 0, 25, 50, 75 et 100 %.&#160;<a class="footnote-backref" href="#fnref:kup-table" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:kup-table" title="Retour à la note 4 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:kup-pct">
+<p>Kuphaldt §13.2, p. 869 (pdf 896) : le courant pour un pourcentage donné, <span class="math">y = (16/100)x + 4</span> ; <span class="math">34{,}7\,\%</span> donne <span class="nobr"><span class="math">5{,}552 + 4 = 9{,}552\,\text{mA}</span>.</span>&#160;<a class="footnote-backref" href="#fnref:kup-pct" title="Retour à la note 5 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a6-1">
+<p>Votre devoir 6, item 1.&#160;<a class="footnote-backref" href="#fnref:a6-1" title="Retour à la note 6 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a6-w2">
+<p>Votre devoir 6, item W2 b).&#160;<a class="footnote-backref" href="#fnref:a6-w2" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:stew-exp">
+<p>Stewart, Redlin et Watson, <em>Precalculus</em> 7<sup>e</sup> éd., §1.2, p. 13 (pdf 40) : <span class="math">a^n</span> est <span class="math">a</span> multiplié par lui-même, <span class="math">n</span> facteurs ; Example 1(c) : <span class="nobr"><span class="math">-3^4 = -(3 \cdot 3 \cdot 3 \cdot 3) = -81</span>.</span> p. 14 (pdf 41), <em>Laws of Exponents</em> : Law 3, <span class="nobr"><span class="math">(a^m)^n = a^{mn}</span>,</span> et Law 4, <span class="nobr"><span class="math">(ab)^n = a^nb^n</span>.</span>&#160;<a class="footnote-backref" href="#fnref:stew-exp" title="Retour à la note 8 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a6-w1">
+<p>Votre devoir 6, items W1, 2 a) et 1.&#160;<a class="footnote-backref" href="#fnref:a6-w1" title="Retour à la note 9 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:wash-unit">
+<p>Washington, <em>Basic Technical Mathematics</em> SI 11<sup>e</sup> éd., §1.1, <em>Denominate Numbers</em> et Example 7 (dans l'EPUB, loc 45–46) : un nombre qui représente une mesure s'écrit avec son unité, parce que l'unité donne son sens à la valeur ; une vitesse s'écrit <span class="nobr"><span class="math">1500\,\text{m/s}</span>,</span> un rapport de deux unités.&#160;<a class="footnote-backref" href="#fnref:wash-unit" title="Retour à la note 10 dans le texte">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Livres :</strong> Kuphaldt, <em>Lessons in Industrial Instrumentation</em>, version 2.32 · Stewart, Redlin et Watson, <em>Precalculus: Mathematics for Calculus</em>, 7<sup>e</sup> éd. · Washington, Evans, Fabbroni Martin et Boue, <em>Basic Technical Mathematics with Calculus</em>, version SI, 11<sup>e</sup> éd. (un EPUB, cité par son emplacement dans le fichier). Les livres sont en anglais : les notes gardent leurs étiquettes (Example, Laws of Exponents) pour que vous les retrouviez. « pdf N » est le numéro de la page dans le fichier PDF.</p></article><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="checkpoint.fr.html">Point de contrôle</a></nav>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>

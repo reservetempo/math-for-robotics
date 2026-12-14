@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2 checkpoint: review, then 8 problems · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="index.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="index.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../checkpoints/index.html">Checkpoints</a> › Week 2 checkpoint: review, then 8 problems</nav>
+<p class="kind">Lesson</p><h1>Week 2 checkpoint: review, then 8 problems</h1><p class="meta">Assignment 7 · Tue 15 Dec 2026 · Skills AL5, N2, N3</p><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="checkpoint.html">Checkpoint</a></nav><article><h2 id="1-the-formulas">1. The formulas</h2>
+<p>A 4–20 mA signal is 0 % at 4 mA and 100 % at 20 mA, so count from 4 mA, not from 0.<sup id="fnref:kup-line"><a class="footnote-ref" href="#fn:kup-line">1</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 168" role="img" aria-label="A number line of the current from 0 to 20 mA. The part from 0 to 4 mA is dashed. 4 mA is 0 percent, 20 mA is 100 percent, and the current I is x percent. The length from 4 to I is I minus 4, and the length from 4 to 20 is 16 mA">
+<path class="u" d="M30 90 L94 90"/>
+<path class="d" d="M94 90 L350 90"/>
+<path class="k" d="M94 90 L238 90"/>
+<path class="l" d="M30 84 L30 96 M94 82 L94 98 M350 82 L350 98"/>
+<path class="l" d="M94 46 L238 46 M94 40 L94 52 M238 40 L238 52"/>
+<path class="l" d="M94 134 L350 134 M94 128 L94 140 M350 128 L350 140"/>
+<circle class="ha" cx="238" cy="90" r="4.5"/>
+<text class="s" x="30" y="74" text-anchor="middle">0 mA</text>
+<text class="a" x="94" y="74" text-anchor="middle">4 mA</text>
+<text class="a" x="238" y="74" text-anchor="middle">I</text>
+<text class="a" x="350" y="74" text-anchor="middle">20 mA</text>
+<text class="a" x="94" y="116" text-anchor="middle">0 %</text>
+<text class="a" x="238" y="116" text-anchor="middle">x</text>
+<text class="a" x="350" y="116" text-anchor="middle">100 %</text>
+<text class="a" x="166" y="36" text-anchor="middle">I − 4</text>
+<text class="s" x="222" y="156" text-anchor="middle">20 − 4 = 16 mA</text>
+</svg>
+<figcaption><span class="math">x</span> is the length <span class="math">I - 4</span> as a share of the <span class="math">16\,\text{mA}</span> span.</figcaption>
+</figure>
+
+<ul>
+<li><span class="nobr"><span class="math">I</span>:</span> the loop current (mA), from 4 to 20.</li>
+<li><span class="nobr"><span class="math">x</span>:</span> the <strong>percent of the range</strong> (<em>pourcentage de la plage</em>) (%): a valve's opening, a drive's speed, a tank's level.</li>
+</ul>
+<p>The percent from the current, then the current from the percent:<sup id="fnref:kup-valve"><a class="footnote-ref" href="#fn:kup-valve">2</a></sup><sup id="fnref:kup-pu"><a class="footnote-ref" href="#fn:kup-pu">3</a></sup></p>
+<p><span class="math display">x = \frac{I - 4}{16} \times 100</span></p>
+<p><span class="math display">I = 4 + 16 \times \frac{x}{100}</span></p>
+<details class="derive">
+<summary><span class="show">Show the derivation</span><span class="hide">Hide the derivation</span></summary>
+<div class="derivation">
+<p>It's Assignment 6's line, with 0 % and 100 % as the ends of the range.<sup id="fnref2:kup-line"><a class="footnote-ref" href="#fn:kup-line">1</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 240" role="img" aria-label="A graph of the percent x against the current I. The line goes from 0 percent at 4 mA to 100 percent at 20 mA. From the point at 4 mA to the point (I, x), the run is I minus 4 and the rise is x">
+<path class="l" d="M70 170 L360 170 M70 170 L70 30"/>
+<path class="u" d="M70 50 L350 50 M350 170 L350 50"/>
+<path class="d" d="M126 170 L350 50"/>
+<path class="k" d="M126 170 L238 170 L238 110"/>
+<circle class="hl" cx="126" cy="170" r="4"/>
+<circle class="hl" cx="350" cy="50" r="4"/>
+<circle class="ha" cx="238" cy="110" r="4"/>
+<text class="s" x="70" y="188" text-anchor="middle">0</text>
+<text class="a" x="126" y="188" text-anchor="middle">4</text>
+<text class="a" x="350" y="188" text-anchor="middle">20</text>
+<text class="s" x="215" y="222" text-anchor="middle">I (mA)</text>
+<text class="s" x="70" y="22" text-anchor="middle">x (%)</text>
+<text class="s" x="62" y="174" text-anchor="end">0</text>
+<text class="s" x="62" y="54" text-anchor="end">100</text>
+<text class="a" x="182" y="188" text-anchor="middle">I − 4</text>
+<text class="a" x="246" y="146" text-anchor="start">x</text>
+<text class="a" x="228" y="100" text-anchor="end">(I, x)</text>
+</svg>
+<figcaption>Run <span class="nobr"><span class="math">I - 4</span>,</span> rise <span class="nobr"><span class="math">x</span>.</span></figcaption>
+</figure>
+<p>The slope is the same for both triangles; solve for <span class="nobr"><span class="math">x</span>,</span> then for <span class="nobr"><span class="math">I</span>:</span><sup id="fnref4:kup-valve"><a class="footnote-ref" href="#fn:kup-valve">2</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\frac{x - 0}{I - 4} &amp;= \frac{100 - 0}{20 - 4} = \frac{100}{16} \\[4pt]
+x &amp;= \frac{I - 4}{16} \times 100 \\[4pt]
+I - 4 &amp;= 16 \times \frac{x}{100} \\[4pt]
+I &amp;= 4 + 16 \times \frac{x}{100}
+\end{aligned}</span></p>
+</div>
+</details>
+<h2 id="2-two-worked-examples">2. Two worked examples</h2>
+<h3 id="example-1-how-far-open-is-the-valve">Example 1: how far open is the valve?</h3>
+<p>A proportional valve on a gripper is shut at 4 mA and wide open at 20 mA. It receives 16.8 mA.</p>
+<figure class="fig">
+<svg viewBox="0 0 380 130" role="img" aria-label="The number line of the current. From 4 mA, which is 0 percent, to I = 16.8 mA is 12.8 mA. 20 mA is 100 percent. The opening x at 16.8 mA is asked">
+<path class="u" d="M30 90 L94 90"/>
+<path class="d" d="M94 90 L350 90"/>
+<path class="k" d="M94 90 L298.8 90"/>
+<path class="l" d="M30 84 L30 96 M94 82 L94 98 M350 82 L350 98"/>
+<path class="l" d="M94 46 L298.8 46 M94 40 L94 52 M298.8 40 L298.8 52"/>
+<circle class="ha" cx="298.8" cy="90" r="4.5"/>
+<text class="s" x="30" y="74" text-anchor="middle">0</text>
+<text class="s" x="94" y="74" text-anchor="middle">4</text>
+<text class="a" x="284" y="74" text-anchor="middle">I = 16.8</text>
+<text class="s" x="350" y="74" text-anchor="middle">20</text>
+<text class="s" x="94" y="116" text-anchor="middle">0 %</text>
+<text class="a" x="284" y="116" text-anchor="middle">x = ?</text>
+<text class="s" x="350" y="116" text-anchor="middle">100 %</text>
+<text class="a" x="196" y="36" text-anchor="middle">16.8 − 4 = 12.8 mA</text>
+</svg>
+<figcaption>From the current to the percent.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+x &amp;= \frac{16.8 - 4}{16} \times 100 \\[4pt]
+&amp;= \frac{12.8}{16} \times 100 = \mathbf{80\,\%}
+\end{aligned}</span></p>
+<p>Check: 16 mA is 75 %, so 16.8 mA is just over ✓. Without the <span class="nobr"><span class="math">-4</span>:</span> <span class="nobr"><span class="math">16.8/16 = 105\,\%</span>,</span> impossible.<sup id="fnref2:kup-valve"><a class="footnote-ref" href="#fn:kup-valve">2</a></sup><sup id="fnref:kup-table"><a class="footnote-ref" href="#fn:kup-table">4</a></sup></p>
+<h3 id="example-2-the-current-for-a-drives-speed">Example 2: the current for a drive's speed</h3>
+<p>A motor drive runs from 0 % speed at 4 mA to 100 % at 20 mA. What current asks for 45 %?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 130" role="img" aria-label="The number line of the current. 4 mA is 0 percent and 20 mA is 100 percent. The current I at x = 45 percent is asked; it is 45 percent of 16 mA past 4 mA">
+<path class="u" d="M30 90 L94 90"/>
+<path class="d" d="M94 90 L350 90"/>
+<path class="k" d="M94 90 L209.2 90"/>
+<path class="l" d="M30 84 L30 96 M94 82 L94 98 M350 82 L350 98"/>
+<path class="l" d="M94 46 L209.2 46 M94 40 L94 52 M209.2 40 L209.2 52"/>
+<circle class="ha" cx="209.2" cy="90" r="4.5"/>
+<text class="s" x="30" y="74" text-anchor="middle">0</text>
+<text class="s" x="94" y="74" text-anchor="middle">4</text>
+<text class="a" x="209.2" y="74" text-anchor="middle">I = ?</text>
+<text class="s" x="350" y="74" text-anchor="middle">20</text>
+<text class="s" x="94" y="116" text-anchor="middle">0 %</text>
+<text class="a" x="209.2" y="116" text-anchor="middle">x = 45 %</text>
+<text class="s" x="350" y="116" text-anchor="middle">100 %</text>
+<text class="a" x="151.6" y="36" text-anchor="middle">45 % of 16 mA</text>
+</svg>
+<figcaption>From the percent back to the current.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+I &amp;= 4 + 16 \times 0.45 \\[4pt]
+&amp;= 4 + 7.2 = \mathbf{11.2\,mA}
+\end{aligned}</span></p>
+<p>Check: between 8 mA (25 %) and 12 mA (50 %) ✓.<sup id="fnref:kup-pct"><a class="footnote-ref" href="#fn:kup-pct">5</a></sup><sup id="fnref2:kup-table"><a class="footnote-ref" href="#fn:kup-table">4</a></sup></p>
+<h2 id="3-review-from-assignment-6">3. Review from Assignment 6</h2>
+<h3 id="item-1-subtract-the-4-ma-first">Item 1: subtract the 4 mA first</h3>
+<figure class="fig photo"><img src="a6-1.jpg" alt="Handwritten item 1, 8.55 mA over 20 mA minus 4 mA, times 100 %, with the 8.55 mA on top circled in red" loading="lazy"></figure>
+
+<p><span class="math display">\begin{aligned}
+x &amp;= \frac{8.55 - 4}{16} \times 100 \\[4pt]
+&amp;= \frac{4.55}{16} \times 100 = \mathbf{28.44\,\%}
+\end{aligned}</span></p>
+<p>Check: 8 mA is 25 %, so 8.55 mA is just over ✓.<sup id="fnref:a6-1"><a class="footnote-ref" href="#fn:a6-1">6</a></sup><sup id="fnref3:kup-valve"><a class="footnote-ref" href="#fn:kup-valve">2</a></sup></p>
+<h3 id="w2-b-33-is-27">W2 b): 3³ is 27</h3>
+<figure class="fig photo"><img src="a6-w2.jpg" alt="Handwritten W2 b, 3³a⁶ = 9a⁶, with the 9a⁶ circled in red" loading="lazy"></figure>
+
+<p>The exponents are right. Then three 3s multiplied:<sup id="fnref:a6-w2"><a class="footnote-ref" href="#fn:a6-w2">7</a></sup><sup id="fnref:stew-exp"><a class="footnote-ref" href="#fn:stew-exp">8</a></sup></p>
+<p><span class="math display">(3a^2)^3 = 3^3 a^6 = (3 \times 3 \times 3)\,a^6 = \mathbf{27a^6}</span></p>
+<h3 id="w1-and-item-2-a-write-the-unit">W1 and item 2 a): write the unit</h3>
+<figure class="fig photo"><img src="a6-w1.jpg" alt="Handwritten W1, with the empty places after 5,2 × 10⁻⁵ and 2,7 × 10⁴ circled in red" loading="lazy"></figure>
+
+<figure class="fig photo"><img src="a6-2.jpg" alt="Handwritten item 2 a, with the empty place after 28.125 circled in red" loading="lazy"></figure>
+
+<p><span class="nobr"><span class="math">5.2 \times 10^{-5}\,\mathbf{A}</span>,</span> <span class="nobr"><span class="math">2.7 \times 10^{4}\,\mathbf{\Omega}</span>,</span> <span class="nobr"><span class="math">28.125\,\textbf{kPa/mA}</span>.</span> In item 1, %, not °.<sup id="fnref:a6-w1"><a class="footnote-ref" href="#fn:a6-w1">9</a></sup><sup id="fnref:wash-unit"><a class="footnote-ref" href="#fn:wash-unit">10</a></sup></p>
+<h2 id="words-in-french">Words in French</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Français</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>percent of the range</td>
+<td>pourcentage de la plage</td>
+</tr>
+<tr>
+<td>control valve, proportional valve</td>
+<td>vanne de régulation, vanne proportionnelle</td>
+</tr>
+<tr>
+<td>shut, wide open</td>
+<td>fermée, grande ouverte</td>
+</tr>
+<tr>
+<td>motor drive</td>
+<td>variateur de vitesse</td>
+</tr>
+<tr>
+<td>base, exponent</td>
+<td>base, exposant</td>
+</tr>
+<tr>
+<td>unit of measurement</td>
+<td>unité de mesure</td>
+</tr>
+<tr>
+<td>gearbox, gear ratio</td>
+<td>réducteur, rapport de réduction</td>
+</tr>
+<tr>
+<td>checkpoint</td>
+<td>point de contrôle</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:kup-line">
+<p>Kuphaldt, <em>Lessons in Industrial Instrumentation</em> 2.32, §13.2, pp. 867–868 (pdf 894–895): a 4 to 20 mA signal stands for 0 to 100 % on a linear scale; from the points (0 %, 4 mA) and (100 %, 20 mA), the slope is <span class="math">(20 - 4)/(100 - 0) = 16/100</span> and the intercept is 4 mA, the live zero.&#160;<a class="footnote-backref" href="#fnref:kup-line" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:kup-line" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kup-valve">
+<p>Kuphaldt §13.2.1, p. 870 (pdf 897), <em>controller output to valve</em>: 4 mA is shut and 20 mA wide open; from <span class="nobr"><span class="math">8.55 = (16/100)x + 4</span>,</span> the 4 is subtracted first, <span class="nobr"><span class="math">4.55 = (16/100)x</span>,</span> then <span class="nobr"><span class="math">x = 28.4\,\%</span>.</span>&#160;<a class="footnote-backref" href="#fnref:kup-valve" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:kup-valve" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:kup-valve" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:kup-valve" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kup-pu">
+<p>Kuphaldt §13.2.8, p. 887 (pdf 914): to find the per unit ratio, subtract the bottom of the range and divide by the span; to go back, multiply by the span and add the bottom of the range. First example there: <span class="math">10.6\,\text{mA}</span> is <span class="nobr"><span class="math">(10.6 - 4)/16 = 41.25\,\%</span>.</span>&#160;<a class="footnote-backref" href="#fnref:kup-pu" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kup-table">
+<p>Kuphaldt §13.2, p. 867 (pdf 894): the graph of current against signal, with 4, 8, 12, 16 and 20 mA at 0, 25, 50, 75 and 100 %.&#160;<a class="footnote-backref" href="#fnref:kup-table" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:kup-table" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kup-pct">
+<p>Kuphaldt §13.2, p. 869 (pdf 896): the current for a given percent, <span class="nobr"><span class="math">y = (16/100)x + 4</span>;</span> <span class="math">34.7\,\%</span> gives <span class="nobr"><span class="math">5.552 + 4 = 9.552\,\text{mA}</span>.</span>&#160;<a class="footnote-backref" href="#fnref:kup-pct" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a6-1">
+<p>Your Assignment 6, item 1.&#160;<a class="footnote-backref" href="#fnref:a6-1" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a6-w2">
+<p>Your Assignment 6, item W2 b).&#160;<a class="footnote-backref" href="#fnref:a6-w2" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:stew-exp">
+<p>Stewart, Redlin and Watson, <em>Precalculus</em> 7e, §1.2, p. 13 (pdf 40): <span class="math">a^n</span> is <span class="math">a</span> multiplied by itself, <span class="math">n</span> factors; Example 1(c): <span class="nobr"><span class="math">-3^4 = -(3 \cdot 3 \cdot 3 \cdot 3) = -81</span>.</span> p. 14 (pdf 41), <em>Laws of Exponents</em>: Law 3, <span class="nobr"><span class="math">(a^m)^n = a^{mn}</span>,</span> and Law 4, <span class="nobr"><span class="math">(ab)^n = a^nb^n</span>.</span>&#160;<a class="footnote-backref" href="#fnref:stew-exp" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a6-w1">
+<p>Your Assignment 6, items W1, 2 a) and 1.&#160;<a class="footnote-backref" href="#fnref:a6-w1" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:wash-unit">
+<p>Washington, <em>Basic Technical Mathematics</em> SI 11e, §1.1, <em>Denominate Numbers</em> and Example 7 (in the EPUB, loc 45–46): a number that stands for a measurement is written with its unit, because the unit gives the value its meaning; a speed is <span class="nobr"><span class="math">1500\,\text{m/s}</span>,</span> a ratio of two units.&#160;<a class="footnote-backref" href="#fnref:wash-unit" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Books:</strong> Kuphaldt, <em>Lessons in Industrial Instrumentation</em>, version 2.32 · Stewart, Redlin and Watson, <em>Precalculus: Mathematics for Calculus</em>, 7th ed. · Washington, Evans, Fabbroni Martin and Boue, <em>Basic Technical Mathematics with Calculus</em>, SI version, 11th ed. (an EPUB, cited by its location in the file). "pdf N" is the page number in the PDF file.</p></article><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="checkpoint.html">Checkpoint</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>
