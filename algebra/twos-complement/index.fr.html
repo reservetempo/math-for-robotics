@@ -7,7 +7,7 @@
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="../../style.css?v=5be5e539">
+<link rel="stylesheet" href="../../style.css?v=4af3b469">
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
@@ -402,52 +402,52 @@ I &amp;= \frac{22\,000}{(\sqrt{3} \times 600 \times 0{,}85)} \\[4pt]
 <ol>
 <li id="fn:int">
 <p>Petruzella, <em>Programmable Logic Controllers</em> (2025), §2.7, p. 31 (pdf 50), Figure 2-32 : un INT (entier, un mot de 16 bits) va de −32 768 à 32 767 ; un SINT (un octet, 8 bits) de −128 à 127 ; un DINT (32 bits) de −2 147 483 648 à 2 147 483 647.&#160;<a class="footnote-backref" href="#fnref:int" title="Retour à la note 1 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:int" title="Retour à la note 1 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-31.jpg"><img src="ref-petruzella-31.jpg" alt="Petruzella p. 31, Figure 2-32 : les types DINT, INT, SINT et BOOL, avec leurs bits et leurs plages" width="638" height="406" loading="lazy"></a></li>
 <li id="fn:twos">
 <p>Petruzella §3.3, p. 42 (pdf 61) : pour complémenter un nombre binaire, on change tous les 1 en 0 et les 0 en 1 (le complément à un : 1001 devient 0110) ; en ajoutant 1, on obtient le complément à deux, la façon la plus courante d'écrire un nombre négatif ; un bit de signe à 1 veut dire négatif, et l'automate garde un nombre négatif entré au clavier en complément à deux. La Table 3-3 donne −1 = 1111 1111 1111 1111 et −7 = 1111 1111 1111 1001 sur 16 bits.&#160;<a class="footnote-backref" href="#fnref:twos" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:twos" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:twos" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:twos" title="Retour à la note 2 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-42.jpg"><img src="ref-petruzella-42.jpg" alt="Petruzella p. 42 : §3.3 Negative Numbers, le bit de signe et les compléments à un et à deux" width="353" height="582" loading="lazy"></a><a class="cap" href="ref-petruzella-42-table.jpg"><img src="ref-petruzella-42-table.jpg" alt="Petruzella p. 42, Table 3-3 : les compléments à un et à deux de +7 à −7, sur 4 et 16 bits" width="508" height="383" loading="lazy"></a></li>
 <li id="fn:mal-ex">
 <p>Malvino §6-7, p. 85 (pdf 91) : Example 6-6, +5 = 0000 0101 et −5 = 1111 1011 ; Example 6-7, −24 dans un mot de 16 bits : on part de +24 = 0000 0000 0001 1000, puis on prend le complément à deux, 1111 1111 1110 1000 ; Example 6-8, 1111 0001 a pour complément à deux 0000 1111 = +15, donc il vaut −15. Le résumé : le bit de tête est le bit de signe, 0 pour plus et 1 pour moins.&#160;<a class="footnote-backref" href="#fnref:mal-ex" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:mal-ex" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:mal-ex" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:mal-ex" title="Retour à la note 3 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-85.jpg"><img src="ref-malvino-85.jpg" alt="Malvino p. 85 : le résumé (Summary), et les exemples 6-6, 6-7 et 6-8 avec leurs solutions" width="351" height="965" loading="lazy"></a></li>
 <li id="fn:mal-def">
 <p>Malvino et Brown, <em>Digital Computer Electronics</em> 3<sup>e</sup> éd., §6-7, p. 83 (pdf 89) : le complément à deux est défini comme le mot obtenu en ajoutant 1 au complément à un, éq. (6-11).&#160;<a class="footnote-backref" href="#fnref:mal-def" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:mal-def" title="Retour à la note 4 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-83.jpg"><img src="ref-malvino-83.jpg" alt="Malvino p. 83 : §6-7 2's Complement, la définition et l'éq. (6-11)" width="343" height="413" loading="lazy"></a></li>
 <li id="fn:odometer">
 <p>Malvino §6-7, p. 84 (pdf 90), Fig. 6-6 : un odomètre binaire indique 1111, 1110 et 1101 un, deux et trois milles avant de revenir à 0000, donc ces lectures représentent −1, −2 et −3 ; prendre le complément à deux deux fois redonne le mot de départ, ce qui revient à changer le signe.&#160;<a class="footnote-backref" href="#fnref:odometer" title="Retour à la note 5 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:odometer" title="Retour à la note 5 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:odometer" title="Retour à la note 5 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-84.jpg"><img src="ref-malvino-84.jpg" alt="Malvino p. 84 : Back to the Odometer, et Double Complement" width="354" height="699" loading="lazy"></a></li>
 <li id="fn:counter">
 <p>Petruzella §8.2, p. 149 (pdf 168) : la consigne et la valeur accumulée d'un compteur vont de −32 768 à +32 767, les nombres négatifs gardés en complément à deux ; compter au-delà de 32 767 active le bit de dépassement (<em>overflow</em>), et le compte repart à −32 768.&#160;<a class="footnote-backref" href="#fnref:counter" title="Retour à la note 6 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-149.jpg"><img src="ref-petruzella-149.jpg" alt="Petruzella p. 149 : le bit de dépassement, et la consigne et la valeur accumulée d'un compteur" width="349" height="401" loading="lazy"></a></li>
 <li id="fn:dabble">
 <p>Malvino §1-11, p. 13 (pdf 19) : la méthode <em>hex-dabble</em> divise par 16 encore et encore et note les restes : 2479 donne 154 reste 15 (F), puis 9 reste 10 (A), puis une dernière étape, 9 ÷ 16 = 0 reste 9 ; lu à partir du dernier reste, 2479 = 9AF.&#160;<a class="footnote-backref" href="#fnref:dabble" title="Retour à la note 7 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:dabble" title="Retour à la note 7 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-13.jpg"><img src="ref-malvino-13.jpg" alt="Malvino p. 13 : §1-11 Decimal-to-Hexadecimal Conversion, le hex-dabble de 2479" width="338" height="559" loading="lazy"></a></li>
 <li id="fn:div2">
 <p>Petruzella §3.2, p. 41 (pdf 60), Figure 3-6 : du décimal au binaire en divisant par 2 ; le premier reste va dans le bit de poids faible (LSB), et la division se répète jusqu'à un résultat de 0.&#160;<a class="footnote-backref" href="#fnref:div2" title="Retour à la note 8 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:div2" title="Retour à la note 8 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-41.jpg"><img src="ref-petruzella-41.jpg" alt="Petruzella p. 41, Figure 3-6 : convertir 47 en binaire en divisant par 2" width="351" height="443" loading="lazy"></a></li>
 <li id="fn:analog">
 <p>Petruzella §2.3, p. 26 (pdf 45), Figure 2-25 : un module analogique garde la plage d'une sonde de température, −100 °C à +200 °C (−10 V à +10 V), en unités binaires de −32 768 à +32 767.&#160;<a class="footnote-backref" href="#fnref:analog" title="Retour à la note 9 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-26.jpg"><img src="ref-petruzella-26.jpg" alt="Petruzella p. 26, Figure 2-25 : mesurer une température avec un module analogique" width="416" height="433" loading="lazy"></a></li>
 <li id="fn:weights">
 <p>Malvino §1-10, p. 12 (pdf 18), Fig. 1-6 : les poids hexadécimaux sont 16⁰, 16¹, 16² et 16³ ; F8E6₁₆ = 15 × 16³ + 8 × 16² + 14 × 16 + 6 = 61 440 + 2048 + 224 + 6 = 63 718. Petruzella §3.5, p. 43 (pdf 62), Figure 3-9 : 1B7 = 1 × 16² + 11 × 16 + 7 = 439.&#160;<a class="footnote-backref" href="#fnref:weights" title="Retour à la note 10 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:weights" title="Retour à la note 10 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:weights" title="Retour à la note 10 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-12.jpg"><img src="ref-malvino-12.jpg" alt="Malvino p. 12, Fig. 1-6 : les poids hexadécimaux, et F8E6 converti en 63 718" width="351" height="378" loading="lazy"></a><a class="cap" href="ref-petruzella-43.jpg"><img src="ref-petruzella-43.jpg" alt="Petruzella p. 43, Figure 3-9 : le nombre hexadécimal 1B7 converti en 439" width="359" height="310" loading="lazy"></a></li>
 <li id="fn:neg">
 <p>Petruzella §11.6, p. 228 (pdf 247), Figure 11-17 : l'instruction NEG change 101 en −101 ; les nombres positifs sont gardés en binaire ordinaire, les négatifs en complément à deux.&#160;<a class="footnote-backref" href="#fnref:neg" title="Retour à la note 11 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-228.jpg"><img src="ref-petruzella-228.jpg" alt="Petruzella p. 228, Figure 11-17 : l'instruction NEG, et comment le résultat est gardé" width="353" height="304" loading="lazy"></a></li>
 <li id="fn:if">
 <p>Kuphaldt, <em>Lessons in Industrial Instrumentation</em> 2.32, §29.15.1, p. 2394 (pdf 2421) : IF x = 5 THEN … ENDIF exécute les lignes à l'intérieur seulement quand le test est vrai ; en texte structuré (ST), = teste l'égalité et := assigne une valeur.&#160;<a class="footnote-backref" href="#fnref:if" title="Retour à la note 12 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-kuphaldt-2394.jpg"><img src="ref-kuphaldt-2394.jpg" alt="Kuphaldt p. 2394 : Testing values (conditional statements), un IF … THEN … ENDIF en pseudocode" width="598" height="529" loading="lazy"></a></li>
 <li id="fn:else">
 <p>Kuphaldt §29.15.2, p. 2400 (pdf 2427) : un régulateur en pseudocode, avec IF Action = 1 THEN SET Error = SP − PV, ELSE THEN SET Error = PV − SP, ENDIF : une branche ou l'autre s'exécute, selon le test.&#160;<a class="footnote-backref" href="#fnref:else" title="Retour à la note 13 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-kuphaldt-2400.jpg"><img src="ref-kuphaldt-2400.jpg" alt="Kuphaldt p. 2400 : le haut du pseudocode d'un algorithme de position, avec IF … ELSE THEN … ENDIF, et le paragraphe qui l'explique" width="598" height="361" loading="lazy"></a></li>
 <li id="fn:a8-3c">
 <p>Votre devoir 8, items 3c et 4c ; le 4b demandait aussi 45 en binaire et en hexadécimal.&#160;<a class="footnote-backref" href="#fnref:a8-3c" title="Retour à la note 14 dans le texte">&#8617;</a></p>
 </li>
 <li id="fn:a8-1c">
 <p>Votre devoir 8, item 1c (Malvino, Problem 1-29 b). Le livre donne 1D7B à la p. 513 (pdf 518).&#160;<a class="footnote-backref" href="#fnref:a8-1c" title="Retour à la note 15 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-513.jpg"><img src="ref-malvino-513.jpg" alt="Malvino p. 513 : les réponses imprimées aux problèmes impairs du chapitre 1" width="343" height="158" loading="lazy"></a></li>
 <li id="fn:a8-1b">
 <p>Votre devoir 8, item 1b (Malvino, Problem 1-23 c). Le livre donne 32,740 (32 740) à la p. 513 (pdf 518).&#160;<a class="footnote-backref" href="#fnref:a8-1b" title="Retour à la note 16 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-513.jpg"><img src="ref-malvino-513.jpg" alt="Malvino p. 513 : les réponses imprimées aux problèmes impairs du chapitre 1" width="343" height="158" loading="lazy"></a></li>
 <li id="fn:a8-2c">
 <p>Votre devoir 8, item 2.&#160;<a class="footnote-backref" href="#fnref:a8-2c" title="Retour à la note 17 dans le texte">&#8617;</a></p>
 </li>
@@ -455,17 +455,17 @@ I &amp;= \frac{22\,000}{(\sqrt{3} \times 600 \times 0{,}85)} \\[4pt]
 <p>Votre devoir 8, item 5. a) 15,900 kW, avec la virgule décimale, est juste : 15,9 kW.&#160;<a class="footnote-backref" href="#fnref:a8-5b" title="Retour à la note 18 dans le texte">&#8617;</a></p>
 </li>
 <li id="fn:paren">
-<p>Washington, Evans, Fabbroni Martin et Boue, <em>Basic Technical Mathematics</em> SI 11<sup>e</sup> éd., §1.7, p. 37 : les calculatrices n'utilisent que des parenthèses comme symboles de groupement.&#160;<a class="footnote-backref" href="#fnref:paren" title="Retour à la note 19 dans le texte">&#8617;</a></p>
-</li>
+<p>Washington, Evans, Fabbroni Martin et Boue, <em>Basic Technical Mathematics</em> SI 11<sup>e</sup> éd., §1.7, p. 37 : les calculatrices n'utilisent que des parenthèses comme symboles de groupement. L'EPUB n'a pas d'images de pages : la capture en reproduit le texte.&#160;<a class="footnote-backref" href="#fnref:paren" title="Retour à la note 19 dans le texte">&#8617;</a></p>
+<a class="cap" href="ref-washington-37.jpg"><img src="ref-washington-37.jpg" alt="Washington §1.7, p. 37 : le Learning Tip sur les symboles de groupement et l'Example 10, des parenthèses imbriquées, composés à partir de l'EPUB" width="338" height="446" loading="lazy"></a></li>
 <li id="fn:p3">
 <p>Herman, <em>Delmar's Standard Textbook of Electricity</em> 5<sup>e</sup> éd., §27–5, p. 724 (pdf 762) : la puissance active triphasée est <span class="math">P = \sqrt{3} \times E_{\text{Line}} \times I_{\text{Line}} \times \text{PF}</span> (PF : <em>power factor</em>, le FP).&#160;<a class="footnote-backref" href="#fnref:p3" title="Retour à la note 20 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-delmar-724.jpg"><img src="ref-delmar-724.jpg" alt="Delmar p. 724 : §27–5 Watts and VARs, les formules de la puissance active triphasée" width="535" height="170" loading="lazy"></a></li>
 <li id="fn:a8-w2">
 <p>Votre devoir 8, item W2 ; de même dans votre devoir 7, item 6, et votre devoir 5, items 3 et 4.&#160;<a class="footnote-backref" href="#fnref:a8-w2" title="Retour à la note 21 dans le texte">&#8617;</a></p>
 </li>
 <li id="fn:abc">
 <p>Stewart, Redlin et Watson, <em>Precalculus</em> 7<sup>e</sup> éd., §6.5, p. 509 (pdf 536) : les angles d'un triangle sont nommés A, B et C, et les longueurs des côtés opposés a, b et c.&#160;<a class="footnote-backref" href="#fnref:abc" title="Retour à la note 22 dans le texte">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-stewart-509.jpg"><img src="ref-stewart-509.jpg" alt="Stewart p. 509 : The Law of Sines, les noms A, B, C et a, b, c, et la Figure 2" width="491" height="281" loading="lazy"></a></li>
 <li id="fn:a8-w1">
 <p>Votre devoir 8, item W1.&#160;<a class="footnote-backref" href="#fnref:a8-w1" title="Retour à la note 23 dans le texte">&#8617;</a></p>
 </li>

@@ -7,7 +7,7 @@
 <link rel="alternate" hreflang="fr" href="index.fr.html">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="../../style.css?v=5be5e539">
+<link rel="stylesheet" href="../../style.css?v=4af3b469">
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
@@ -402,52 +402,52 @@ I &amp;= \frac{22\,000}{(\sqrt{3} \times 600 \times 0.85)} \\[4pt]
 <ol>
 <li id="fn:int">
 <p>Petruzella, <em>Programmable Logic Controllers</em> (2025), §2.7, p. 31 (pdf 50), Figure 2-32: an INT (integer, a 16-bit word) holds −32,768 to 32,767; a SINT (a byte, 8 bits) −128 to 127; a DINT (32 bits) −2,147,483,648 to 2,147,483,647.&#160;<a class="footnote-backref" href="#fnref:int" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:int" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-31.jpg"><img src="ref-petruzella-31.jpg" alt="Petruzella p. 31, Figure 2-32: the DINT, INT, SINT and BOOL data types, with their bits and number ranges" width="638" height="406" loading="lazy"></a></li>
 <li id="fn:twos">
 <p>Petruzella §3.3, p. 42 (pdf 61): to complement a binary number, change all the 1s to 0s and the 0s to 1s (the 1's complement: 1001 becomes 0110); adding 1 gives the 2's complement, the most common way to express a negative number; a sign bit of 1 means negative, and the PLC stores a negative number entered from a keyboard as a 2's complement. Table 3-3 gives −1 as 1111 1111 1111 1111 and −7 as 1111 1111 1111 1001 in 16 bits.&#160;<a class="footnote-backref" href="#fnref:twos" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:twos" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:twos" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:twos" title="Jump back to footnote 2 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-42.jpg"><img src="ref-petruzella-42.jpg" alt="Petruzella p. 42: §3.3 Negative Numbers, the sign bit and the 1's and 2's complements" width="353" height="582" loading="lazy"></a><a class="cap" href="ref-petruzella-42-table.jpg"><img src="ref-petruzella-42-table.jpg" alt="Petruzella p. 42, Table 3-3: the 1's and 2's complements of +7 to −7, in 4 and 16 bits" width="508" height="383" loading="lazy"></a></li>
 <li id="fn:mal-ex">
 <p>Malvino §6-7, p. 85 (pdf 91): Example 6-6, +5 = 0000 0101 and −5 = 1111 1011; Example 6-7, −24 in a 16-bit word: start from +24 = 0000 0000 0001 1000, take the 2's complement, 1111 1111 1110 1000; Example 6-8, 1111 0001 has the 2's complement 0000 1111 = +15, so it is −15. The summary: the leading bit is the sign bit, 0 for plus and 1 for minus.&#160;<a class="footnote-backref" href="#fnref:mal-ex" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:mal-ex" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:mal-ex" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:mal-ex" title="Jump back to footnote 3 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-85.jpg"><img src="ref-malvino-85.jpg" alt="Malvino p. 85: the Summary, and Examples 6-6, 6-7 and 6-8 with their solutions" width="351" height="965" loading="lazy"></a></li>
 <li id="fn:mal-def">
 <p>Malvino and Brown, <em>Digital Computer Electronics</em> 3e, §6-7, p. 83 (pdf 89): the 2's complement is defined as the new word obtained by adding 1 to the 1's complement, Eq. (6-11).&#160;<a class="footnote-backref" href="#fnref:mal-def" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:mal-def" title="Jump back to footnote 4 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-83.jpg"><img src="ref-malvino-83.jpg" alt="Malvino p. 83: §6-7 2's Complement, the definition and Eq. (6-11)" width="343" height="413" loading="lazy"></a></li>
 <li id="fn:odometer">
 <p>Malvino §6-7, p. 84 (pdf 90), Fig. 6-6: a binary odometer reads 1111, 1110 and 1101 one, two and three miles before it resets to 0000, so these readings stand for −1, −2 and −3; taking the 2's complement twice gives the original word back, so it is the same as changing the sign.&#160;<a class="footnote-backref" href="#fnref:odometer" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:odometer" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:odometer" title="Jump back to footnote 5 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-84.jpg"><img src="ref-malvino-84.jpg" alt="Malvino p. 84: Back to the Odometer, and Double Complement" width="354" height="699" loading="lazy"></a></li>
 <li id="fn:counter">
 <p>Petruzella §8.2, p. 149 (pdf 168): a counter's preset and accumulated values run from −32,768 to +32,767, with negative numbers stored in 2's complement; counting past 32,767 turns on the overflow bit and the count wraps around to −32,768.&#160;<a class="footnote-backref" href="#fnref:counter" title="Jump back to footnote 6 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-149.jpg"><img src="ref-petruzella-149.jpg" alt="Petruzella p. 149: the overflow bit, and the preset and accumulated values of a counter" width="349" height="401" loading="lazy"></a></li>
 <li id="fn:dabble">
 <p>Malvino §1-11, p. 13 (pdf 19): hex-dabble divides by 16 again and again, writing down the remainders: 2479 gives 154 remainder 15 (F), then 9 remainder 10 (A), then a final step, 9 ÷ 16 = 0 remainder 9; read from the last remainder, 2479 = 9AF.&#160;<a class="footnote-backref" href="#fnref:dabble" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:dabble" title="Jump back to footnote 7 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-13.jpg"><img src="ref-malvino-13.jpg" alt="Malvino p. 13: §1-11 Decimal-to-Hexadecimal Conversion, hex-dabble on 2,479" width="338" height="559" loading="lazy"></a></li>
 <li id="fn:div2">
 <p>Petruzella §3.2, p. 41 (pdf 60), Figure 3-6: decimal to binary by dividing by 2; the first remainder goes into the LSB, and the division repeats until the result is 0.&#160;<a class="footnote-backref" href="#fnref:div2" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:div2" title="Jump back to footnote 8 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-41.jpg"><img src="ref-petruzella-41.jpg" alt="Petruzella p. 41, Figure 3-6: converting 47 to binary by dividing by 2" width="351" height="443" loading="lazy"></a></li>
 <li id="fn:analog">
 <p>Petruzella §2.3, p. 26 (pdf 45), Figure 2-25: an analog module stores a temperature probe's range, −100 °C to +200 °C (−10 V to +10 V), as binary units from −32,768 to +32,767.&#160;<a class="footnote-backref" href="#fnref:analog" title="Jump back to footnote 9 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-26.jpg"><img src="ref-petruzella-26.jpg" alt="Petruzella p. 26, Figure 2-25: measuring temperature with an analog module" width="416" height="433" loading="lazy"></a></li>
 <li id="fn:weights">
 <p>Malvino §1-10, p. 12 (pdf 18), Fig. 1-6: the hex weights are 16⁰, 16¹, 16² and 16³; F8E6₁₆ = 15 × 16³ + 8 × 16² + 14 × 16 + 6 = 61,440 + 2,048 + 224 + 6 = 63,718. Petruzella §3.5, p. 43 (pdf 62), Figure 3-9: 1B7 = 1 × 16² + 11 × 16 + 7 = 439.&#160;<a class="footnote-backref" href="#fnref:weights" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:weights" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:weights" title="Jump back to footnote 10 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-12.jpg"><img src="ref-malvino-12.jpg" alt="Malvino p. 12, Fig. 1-6: the hexadecimal weights, and F8E6 converted to 63,718" width="351" height="378" loading="lazy"></a><a class="cap" href="ref-petruzella-43.jpg"><img src="ref-petruzella-43.jpg" alt="Petruzella p. 43, Figure 3-9: the hex number 1B7 converted to 439" width="359" height="310" loading="lazy"></a></li>
 <li id="fn:neg">
 <p>Petruzella §11.6, p. 228 (pdf 247), Figure 11-17: the NEG instruction turns 101 into −101; positive numbers are stored in straight binary, negative numbers as 2's complement.&#160;<a class="footnote-backref" href="#fnref:neg" title="Jump back to footnote 11 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-petruzella-228.jpg"><img src="ref-petruzella-228.jpg" alt="Petruzella p. 228, Figure 11-17: the NEG instruction, and how the result is stored" width="353" height="304" loading="lazy"></a></li>
 <li id="fn:if">
 <p>Kuphaldt, <em>Lessons in Industrial Instrumentation</em> 2.32, §29.15.1, p. 2394 (pdf 2421): IF x = 5 THEN … ENDIF runs the lines inside only when the test is true; in Structured Text (ST), = tests for equality and := assigns a value.&#160;<a class="footnote-backref" href="#fnref:if" title="Jump back to footnote 12 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-kuphaldt-2394.jpg"><img src="ref-kuphaldt-2394.jpg" alt="Kuphaldt p. 2394: Testing values (conditional statements), a pseudocode IF … THEN … ENDIF" width="598" height="529" loading="lazy"></a></li>
 <li id="fn:else">
 <p>Kuphaldt §29.15.2, p. 2400 (pdf 2427): a controller in pseudocode with IF Action = 1 THEN SET Error = SP − PV, ELSE THEN SET Error = PV − SP, ENDIF: one branch or the other runs, depending on the test.&#160;<a class="footnote-backref" href="#fnref:else" title="Jump back to footnote 13 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-kuphaldt-2400.jpg"><img src="ref-kuphaldt-2400.jpg" alt="Kuphaldt p. 2400: the top of the pseudocode for a position algorithm, with IF … ELSE THEN … ENDIF, and the paragraph that explains it" width="598" height="361" loading="lazy"></a></li>
 <li id="fn:a8-3c">
 <p>Your Assignment 8, items 3c and 4c; 4b asked for 45 in binary and hex too.&#160;<a class="footnote-backref" href="#fnref:a8-3c" title="Jump back to footnote 14 in the text">&#8617;</a></p>
 </li>
 <li id="fn:a8-1c">
 <p>Your Assignment 8, item 1c (Malvino Problem 1-29 b). The book prints 1D7B on p. 513 (pdf 518).&#160;<a class="footnote-backref" href="#fnref:a8-1c" title="Jump back to footnote 15 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-513.jpg"><img src="ref-malvino-513.jpg" alt="Malvino p. 513: the printed answers to the odd-numbered problems of Chapter 1" width="343" height="158" loading="lazy"></a></li>
 <li id="fn:a8-1b">
 <p>Your Assignment 8, item 1b (Malvino Problem 1-23 c). The book prints 32,740 on p. 513 (pdf 518).&#160;<a class="footnote-backref" href="#fnref:a8-1b" title="Jump back to footnote 16 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-malvino-513.jpg"><img src="ref-malvino-513.jpg" alt="Malvino p. 513: the printed answers to the odd-numbered problems of Chapter 1" width="343" height="158" loading="lazy"></a></li>
 <li id="fn:a8-2c">
 <p>Your Assignment 8, item 2.&#160;<a class="footnote-backref" href="#fnref:a8-2c" title="Jump back to footnote 17 in the text">&#8617;</a></p>
 </li>
@@ -455,17 +455,17 @@ I &amp;= \frac{22\,000}{(\sqrt{3} \times 600 \times 0.85)} \\[4pt]
 <p>Your Assignment 8, item 5. a) 15,900 kW, with the decimal comma, is right: 15.9 kW.&#160;<a class="footnote-backref" href="#fnref:a8-5b" title="Jump back to footnote 18 in the text">&#8617;</a></p>
 </li>
 <li id="fn:paren">
-<p>Washington, Evans, Fabbroni Martin and Boue, <em>Basic Technical Mathematics</em> SI 11e, §1.7, p. 37: calculators use only parentheses for grouping symbols.&#160;<a class="footnote-backref" href="#fnref:paren" title="Jump back to footnote 19 in the text">&#8617;</a></p>
-</li>
+<p>Washington, Evans, Fabbroni Martin and Boue, <em>Basic Technical Mathematics</em> SI 11e, §1.7, p. 37: calculators use only parentheses for grouping symbols. The EPUB has no page images, so the capture sets its text in type.&#160;<a class="footnote-backref" href="#fnref:paren" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+<a class="cap" href="ref-washington-37.jpg"><img src="ref-washington-37.jpg" alt="Washington §1.7, p. 37: the Learning Tip on symbols of grouping and Example 10, nested parentheses, set in type from the EPUB" width="338" height="446" loading="lazy"></a></li>
 <li id="fn:p3">
 <p>Herman, <em>Delmar's Standard Textbook of Electricity</em> 5e, §27–5, p. 724 (pdf 762): three-phase true power is <span class="nobr"><span class="math">P = \sqrt{3} \times E_{\text{Line}} \times I_{\text{Line}} \times \text{PF}</span>.</span>&#160;<a class="footnote-backref" href="#fnref:p3" title="Jump back to footnote 20 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-delmar-724.jpg"><img src="ref-delmar-724.jpg" alt="Delmar p. 724: §27–5 Watts and VARs, the formulas for three-phase watts" width="535" height="170" loading="lazy"></a></li>
 <li id="fn:a8-w2">
 <p>Your Assignment 8, item W2; the same in your Assignment 7, item 6, and Assignment 5, items 3 and 4.&#160;<a class="footnote-backref" href="#fnref:a8-w2" title="Jump back to footnote 21 in the text">&#8617;</a></p>
 </li>
 <li id="fn:abc">
 <p>Stewart, Redlin and Watson, <em>Precalculus</em> 7e, §6.5, p. 509 (pdf 536): the angles of a triangle are labelled A, B and C, and the lengths of the opposite sides a, b and c.&#160;<a class="footnote-backref" href="#fnref:abc" title="Jump back to footnote 22 in the text">&#8617;</a></p>
-</li>
+<a class="cap" href="ref-stewart-509.jpg"><img src="ref-stewart-509.jpg" alt="Stewart p. 509: The Law of Sines, the labels A, B, C and a, b, c, and Figure 2" width="491" height="281" loading="lazy"></a></li>
 <li id="fn:a8-w1">
 <p>Your Assignment 8, item W1.&#160;<a class="footnote-backref" href="#fnref:a8-w1" title="Jump back to footnote 23 in the text">&#8617;</a></p>
 </li>
