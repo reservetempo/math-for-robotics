@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 9 exercises · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="exercises.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="exercises.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../algebra/index.html">Numbers and algebra</a> › Two&#x27;s complement: negative numbers in a PLC word</nav>
+<p class="kind">Exercises</p><h1>Assignment 9 exercises</h1><p class="meta">Assignment 9 · Fri 18 Dec 2026 · Skills N5, T8, E1, AL2</p><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav><article><h2 id="warm-up">Warm-up</h2>
+<p><strong>W1.</strong> Convert 7000 to hex by dividing by 16. Then check: convert your answer back to decimal.<sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Le bras d'un robot mesure 420 mm (épaule à coude) et l'avant-bras 320 mm (coude à outil). L'outil est à 560 mm de l'épaule. Calculez l'angle au coude, l'angle à l'épaule et l'angle à l'outil. Nommez chaque angle dans votre réponse.<sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<h2 id="exercises">Exercises</h2>
+<p><strong>1.</strong> An 8-bit processor stores numbers as two's complements. Write each one in binary and in hex: &nbsp; <span class="nobr">a) −19</span> &nbsp; <span class="nobr">b) −48</span> &nbsp; <span class="nobr">c) +37</span> &nbsp; <span class="nobr">d) −33.</span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">3</a></sup></p>
+<p><strong>2.</strong> A PLC reads a robot's signed 16-bit position word, in mm, as 1111 1110 0111 0000. &nbsp; <span class="nobr">a) Is the</span> position positive or negative? &nbsp; <span class="nobr">b) What is</span> it, in mm? &nbsp; <span class="nobr">c) Check:</span> write the word in hex, convert it to decimal as plain binary (<span class="nobr"><span class="math">U</span>),</span> and subtract 65 536.<sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">4</a></sup></p>
+<p><strong>3.</strong> Un robot envoie à l'automate un décalage de −750 mm sur l'axe y, dans un mot INT de 16 bits. &nbsp; <span class="nobr">a) Écrivez</span> 750 en hexadécimal, en divisant par 16. &nbsp; <span class="nobr">b) Écrivez</span> le mot de −750 en binaire et en hexadécimal. &nbsp; <span class="nobr">c) Vérifiez :</span> convertissez 65 536 − 750 en hexadécimal, en divisant par 16.<sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">5</a></sup></p>
+<p><strong>4.</strong> A PLC counter adds 1 to its accumulated value on each pulse. The routine below does the same in an INT. &nbsp; <span class="nobr">a) Trace it</span> in a table: pass, pulse, acc after adding 1, the IF test, what it prints. &nbsp; <span class="nobr">b) Write</span> 32 767 and −32 768 as 16-bit words in hex. Which bit makes the second one negative?<sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">6</a></sup></p>
+<pre><code>acc := 32765      // accumulated
+pulse := 0
+WHILE pulse &lt; 4
+  acc := acc + 1
+  IF acc &gt; 32767 THEN  // too big
+    acc := acc - 65536 // wraps
+    PRINT &quot;overflow&quot;
+  END_IF
+  PRINT acc
+  pulse := pulse + 1
+END_WHILE
+</code></pre>
+<p><strong>5.</strong> Un moteur triphasé de convoyeur de 37 kW, avec un facteur de puissance de 0,87, est branché sur une ligne de 600 V (un réseau 347/600 V). &nbsp; <span class="nobr">a) Isolez</span> <span class="math">I</span> dans <span class="nobr"><span class="math">P = \sqrt{3}\,V I \cdot \text{FP}</span>,</span> puis calculez le courant de ligne. &nbsp; <span class="nobr">b) Calculez</span> la tension de phase, <span class="nobr"><span class="math">V_{ph} = V/\sqrt{3}</span>.</span> &nbsp; <span class="nobr">c) Sans</span> la formule, trouvez le courant de ligne d'un moteur de 18,5 kW sur la même ligne, au même FP. Nommez chaque réponse.<sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">7</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Retests your Assignment 8, items 1b, 1c, 3c and 4c: divide until the quotient is 0, read the remainders from the last one up, and use 16³ = 4096 to check. Review: <a href="index.html#items-3c-and-4c-the-first-remainder-goes-on-the-right">items 3c and 4c</a>, <a href="index.html#item-1c-divide-until-the-quotient-is-0">item 1c</a> and <a href="index.html#item-1b-16-256-4096">item 1b</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>Retests your Assignment 8, item W2, and Assignment 7, item 6: the angles at the elbow, the shoulder and the tool, by name. Keep every digit of the elbow angle (your Assignment 8, item W1). Review: <a href="index.html#w2-name-each-angle">lesson §4, W2</a> and <a href="../../trigonometry/law-of-cosines/index.html#example-2-the-elbow-angle-from-three-lengths-sss">the elbow angle from three lengths</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Malvino and Brown, <em>Digital Computer Electronics</em> 3e, Problem 6-9, p. 89 (pdf 95). The answers are in <em>Answers to Odd-Numbered Problems</em>, p. 514 (pdf 519). Write each number in binary by dividing by 2 (your Assignment 8, item 3c). Method: <a href="index.html#example-2-a-negative-offset-as-a-word">lesson Example 2</a>.&#160;<a class="footnote-backref" href="#fnref:p1" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>c) retests your Assignment 8, item 1b: 16³ = 4096. Method: <a href="index.html#example-1-a-freezer-temperature-word">lesson Example 1</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>a) and c) retest your Assignment 8, items 1c and 3c. Method: <a href="index.html#example-2-a-negative-offset-as-a-word">lesson Example 2</a>.&#160;<a class="footnote-backref" href="#fnref:p3" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>Petruzella, <em>Programmable Logic Controllers</em> (2025), §8.2, p. 149 (pdf 168): a counter's accumulated value runs from −32,768 to +32,767; counting past 32,767 turns on the overflow bit and the count wraps around to −32,768. One row per pass, until the test pulse &lt; 4 is false. Method: <a href="index.html#example-3-the-sign-test-pseudocode">lesson Example 3</a> and <a href="../binary-hex-bcd/index.html#example-3-a-loop-that-finds-the-bits-pseudocode">the loop of Assignment 8</a>.&#160;<a class="footnote-backref" href="#fnref:p4" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Herman, <em>Delmar's Standard Textbook of Electricity</em> 5e, §27–5, p. 724 (pdf 762): <span class="nobr"><span class="math">P = \sqrt{3} \times E_{\text{Line}} \times I_{\text{Line}} \times \text{PF}</span>;</span> §27–2, p. 719 (pdf 757): in a wye connection, <span class="math">E_{\text{Phase}} = E_{\text{Line}}/1.732</span> (Figure 27-7: 208 V line, 120 V phase). Retests your Assignment 8, item 5b: brackets around the whole denominator. Review: <a href="index.html#item-5b-brackets-around-the-denominator">lesson §4, item 5b</a>.&#160;<a class="footnote-backref" href="#fnref:p5" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></article><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>

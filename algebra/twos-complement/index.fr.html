@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complément à deux : les nombres négatifs dans un mot d&#x27;automate · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="index.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../algebra/index.html">Nombres et algèbre</a> › Complément à deux : les nombres négatifs dans un mot d&#x27;automate</nav>
+<p class="kind">Leçon</p><h1>Complément à deux : les nombres négatifs dans un mot d&#x27;automate</h1><p class="meta">Devoir 9 · ven. 18 déc. 2026 · Compétences N5, T8, E1, AL2</p><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="exercises.fr.html">Exercices</a></nav><article><h2 id="1-les-formules">1. Les formules</h2>
+<h3 id="le-bit-de-signe">Le bit de signe</h3>
+<p>Dans un mot signé, le bit du haut compte en négatif.<sup id="fnref:int"><a class="footnote-ref" href="#fn:int">1</a></sup><sup id="fnref:twos"><a class="footnote-ref" href="#fn:twos">2</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 150" role="img" aria-label="L'octet 1111 1010. Au-dessus de chaque case, son numéro de bit i, de 7 à gauche à 0 à droite. Dans chaque case, le chiffre. Sous chaque case, son poids : moins 128 pour le bit 7, le bit de signe, puis 64, 32, 16, 8, 4, 2, 1. Les bits à 1 valent moins 128, 64, 32, 16, 8 et 2">
+<text class="a" x="22" y="34" text-anchor="middle">i</text>
+<text class="a" x="22" y="67" text-anchor="middle">dᵢ</text>
+<text class="s" x="62" y="34" text-anchor="middle">7</text>
+<text class="s" x="100" y="34" text-anchor="middle">6</text>
+<text class="s" x="138" y="34" text-anchor="middle">5</text>
+<text class="s" x="176" y="34" text-anchor="middle">4</text>
+<text class="s" x="224" y="34" text-anchor="middle">3</text>
+<text class="s" x="262" y="34" text-anchor="middle">2</text>
+<text class="s" x="300" y="34" text-anchor="middle">1</text>
+<text class="s" x="338" y="34" text-anchor="middle">0</text>
+<rect class="k" x="45" y="44" width="34" height="34"/>
+<rect class="d" x="83" y="44" width="34" height="34"/>
+<rect class="d" x="121" y="44" width="34" height="34"/>
+<rect class="d" x="159" y="44" width="34" height="34"/>
+<rect class="d" x="207" y="44" width="34" height="34"/>
+<rect class="l" x="245" y="44" width="34" height="34"/>
+<rect class="d" x="283" y="44" width="34" height="34"/>
+<rect class="l" x="321" y="44" width="34" height="34"/>
+<text class="a" x="62" y="67" text-anchor="middle">1</text>
+<text x="100" y="67" text-anchor="middle">1</text>
+<text x="138" y="67" text-anchor="middle">1</text>
+<text x="176" y="67" text-anchor="middle">1</text>
+<text x="224" y="67" text-anchor="middle">1</text>
+<text x="262" y="67" text-anchor="middle">0</text>
+<text x="300" y="67" text-anchor="middle">1</text>
+<text x="338" y="67" text-anchor="middle">0</text>
+<text class="a" x="62" y="100" text-anchor="middle">−128</text>
+<text class="s" x="100" y="100" text-anchor="middle">64</text>
+<text class="s" x="138" y="100" text-anchor="middle">32</text>
+<text class="s" x="176" y="100" text-anchor="middle">16</text>
+<text class="s" x="224" y="100" text-anchor="middle">8</text>
+<text class="s" x="262" y="100" text-anchor="middle">4</text>
+<text class="s" x="300" y="100" text-anchor="middle">2</text>
+<text class="s" x="338" y="100" text-anchor="middle">1</text>
+<text class="a" x="62" y="126" text-anchor="start">bit de signe</text>
+</svg>
+<figcaption><span class="math">1111\,1010_2 = -128 + 64 + 32 + 16 + 8 + 2 = -6</span></figcaption>
+</figure>
+
+<p><span class="math display">N = -d_{15}\,2^{15} + d_{14}\,2^{14} + \dots + d_1\,2 + d_0</span></p>
+<ul>
+<li><span class="math">N</span> : la valeur d'un mot signé de 16 bits (un INT), de −32 768 à 32 767.<sup id="fnref2:int"><a class="footnote-ref" href="#fn:int">1</a></sup></li>
+<li><span class="math">d_{15}</span> : le bit 15, le <strong>bit de signe</strong> (<em>sign bit</em>, le bit de poids fort) : 0 pour plus, 1 pour moins. Il pèse <span class="nobr"><span class="math">-2^{15} = -32\,768</span>.</span> Dans un octet, le bit 7 pèse −128 (figure).<sup id="fnref3:twos"><a class="footnote-ref" href="#fn:twos">2</a></sup><sup id="fnref:mal-ex"><a class="footnote-ref" href="#fn:mal-ex">3</a></sup></li>
+</ul>
+<h3 id="changer-le-signe-inverser-puis-ajouter-1">Changer le signe : inverser, puis ajouter 1</h3>
+<p>Pour obtenir <span class="nobr"><span class="math">-N</span>,</span> inversez chaque bit de <span class="nobr"><span class="math">N</span>,</span> puis ajoutez 1.<sup id="fnref2:twos"><a class="footnote-ref" href="#fn:twos">2</a></sup><sup id="fnref:mal-def"><a class="footnote-ref" href="#fn:mal-def">4</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 150" role="img" aria-label="Trois lignes. N vaut 0000 0110, soit 6. En inversant chaque bit, on obtient N barre, 1111 1001. En ajoutant 1, on obtient 1111 1010, soit moins 6">
+<text class="a" x="40" y="32" text-anchor="middle">N</text>
+<text x="190" y="32" text-anchor="middle">0000 0110</text>
+<text class="s" x="300" y="32" text-anchor="start">= 6</text>
+<path class="l" d="M190 40 V56"/>
+<path class="hl" d="M185 54 L195 54 L190 63 Z"/>
+<text class="s" x="204" y="54" text-anchor="start">inverser chaque bit</text>
+<text class="a" x="40" y="82" text-anchor="middle">N̄</text>
+<text x="190" y="82" text-anchor="middle">1111 1001</text>
+<path class="l" d="M190 90 V106"/>
+<path class="hl" d="M185 104 L195 104 L190 113 Z"/>
+<text class="s" x="204" y="104" text-anchor="start">ajouter 1</text>
+<text class="a" x="40" y="132" text-anchor="middle">N̄ + 1</text>
+<text class="a" x="190" y="132" text-anchor="middle">1111 1010</text>
+<text class="a" x="300" y="132" text-anchor="start">= −6</text>
+</svg>
+<figcaption><span class="math">-6 = \overline{0000\,0110} + 1 = 1111\,1010</span></figcaption>
+</figure>
+
+<p><span class="math display">-N = \overline{N} + 1</span></p>
+<ul>
+<li><span class="math">\overline{N}</span> (« N barre ») : <span class="math">N</span> avec chaque bit inversé, 0 ↔ 1 : le <strong>complément à un</strong> (<em>1's complement</em>).</li>
+<li><span class="math">\overline{N} + 1</span> : le <strong>complément à deux</strong> (<em>2's complement</em>) de <span class="nobr"><span class="math">N</span>,</span> qui vaut <span class="nobr"><span class="math">-N</span>.</span> Faites-le deux fois et <span class="math">N</span> revient.<sup id="fnref2:odometer"><a class="footnote-ref" href="#fn:odometer">5</a></sup></li>
+</ul>
+<h3 id="un-mot-lu-sans-son-signe">Un mot lu sans son signe</h3>
+<p>Lu comme du binaire ordinaire, un mot négatif donne un nombre de 32 768 à 65 535 : soustrayez 65 536.<sup id="fnref:odometer"><a class="footnote-ref" href="#fn:odometer">5</a></sup><sup id="fnref:counter"><a class="footnote-ref" href="#fn:counter">6</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 230" role="img" aria-label="Les mots de 16 bits sur un cercle, comme un odomètre. En tournant dans le sens horaire à partir de 0000, qui vaut 0, les mots montent jusqu'à 7FFF, qui vaut 32 767. Le mot suivant, 8000, vaut moins 32 768. Les mots montent ensuite jusqu'à FFFF, qui vaut moins 1, juste avant 0000">
+<circle class="l" cx="190" cy="115" r="80"/>
+<circle class="hl" cx="190" cy="35" r="4"/>
+<circle class="hl" cx="162.6" cy="39.8" r="4"/>
+<circle class="hl" cx="217.4" cy="190.2" r="4"/>
+<circle class="hl" cx="162.6" cy="190.2" r="4"/>
+<text x="196" y="24" text-anchor="start">0000</text>
+<text x="154" y="30" text-anchor="end">FFFF</text>
+<text x="228" y="212" text-anchor="start">7FFF</text>
+<text x="152" y="212" text-anchor="end">8000</text>
+<text class="a" x="192" y="62" text-anchor="middle">0</text>
+<text class="a" x="160" y="66" text-anchor="middle">−1</text>
+<text class="a" x="196" y="152" text-anchor="start">32 767</text>
+<text class="a" x="184" y="152" text-anchor="end">−32 768</text>
+<path class="hl" d="M264 108 L276 108 L270 120 Z"/>
+<text class="a" x="282" y="119" text-anchor="start">+1</text>
+<text class="s" x="8" y="108" text-anchor="start">dehors : U</text>
+<text class="s" x="8" y="126" text-anchor="start">dedans : N</text>
+</svg>
+<figcaption><span class="math">\text{FFFF}_{16}</span> : <span class="nobr"><span class="math">U = 65\,535</span>,</span> donc <span class="nobr"><span class="math">N = 65\,535 - 65\,536 = -1</span>.</span></figcaption>
+</figure>
+
+<p><span class="math display">N = U - 65\,536 \qquad (U \ge 32\,768)</span></p>
+<ul>
+<li><span class="math">U</span> : le mot lu comme du binaire ordinaire (non signé, <em>unsigned</em>), de 0 à 65 535.</li>
+<li><span class="math">65\,536 = 2^{16}</span> : un de plus que le plus grand mot de 16 bits, FFFF.</li>
+</ul>
+<details class="derive">
+<summary><span class="show">Voir la démonstration</span><span class="hide">Masquer la démonstration</span></summary>
+<div class="derivation">
+<p>Additionnez <span class="math">N</span> et <span class="math">\overline{N} + 1</span> dans un octet :<sup id="fnref3:odometer"><a class="footnote-ref" href="#fn:odometer">5</a></sup><sup id="fnref2:mal-ex"><a class="footnote-ref" href="#fn:mal-ex">3</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 125" role="img" aria-label="Une addition. 0000 0110, soit N, plus 1111 1010, soit N barre plus 1, donne 1 0000 0000. Le neuvième bit, le 1 à gauche, n'entre pas dans l'octet et se perd : il reste 0000 0000">
+<text class="a" x="60" y="30" text-anchor="end">N</text>
+<text x="250" y="30" text-anchor="end">0000 0110</text>
+<text class="a" x="60" y="60" text-anchor="end">N̄ + 1</text>
+<text x="158" y="60" text-anchor="middle">+</text>
+<text x="250" y="60" text-anchor="end">1111 1010</text>
+<path class="l" d="M150 70 H256"/>
+<text class="a" x="160" y="96" text-anchor="middle">1</text>
+<path class="l" d="M151 101 L169 80"/>
+<text x="250" y="96" text-anchor="end">0000 0000</text>
+<text class="s" x="160" y="118" text-anchor="middle">9e bit : perdu</text>
+</svg>
+<figcaption>Un octet garde 8 bits, donc <span class="math">2^8 = 1\,0000\,0000</span> y vaut 0.</figcaption>
+</figure>
+<p><span class="math display">\begin{aligned}
+N + \overline{N} &amp;= 1111\,1111 = 2^8 - 1 \\[4pt]
+\overline{N} + 1 &amp;= 2^8 - N \\[4pt]
+N + (\overline{N} + 1) &amp;= 2^8 \to 0
+\end{aligned}</span></p>
+<p>Donc <span class="math">\overline{N} + 1</span> agit comme <span class="nobr"><span class="math">-N</span>.</span> Lu comme du binaire ordinaire, il vaut <span class="nobr"><span class="math">U = 2^8 - N</span>,</span> donc sa valeur est <span class="math">U - 2^8</span> ; le bit 7 seul donne <span class="math">128 - 256 = -128</span> :<sup id="fnref2:mal-def"><a class="footnote-ref" href="#fn:mal-def">4</a></sup></p>
+<p><span class="math display">\begin{aligned}
+1111\,1010_2 &amp;= 250 = 256 - 6 \\[4pt]
+-6 &amp;= 250 - 256
+\end{aligned}</span></p>
+<p>Dans un mot de 16 bits, c'est pareil avec <span class="nobr"><span class="math">2^{16} = 65\,536</span>.</span></p>
+</div>
+</details>
+<h2 id="2-dans-quel-sens">2. Dans quel sens</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vous avez</th>
+<th>Faites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>un mot avec le bit 15 à 0</td>
+<td>positif : lisez-le comme d'habitude<sup id="fnref3:mal-ex"><a class="footnote-ref" href="#fn:mal-ex">3</a></sup></td>
+</tr>
+<tr>
+<td>un mot avec le bit 15 à 1</td>
+<td>inversez, ajoutez 1, lisez <span class="nobr"><span class="math">N</span>,</span> écrivez <span class="math">-N</span> ; ou <span class="math">U - 65\,536</span><sup id="fnref4:twos"><a class="footnote-ref" href="#fn:twos">2</a></sup></td>
+</tr>
+<tr>
+<td>un nombre <span class="math">-N</span> à écrire</td>
+<td><span class="math">N</span> sur 16 bits, puis inversez et ajoutez 1<sup id="fnref4:mal-ex"><a class="footnote-ref" href="#fn:mal-ex">3</a></sup></td>
+</tr>
+<tr>
+<td>décimal → hexadécimal ou binaire</td>
+<td>divisez par 16 (ou 2) jusqu'à un quotient de 0 ; le premier reste est le chiffre de droite<sup id="fnref2:dabble"><a class="footnote-ref" href="#fn:dabble">7</a></sup><sup id="fnref2:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-trois-exemples-resolus">3. Trois exemples résolus</h2>
+<h3 id="exemple-1-le-mot-de-temperature-dun-congelateur">Exemple 1 : le mot de température d'un congélateur</h3>
+<p>Le mot d'entrée analogique d'un automate, pour un tunnel de congélation, indique FF06 (hexadécimal), en dixièmes de degré. Quelle est la température ?<sup id="fnref:analog"><a class="footnote-ref" href="#fn:analog">9</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 130" role="img" aria-label="Le mot de 16 bits 1111 1111 0000 0110, le bit 15 à gauche. Sous les quatre groupes de quatre bits, les chiffres hexadécimaux F, F, 0 et 6. Le bit 15 est à 1, donc le mot est négatif. Lu comme du binaire ordinaire, il vaut 65 286">
+<rect class="k" x="12.5" y="38" width="19" height="26"/><rect class="d" x="33.5" y="38" width="19" height="26"/><rect class="d" x="54.5" y="38" width="19" height="26"/><rect class="d" x="75.5" y="38" width="19" height="26"/>
+<rect class="d" x="104.5" y="38" width="19" height="26"/><rect class="d" x="125.5" y="38" width="19" height="26"/><rect class="d" x="146.5" y="38" width="19" height="26"/><rect class="d" x="167.5" y="38" width="19" height="26"/>
+<rect class="l" x="196.5" y="38" width="19" height="26"/><rect class="l" x="217.5" y="38" width="19" height="26"/><rect class="l" x="238.5" y="38" width="19" height="26"/><rect class="l" x="259.5" y="38" width="19" height="26"/>
+<rect class="l" x="288.5" y="38" width="19" height="26"/><rect class="d" x="309.5" y="38" width="19" height="26"/><rect class="d" x="330.5" y="38" width="19" height="26"/><rect class="l" x="351.5" y="38" width="19" height="26"/>
+<text class="s" x="22" y="30" text-anchor="middle">15</text><text class="s" x="361" y="30" text-anchor="middle">0</text>
+<text class="a" x="22" y="56" text-anchor="middle">1</text><text x="43" y="56" text-anchor="middle">1</text><text x="64" y="56" text-anchor="middle">1</text><text x="85" y="56" text-anchor="middle">1</text>
+<text x="114" y="56" text-anchor="middle">1</text><text x="135" y="56" text-anchor="middle">1</text><text x="156" y="56" text-anchor="middle">1</text><text x="177" y="56" text-anchor="middle">1</text>
+<text x="206" y="56" text-anchor="middle">0</text><text x="227" y="56" text-anchor="middle">0</text><text x="248" y="56" text-anchor="middle">0</text><text x="269" y="56" text-anchor="middle">0</text>
+<text x="298" y="56" text-anchor="middle">0</text><text x="319" y="56" text-anchor="middle">1</text><text x="340" y="56" text-anchor="middle">1</text><text x="361" y="56" text-anchor="middle">0</text>
+<path class="l" d="M13 72 V78 H94 V72 M105 72 V78 H186 V72 M197 72 V78 H278 V72 M289 72 V78 H370 V72"/>
+<text class="a" x="53.5" y="98" text-anchor="middle">F</text>
+<text class="a" x="145.5" y="98" text-anchor="middle">F</text>
+<text class="a" x="237.5" y="98" text-anchor="middle">0</text>
+<text class="a" x="329.5" y="98" text-anchor="middle">6</text>
+<text class="a" x="12" y="122" text-anchor="start">bit 15 = 1 : négatif</text>
+<text class="s" x="371" y="122" text-anchor="end">U = 65 286</text>
+</svg>
+<figcaption>Les numéros de bit au-dessus, les chiffres hexadécimaux en dessous.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+\text{FF06}_{16} &amp;= 1111\,1111\,0000\,0110 \\[4pt]
+\text{inversé} &amp;= 0000\,0000\,1111\,1001 \\
+&amp;= \text{00F9}_{16} = 249 \\[4pt]
+\text{inversé} + 1 &amp;= 250 \\[4pt]
+\text{mot} &amp;= -250 \text{ dixièmes} \\
+&amp;= \mathbf{-25{,}0^\circ C}
+\end{aligned}</span></p>
+<p>Vérification : <span class="nobr"><span class="math">U = 65\,286</span>,</span> et <span class="math">65\,286 - 65\,536 = -250</span> ✓.<sup id="fnref:weights"><a class="footnote-ref" href="#fn:weights">10</a></sup></p>
+<h3 id="exemple-2-un-decalage-negatif-dans-un-mot">Exemple 2 : un décalage négatif dans un mot</h3>
+<p>Un robot envoie à l'automate un décalage (<em>offset</em>) en x de −300 mm, dans un INT. Écrivez le mot en binaire et en hexadécimal.<sup id="fnref:neg"><a class="footnote-ref" href="#fn:neg">11</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 150" role="img" aria-label="On divise 300 par 16 jusqu'à un quotient de 0. 300 égale 16 fois 18 plus 12, donc le reste r vaut 12, écrit C. 18 égale 16 fois 1 plus 2. 1 égale 16 fois 0 plus 1 : le quotient q vaut 0, on s'arrête. Une flèche remonte la colonne des restes : lisez-les du dernier vers le haut, 1, 2, C">
+<text class="s" x="30" y="18" text-anchor="start">n = 16 × q + r</text>
+<text class="s" x="250" y="18" text-anchor="middle">r</text>
+<text x="30" y="46" text-anchor="start">300 = 16 × 18 + 12</text>
+<text x="30" y="78" text-anchor="start">18 = 16 × 1 + 2</text>
+<text x="30" y="110" text-anchor="start">1 = 16 × 0 + 1</text>
+<text class="a" x="250" y="46" text-anchor="middle">C</text>
+<text class="a" x="250" y="78" text-anchor="middle">2</text>
+<text class="a" x="250" y="110" text-anchor="middle">1</text>
+<text class="a" x="30" y="138" text-anchor="start">q = 0 : arrêt</text>
+<path class="k" d="M285 112 V40"/>
+<path class="ha" d="M279 42 L291 42 L285 30 Z"/>
+<text class="a" x="298" y="72" text-anchor="start">de bas</text>
+<text class="a" x="298" y="90" text-anchor="start">en haut</text>
+</svg>
+<figcaption><span class="math">300 = \text{12C}_{16}</span> : le premier reste, C, est le chiffre de droite.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+300 &amp;= \text{012C}_{16} \\
+&amp;= 0000\,0001\,0010\,1100 \\[4pt]
+\text{inversé} &amp;= 1111\,1110\,1101\,0011 \\[4pt]
++1 &amp;= 1111\,1110\,1101\,0100 \\
+&amp;= \mathbf{FED4_{16}}
+\end{aligned}</span></p>
+<p>Vérification : <span class="nobr"><span class="math">65\,536 - 300 = 65\,236</span>,</span> et <span class="math">\text{FED4}_{16} = 15 \times 4096 + 14 \times 256 + 13 \times 16 + 4 = 65\,236</span> ✓.<sup id="fnref2:weights"><a class="footnote-ref" href="#fn:weights">10</a></sup></p>
+<h3 id="exemple-3-le-test-du-signe-pseudocode">Exemple 3 : le test du signe (pseudocode)</h3>
+<p>Le programme reçoit le mot de l'exemple 1 comme un nombre ordinaire, <code>brut</code>. Ce SI … SINON lui donne son signe. Une seule branche s'exécute.<sup id="fnref:if"><a class="footnote-ref" href="#fn:if">12</a></sup><sup id="fnref:else"><a class="footnote-ref" href="#fn:else">13</a></sup></p>
+<pre><code>brut := 65286   // FF06 sans signe
+SI brut &gt;= 32768 ALORS // négatif
+  valeur := brut - 65536
+SINON
+  valeur := brut
+FIN SI
+AFFICHER valeur // en dixièmes
+</code></pre>
+<p>Deux exécutions, une ligne chacune :</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: center;">brut</th>
+<th style="text-align: center;">brut &gt;= 32768</th>
+<th style="text-align: center;">S'exécute</th>
+<th style="text-align: center;">valeur</th>
+<th style="text-align: center;">Affiche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">65 286</td>
+<td style="text-align: center;">vrai</td>
+<td style="text-align: center;">ALORS</td>
+<td style="text-align: center;">−250</td>
+<td style="text-align: center;">−250</td>
+</tr>
+<tr>
+<td style="text-align: center;">215</td>
+<td style="text-align: center;">faux</td>
+<td style="text-align: center;">SINON</td>
+<td style="text-align: center;">215</td>
+<td style="text-align: center;">215</td>
+</tr>
+</tbody>
+</table></div>
+<p>Donc <strong>−25,0 °C</strong>, puis <strong>21,5 °C</strong>.</p>
+<h2 id="4-revision-du-devoir-8">4. Révision du devoir 8</h2>
+<h3 id="items-3c-et-4c-le-premier-reste-va-a-droite">Items 3c et 4c : le premier reste va à droite</h3>
+<figure class="fig photo"><img src="a8-3c.jpg" alt="Item 3 manuscrit, avec les divisions de 407 et la réponse c) 0001 1101 0011 encerclée en rouge" loading="lazy"></figure>
+
+<figure class="fig photo"><img src="a8-4c.jpg" alt="Item 4c manuscrit, avec la réponse D2 en base 16 encerclée en rouge" loading="lazy"></figure>
+
+<p>Le premier reste est le bit 0, le chiffre de droite : lisez les divisions de bas en haut.<sup id="fnref:a8-3c"><a class="footnote-ref" href="#fn:a8-3c">14</a></sup><sup id="fnref:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup></p>
+<p><span class="math display">\begin{aligned}
+407 &amp;\to 1, 1, 1, 0, 1, 0, 0, 1, 1 \\
+&amp;\quad (\text{bit 0 d'abord}) \\[4pt]
+407 &amp;= \mathbf{0001\,1001\,0111_2} \\[4pt]
+45 &amp;= 16 \times 2 + 13 \\
+\text{bit 0} &amp;= \text{D}, \ \text{bit 1} = 2 \\[4pt]
+45 &amp;= \mathbf{2D_{16}} = 0010\,1101_2
+\end{aligned}</span></p>
+<h3 id="item-1c-divisez-jusqua-un-quotient-de-0">Item 1c : divisez jusqu'à un quotient de 0</h3>
+<figure class="fig photo"><img src="a8-1c.jpg" alt="Item 1c manuscrit, la division de 7547 par 16, avec la réponse D7B encerclée en rouge" loading="lazy"></figure>
+
+<p>Encore une étape : <span class="nobr"><span class="math">1 \div 16 = 0</span>,</span> reste 1.<sup id="fnref:a8-1c"><a class="footnote-ref" href="#fn:a8-1c">15</a></sup><sup id="fnref:dabble"><a class="footnote-ref" href="#fn:dabble">7</a></sup></p>
+<p><span class="math display">\begin{aligned}
+7547 &amp;= 16 \times 471 + 11 \ (\text{B}) \\
+471 &amp;= 16 \times 29 + 7 \\
+29 &amp;= 16 \times 1 + 13 \ (\text{D}) \\
+1 &amp;= 16 \times 0 + 1 \\[4pt]
+7547 &amp;= \mathbf{1D7B_{16}}
+\end{aligned}</span></p>
+<h3 id="item-1b-16-256-4096">Item 1b : 16 × 256 = 4096</h3>
+<figure class="fig photo"><img src="a8-1b.jpg" alt="Item 1b manuscrit, avec le poids 4016 encerclé en rouge" loading="lazy"></figure>
+
+<p><span class="nobr"><span class="math">16^3 = 16 \times 256 = 4096</span>.</span><sup id="fnref:a8-1b"><a class="footnote-ref" href="#fn:a8-1b">16</a></sup><sup id="fnref3:weights"><a class="footnote-ref" href="#fn:weights">10</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\text{7FE4}_{16} &amp;= 7 \times 4096 + 15 \times 256 \\
+&amp;\quad + 14 \times 16 + 4 \\[4pt]
+&amp;= \mathbf{32\,740}
+\end{aligned}</span></p>
+<h3 id="item-2c-chaque-bit-a-1-dans-la-somme">Item 2c : chaque bit à 1 dans la somme</h3>
+<figure class="fig photo"><img src="a8-2c.jpg" alt="Item 2 manuscrit, b) et c), avec la somme 2588 encerclée en rouge" loading="lazy"></figure>
+
+<p><span class="math">2^{14} = 16\,384</span> a été oublié : <span class="nobr"><span class="math">2588 + 16\,384 = \mathbf{18\,972}</span>.</span> Vérification avec a) : <span class="math">\text{4A1C}_{16}</span> commence à <span class="nobr"><span class="math">4 \times 4096 = 16\,384</span>.</span><sup id="fnref:a8-2c"><a class="footnote-ref" href="#fn:a8-2c">17</a></sup></p>
+<h3 id="item-5b-des-parentheses-autour-du-denominateur">Item 5b : des parenthèses autour du dénominateur</h3>
+<figure class="fig photo"><img src="a8-5b.jpg" alt="Item 5 manuscrit, avec le courant de ligne 36,58 A encerclé en rouge" loading="lazy"></figure>
+
+<p>La calculatrice a fait <span class="nobr"><span class="math">0{,}85 \times \sqrt{3} + 600 = 601{,}47</span>.</span><sup id="fnref:a8-5b"><a class="footnote-ref" href="#fn:a8-5b">18</a></sup><sup id="fnref:paren"><a class="footnote-ref" href="#fn:paren">19</a></sup><sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">20</a></sup></p>
+<p><span class="math display">\begin{aligned}
+I &amp;= \frac{22\,000}{(\sqrt{3} \times 600 \times 0{,}85)} \\[4pt]
+&amp;= \frac{22\,000}{883{,}35} = \mathbf{24{,}91\,A}
+\end{aligned}</span></p>
+<p>Vérification avec a) : 18 A donnent 15,9 kW, donc 22 kW demandent environ <span class="nobr"><span class="math">18 \times 22/15{,}9 = 24{,}9\,\text{A}</span>.</span></p>
+<h3 id="w2-nommez-chaque-angle">W2 : nommez chaque angle</h3>
+<figure class="fig photo"><img src="a8-w2.jpg" alt="W2 manuscrit, avec B = 36,87° et A = 53,13° encerclés en rouge" loading="lazy"></figure>
+
+<p>Chaque angle fait face à son côté : <span class="math">B</span> est en face de l'avant-bras de 300 mm, donc à l'épaule.<sup id="fnref:a8-w2"><a class="footnote-ref" href="#fn:a8-w2">21</a></sup><sup id="fnref:abc"><a class="footnote-ref" href="#fn:abc">22</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\text{coude } C &amp;= \mathbf{90^\circ} \\
+\text{épaule } B &amp;= \mathbf{36{,}87^\circ} \\
+\text{outil } A &amp;= \mathbf{53{,}13^\circ} \\[4pt]
+\text{somme} &amp;= 180{,}00^\circ
+\end{aligned}</span></p>
+<h3 id="w1-gardez-tous-les-chiffres-de-c">W1 : gardez tous les chiffres de C</h3>
+<figure class="fig photo"><img src="a8-w1.jpg" alt="W1 manuscrit, avec c = 417,70 mm encerclé en rouge" loading="lazy"></figure>
+
+<p><span class="nobr"><span class="math">C = 24{,}9594^\circ</span>,</span> pas <span class="math">24{,}96^\circ</span> : <span class="nobr"><span class="math">c = \mathbf{417{,}69\,mm}</span>.</span><sup id="fnref:a8-w1"><a class="footnote-ref" href="#fn:a8-w1">23</a></sup></p>
+<h2 id="vocabulaire">Vocabulaire</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>complément à deux, complément à un</td>
+<td>two's complement, one's complement</td>
+</tr>
+<tr>
+<td>bit de signe, signé, non signé</td>
+<td>sign bit, signed, unsigned</td>
+</tr>
+<tr>
+<td>inverser un bit</td>
+<td>to flip (invert) a bit</td>
+</tr>
+<tr>
+<td>entier (INT), compteur, dépassement</td>
+<td>integer (INT), counter, overflow</td>
+</tr>
+<tr>
+<td>décalage</td>
+<td>offset</td>
+</tr>
+<tr>
+<td>congélateur</td>
+<td>freezer</td>
+</tr>
+<tr>
+<td>tension de phase, courant de ligne</td>
+<td>phase voltage, line current</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:int">
+<p>Petruzella, <em>Programmable Logic Controllers</em> (2025), §2.7, p. 31 (pdf 50), Figure 2-32 : un INT (entier, un mot de 16 bits) va de −32 768 à 32 767 ; un SINT (un octet, 8 bits) de −128 à 127 ; un DINT (32 bits) de −2 147 483 648 à 2 147 483 647.&#160;<a class="footnote-backref" href="#fnref:int" title="Retour à la note 1 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:int" title="Retour à la note 1 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:twos">
+<p>Petruzella §3.3, p. 42 (pdf 61) : pour complémenter un nombre binaire, on change tous les 1 en 0 et les 0 en 1 (le complément à un : 1001 devient 0110) ; en ajoutant 1, on obtient le complément à deux, la façon la plus courante d'écrire un nombre négatif ; un bit de signe à 1 veut dire négatif, et l'automate garde un nombre négatif entré au clavier en complément à deux. La Table 3-3 donne −1 = 1111 1111 1111 1111 et −7 = 1111 1111 1111 1001 sur 16 bits.&#160;<a class="footnote-backref" href="#fnref:twos" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:twos" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:twos" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:twos" title="Retour à la note 2 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:mal-ex">
+<p>Malvino §6-7, p. 85 (pdf 91) : Example 6-6, +5 = 0000 0101 et −5 = 1111 1011 ; Example 6-7, −24 dans un mot de 16 bits : on part de +24 = 0000 0000 0001 1000, puis on prend le complément à deux, 1111 1111 1110 1000 ; Example 6-8, 1111 0001 a pour complément à deux 0000 1111 = +15, donc il vaut −15. Le résumé : le bit de tête est le bit de signe, 0 pour plus et 1 pour moins.&#160;<a class="footnote-backref" href="#fnref:mal-ex" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:mal-ex" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:mal-ex" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:mal-ex" title="Retour à la note 3 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:mal-def">
+<p>Malvino et Brown, <em>Digital Computer Electronics</em> 3<sup>e</sup> éd., §6-7, p. 83 (pdf 89) : le complément à deux est défini comme le mot obtenu en ajoutant 1 au complément à un, éq. (6-11).&#160;<a class="footnote-backref" href="#fnref:mal-def" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:mal-def" title="Retour à la note 4 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:odometer">
+<p>Malvino §6-7, p. 84 (pdf 90), Fig. 6-6 : un odomètre binaire indique 1111, 1110 et 1101 un, deux et trois milles avant de revenir à 0000, donc ces lectures représentent −1, −2 et −3 ; prendre le complément à deux deux fois redonne le mot de départ, ce qui revient à changer le signe.&#160;<a class="footnote-backref" href="#fnref:odometer" title="Retour à la note 5 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:odometer" title="Retour à la note 5 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:odometer" title="Retour à la note 5 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:counter">
+<p>Petruzella §8.2, p. 149 (pdf 168) : la consigne et la valeur accumulée d'un compteur vont de −32 768 à +32 767, les nombres négatifs gardés en complément à deux ; compter au-delà de 32 767 active le bit de dépassement (<em>overflow</em>), et le compte repart à −32 768.&#160;<a class="footnote-backref" href="#fnref:counter" title="Retour à la note 6 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:dabble">
+<p>Malvino §1-11, p. 13 (pdf 19) : la méthode <em>hex-dabble</em> divise par 16 encore et encore et note les restes : 2479 donne 154 reste 15 (F), puis 9 reste 10 (A), puis une dernière étape, 9 ÷ 16 = 0 reste 9 ; lu à partir du dernier reste, 2479 = 9AF.&#160;<a class="footnote-backref" href="#fnref:dabble" title="Retour à la note 7 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:dabble" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:div2">
+<p>Petruzella §3.2, p. 41 (pdf 60), Figure 3-6 : du décimal au binaire en divisant par 2 ; le premier reste va dans le bit de poids faible (LSB), et la division se répète jusqu'à un résultat de 0.&#160;<a class="footnote-backref" href="#fnref:div2" title="Retour à la note 8 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:div2" title="Retour à la note 8 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:analog">
+<p>Petruzella §2.3, p. 26 (pdf 45), Figure 2-25 : un module analogique garde la plage d'une sonde de température, −100 °C à +200 °C (−10 V à +10 V), en unités binaires de −32 768 à +32 767.&#160;<a class="footnote-backref" href="#fnref:analog" title="Retour à la note 9 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:weights">
+<p>Malvino §1-10, p. 12 (pdf 18), Fig. 1-6 : les poids hexadécimaux sont 16⁰, 16¹, 16² et 16³ ; F8E6₁₆ = 15 × 16³ + 8 × 16² + 14 × 16 + 6 = 61 440 + 2048 + 224 + 6 = 63 718. Petruzella §3.5, p. 43 (pdf 62), Figure 3-9 : 1B7 = 1 × 16² + 11 × 16 + 7 = 439.&#160;<a class="footnote-backref" href="#fnref:weights" title="Retour à la note 10 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:weights" title="Retour à la note 10 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:weights" title="Retour à la note 10 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:neg">
+<p>Petruzella §11.6, p. 228 (pdf 247), Figure 11-17 : l'instruction NEG change 101 en −101 ; les nombres positifs sont gardés en binaire ordinaire, les négatifs en complément à deux.&#160;<a class="footnote-backref" href="#fnref:neg" title="Retour à la note 11 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:if">
+<p>Kuphaldt, <em>Lessons in Industrial Instrumentation</em> 2.32, §29.15.1, p. 2394 (pdf 2421) : IF x = 5 THEN … ENDIF exécute les lignes à l'intérieur seulement quand le test est vrai ; en texte structuré (ST), = teste l'égalité et := assigne une valeur.&#160;<a class="footnote-backref" href="#fnref:if" title="Retour à la note 12 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:else">
+<p>Kuphaldt §29.15.2, p. 2400 (pdf 2427) : un régulateur en pseudocode, avec IF Action = 1 THEN SET Error = SP − PV, ELSE THEN SET Error = PV − SP, ENDIF : une branche ou l'autre s'exécute, selon le test.&#160;<a class="footnote-backref" href="#fnref:else" title="Retour à la note 13 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a8-3c">
+<p>Votre devoir 8, items 3c et 4c ; le 4b demandait aussi 45 en binaire et en hexadécimal.&#160;<a class="footnote-backref" href="#fnref:a8-3c" title="Retour à la note 14 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a8-1c">
+<p>Votre devoir 8, item 1c (Malvino, Problem 1-29 b). Le livre donne 1D7B à la p. 513 (pdf 518).&#160;<a class="footnote-backref" href="#fnref:a8-1c" title="Retour à la note 15 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a8-1b">
+<p>Votre devoir 8, item 1b (Malvino, Problem 1-23 c). Le livre donne 32,740 (32 740) à la p. 513 (pdf 518).&#160;<a class="footnote-backref" href="#fnref:a8-1b" title="Retour à la note 16 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a8-2c">
+<p>Votre devoir 8, item 2.&#160;<a class="footnote-backref" href="#fnref:a8-2c" title="Retour à la note 17 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a8-5b">
+<p>Votre devoir 8, item 5. a) 15,900 kW, avec la virgule décimale, est juste : 15,9 kW.&#160;<a class="footnote-backref" href="#fnref:a8-5b" title="Retour à la note 18 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:paren">
+<p>Washington, Evans, Fabbroni Martin et Boue, <em>Basic Technical Mathematics</em> SI 11<sup>e</sup> éd., §1.7, p. 37 : les calculatrices n'utilisent que des parenthèses comme symboles de groupement.&#160;<a class="footnote-backref" href="#fnref:paren" title="Retour à la note 19 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>Herman, <em>Delmar's Standard Textbook of Electricity</em> 5<sup>e</sup> éd., §27–5, p. 724 (pdf 762) : la puissance active triphasée est <span class="math">P = \sqrt{3} \times E_{\text{Line}} \times I_{\text{Line}} \times \text{PF}</span> (PF : <em>power factor</em>, le FP).&#160;<a class="footnote-backref" href="#fnref:p3" title="Retour à la note 20 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a8-w2">
+<p>Votre devoir 8, item W2 ; de même dans votre devoir 7, item 6, et votre devoir 5, items 3 et 4.&#160;<a class="footnote-backref" href="#fnref:a8-w2" title="Retour à la note 21 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:abc">
+<p>Stewart, Redlin et Watson, <em>Precalculus</em> 7<sup>e</sup> éd., §6.5, p. 509 (pdf 536) : les angles d'un triangle sont nommés A, B et C, et les longueurs des côtés opposés a, b et c.&#160;<a class="footnote-backref" href="#fnref:abc" title="Retour à la note 22 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a8-w1">
+<p>Votre devoir 8, item W1.&#160;<a class="footnote-backref" href="#fnref:a8-w1" title="Retour à la note 23 dans le texte">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Livres :</strong> Herman, <em>Delmar's Standard Textbook of Electricity</em>, 5<sup>e</sup> éd. · Kuphaldt, <em>Lessons in Industrial Instrumentation</em>, version 2.32 · Malvino et Brown, <em>Digital Computer Electronics</em>, 3<sup>e</sup> éd. · Petruzella, <em>Programmable Logic Controllers</em> (version 2025) · Stewart, Redlin et Watson, <em>Precalculus: Mathematics for Calculus</em>, 7<sup>e</sup> éd. · Washington, Evans, Fabbroni Martin et Boue, <em>Basic Technical Mathematics with Calculus</em>, version SI, 11<sup>e</sup> éd. (un EPUB, cité par ses numéros de page imprimés). Les livres sont en anglais : les notes gardent leurs étiquettes (Figure, Example, Table) pour que vous les retrouviez. « pdf N » est le numéro de la page dans le fichier PDF.</p></article><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="exercises.fr.html">Exercices</a></nav>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>

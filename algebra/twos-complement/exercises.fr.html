@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir 9 : exercices · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="exercises.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="exercises.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../algebra/index.html">Nombres et algèbre</a> › Complément à deux : les nombres négatifs dans un mot d&#x27;automate</nav>
+<p class="kind">Exercices</p><h1>Devoir 9 : exercices</h1><p class="meta">Devoir 9 · ven. 18 déc. 2026 · Compétences N5, T8, E1, AL2</p><nav class="tabs"><a class="tab" href="index.fr.html">Leçon</a><a class="tab on" href="exercises.fr.html">Exercices</a></nav><article><h2 id="echauffement">Échauffement</h2>
+<p><strong>W1.</strong> Convertissez 7000 en hexadécimal en divisant par 16. Puis vérifiez : reconvertissez votre réponse en décimal.<sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Le bras d'un robot mesure 420 mm (épaule à coude) et l'avant-bras 320 mm (coude à outil). L'outil est à 560 mm de l'épaule. Calculez l'angle au coude, l'angle à l'épaule et l'angle à l'outil. Nommez chaque angle dans votre réponse.<sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<h2 id="exercices">Exercices</h2>
+<p><strong>1.</strong> Un processeur de 8 bits garde les nombres en complément à deux. Écrivez chacun en binaire et en hexadécimal : &nbsp; <span class="nobr">a) −19</span> &nbsp; <span class="nobr">b) −48</span> &nbsp; <span class="nobr">c) +37</span> &nbsp; <span class="nobr">d) −33.</span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">3</a></sup></p>
+<p><strong>2.</strong> Un automate lit le mot de position signé de 16 bits d'un robot, en mm : 1111 1110 0111 0000. &nbsp; <span class="nobr">a) La position</span> est-elle positive ou négative ? &nbsp; <span class="nobr">b) Que vaut-elle,</span> en mm ? &nbsp; <span class="nobr">c) Vérifiez :</span> écrivez le mot en hexadécimal, convertissez-le en décimal comme du binaire ordinaire (<span class="nobr"><span class="math">U</span>),</span> puis soustrayez 65 536.<sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">4</a></sup></p>
+<p><strong>3.</strong> Un robot envoie à l'automate un décalage de −750 mm sur l'axe y, dans un mot INT de 16 bits. &nbsp; <span class="nobr">a) Écrivez</span> 750 en hexadécimal, en divisant par 16. &nbsp; <span class="nobr">b) Écrivez</span> le mot de −750 en binaire et en hexadécimal. &nbsp; <span class="nobr">c) Vérifiez :</span> convertissez 65 536 − 750 en hexadécimal, en divisant par 16.<sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">5</a></sup></p>
+<p><strong>4.</strong> Un compteur d'automate ajoute 1 à sa valeur accumulée à chaque impulsion. La routine ci-dessous fait la même chose dans un INT. &nbsp; <span class="nobr">a) Suivez-la</span> dans un tableau : passage, impulsion, acc après l'ajout de 1, le test SI, ce qu'elle affiche. &nbsp; <span class="nobr">b) Écrivez</span> 32 767 et −32 768 en mots de 16 bits, en hexadécimal. Quel bit rend le second négatif ?<sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">6</a></sup></p>
+<pre><code>acc := 32765      // accumulée
+impulsion := 0
+TANT QUE impulsion &lt; 4
+  acc := acc + 1
+  SI acc &gt; 32767 ALORS // dépasse
+    acc := acc - 65536 // repart
+    AFFICHER &quot;dépassement&quot;
+  FIN SI
+  AFFICHER acc
+  impulsion := impulsion + 1
+FIN TANT QUE
+</code></pre>
+<p><strong>5.</strong> Un moteur triphasé de convoyeur de 37 kW, avec un facteur de puissance de 0,87, est branché sur une ligne de 600 V (un réseau 347/600 V). &nbsp; <span class="nobr">a) Isolez</span> <span class="math">I</span> dans <span class="nobr"><span class="math">P = \sqrt{3}\,V I \cdot \text{FP}</span>,</span> puis calculez le courant de ligne. &nbsp; <span class="nobr">b) Calculez</span> la tension de phase, <span class="nobr"><span class="math">V_{ph} = V/\sqrt{3}</span>.</span> &nbsp; <span class="nobr">c) Sans</span> la formule, trouvez le courant de ligne d'un moteur de 18,5 kW sur la même ligne, au même FP. Nommez chaque réponse.<sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">7</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Reprend votre devoir 8, items 1b, 1c, 3c et 4c : divisez jusqu'à un quotient de 0, lisez les restes du dernier vers le haut, et vérifiez avec 16³ = 4096. Révision : <a href="index.fr.html#items-3c-et-4c-le-premier-reste-va-a-droite">items 3c et 4c</a>, <a href="index.fr.html#item-1c-divisez-jusqua-un-quotient-de-0">item 1c</a> et <a href="index.fr.html#item-1b-16-256-4096">item 1b</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Retour à la note 1 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>Reprend votre devoir 8, item W2, et votre devoir 7, item 6 : les angles au coude, à l'épaule et à l'outil, par leur nom. Gardez tous les chiffres de l'angle au coude (votre devoir 8, item W1). Révision : <a href="index.fr.html#w2-nommez-chaque-angle">leçon §4, W2</a> et <a href="../../trigonometry/law-of-cosines/index.fr.html#exemple-2-langle-du-coude-a-partir-de-trois-longueurs-ccc">l'angle du coude à partir de trois longueurs</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Retour à la note 2 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Malvino et Brown, <em>Digital Computer Electronics</em> 3<sup>e</sup> éd., Problem 6-9, p. 89 (pdf 95). Les réponses sont dans <em>Answers to Odd-Numbered Problems</em>, p. 514 (pdf 519). Écrivez chaque nombre en binaire en divisant par 2 (votre devoir 8, item 3c). Méthode : <a href="index.fr.html#exemple-2-un-decalage-negatif-dans-un-mot">leçon, exemple 2</a>.&#160;<a class="footnote-backref" href="#fnref:p1" title="Retour à la note 3 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>c) reprend votre devoir 8, item 1b : 16³ = 4096. Méthode : <a href="index.fr.html#exemple-1-le-mot-de-temperature-dun-congelateur">leçon, exemple 1</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Retour à la note 4 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>a) et c) reprennent votre devoir 8, items 1c et 3c. Méthode : <a href="index.fr.html#exemple-2-un-decalage-negatif-dans-un-mot">leçon, exemple 2</a>.&#160;<a class="footnote-backref" href="#fnref:p3" title="Retour à la note 5 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>Petruzella, <em>Programmable Logic Controllers</em> (2025), §8.2, p. 149 (pdf 168) : la valeur accumulée d'un compteur va de −32 768 à +32 767 ; compter au-delà de 32 767 active le bit de dépassement (<em>overflow</em>), et le compte repart à −32 768. Une ligne par passage, jusqu'à ce que le test impulsion &lt; 4 soit faux. Méthode : <a href="index.fr.html#exemple-3-le-test-du-signe-pseudocode">leçon, exemple 3</a> et <a href="../binary-hex-bcd/index.fr.html#exemple-3-une-boucle-qui-trouve-les-bits-pseudocode">la boucle du devoir 8</a>.&#160;<a class="footnote-backref" href="#fnref:p4" title="Retour à la note 6 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Herman, <em>Delmar's Standard Textbook of Electricity</em> 5<sup>e</sup> éd., §27–5, p. 724 (pdf 762) : <span class="math">P = \sqrt{3} \times E_{\text{Line}} \times I_{\text{Line}} \times \text{PF}</span> ; §27–2, p. 719 (pdf 757) : dans un montage en étoile (<em>wye</em>), <span class="math">E_{\text{Phase}} = E_{\text{Line}}/1{,}732</span> (Figure 27-7 : 208 V de ligne, 120 V de phase). Reprend votre devoir 8, item 5b : des parenthèses autour de tout le dénominateur. Révision : <a href="index.fr.html#item-5b-des-parentheses-autour-du-denominateur">leçon §4, item 5b</a>.&#160;<a class="footnote-backref" href="#fnref:p5" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+</li>
+</ol>
+</div></article><nav class="tabs"><a class="tab" href="index.fr.html">Leçon</a><a class="tab on" href="exercises.fr.html">Exercices</a></nav>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>
