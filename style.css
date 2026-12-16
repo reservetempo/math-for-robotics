@@ -84,6 +84,20 @@ blockquote { margin: 12px 0; padding: 4px 14px; border-left: 3px solid var(--lin
 .card .links.alt { font-size: .88rem; color: var(--muted); }
 .card .links.alt a { font-weight: 500; }
 
+/* the tentative weekly plan on the home page, from "plan" in site.json */
+ol.plan {
+  list-style: none; margin: 0 0 14px; padding: 4px 14px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px;
+}
+ol.plan li {
+  display: grid; grid-template-columns: 3.6em 1fr; gap: 10px; align-items: baseline;
+  padding: 6px 0; border-top: 1px solid var(--line); font-size: .95rem;
+}
+ol.plan li:first-child { border-top: 0; }
+.pdate { font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+ol.plan li.now { font-weight: 650; }
+ol.plan li.now .pdate { color: var(--accent); }
+
 /* progress bars, read from progress/skills.md at build time */
 .progress {
   display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--line);
