@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary, hex and BCD: reading a PLC word · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="index.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="index.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../algebra/index.html">Numbers and algebra</a> › Binary, hex and BCD: reading a PLC word</nav>
+<p class="kind">Lesson</p><h1>Binary, hex and BCD: reading a PLC word</h1><p class="meta">Assignment 8 · Thu 17 Dec 2026 · Skills N5, T7, T8, AL2, E1</p><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav><article><h2 id="1-the-formulas">1. The formulas</h2>
+<h3 id="place-values">Place values</h3>
+<p>Each digit is worth the digit times the base to the power of its place.<sup id="fnref:place"><a class="footnote-ref" href="#fn:place">1</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 165" role="img" aria-label="The byte 1011 0110. Above each box, its bit number i, from 7 on the left to 0 on the right. In each box, the digit. Under each box, its place value 2 to the i: 128, 64, 32, 16, 8, 4, 2, 1. The 1 bits are worth 128, 32, 16, 4 and 2. The left four bits make the hex digit B, which is 11, times 16; the right four make 6, times 1">
+<text class="a" x="22" y="34" text-anchor="middle">i</text>
+<text class="a" x="22" y="67" text-anchor="middle">dᵢ</text>
+<text class="a" x="22" y="98" text-anchor="middle">2ⁱ</text>
+<text class="s" x="22" y="136" text-anchor="middle">hex</text>
+<text class="s" x="62" y="34" text-anchor="middle">7</text>
+<text class="s" x="100" y="34" text-anchor="middle">6</text>
+<text class="s" x="138" y="34" text-anchor="middle">5</text>
+<text class="s" x="176" y="34" text-anchor="middle">4</text>
+<text class="s" x="224" y="34" text-anchor="middle">3</text>
+<text class="s" x="262" y="34" text-anchor="middle">2</text>
+<text class="s" x="300" y="34" text-anchor="middle">1</text>
+<text class="s" x="338" y="34" text-anchor="middle">0</text>
+<rect class="k" x="45" y="44" width="34" height="34"/>
+<rect class="l" x="83" y="44" width="34" height="34"/>
+<rect class="k" x="121" y="44" width="34" height="34"/>
+<rect class="k" x="159" y="44" width="34" height="34"/>
+<rect class="l" x="207" y="44" width="34" height="34"/>
+<rect class="k" x="245" y="44" width="34" height="34"/>
+<rect class="k" x="283" y="44" width="34" height="34"/>
+<rect class="l" x="321" y="44" width="34" height="34"/>
+<text class="a" x="62" y="67" text-anchor="middle">1</text>
+<text x="100" y="67" text-anchor="middle">0</text>
+<text class="a" x="138" y="67" text-anchor="middle">1</text>
+<text class="a" x="176" y="67" text-anchor="middle">1</text>
+<text x="224" y="67" text-anchor="middle">0</text>
+<text class="a" x="262" y="67" text-anchor="middle">1</text>
+<text class="a" x="300" y="67" text-anchor="middle">1</text>
+<text x="338" y="67" text-anchor="middle">0</text>
+<text class="s" x="62" y="98" text-anchor="middle">128</text>
+<text class="s" x="100" y="98" text-anchor="middle">64</text>
+<text class="s" x="138" y="98" text-anchor="middle">32</text>
+<text class="s" x="176" y="98" text-anchor="middle">16</text>
+<text class="s" x="224" y="98" text-anchor="middle">8</text>
+<text class="s" x="262" y="98" text-anchor="middle">4</text>
+<text class="s" x="300" y="98" text-anchor="middle">2</text>
+<text class="s" x="338" y="98" text-anchor="middle">1</text>
+<path class="l" d="M47 108 V114 H193 V108 M209 108 V114 H355 V108"/>
+<text class="a" x="120" y="136" text-anchor="middle">B</text>
+<text class="a" x="282" y="136" text-anchor="middle">6</text>
+<text class="s" x="120" y="156" text-anchor="middle">11 × 16</text>
+<text class="s" x="282" y="156" text-anchor="middle">6 × 1</text>
+</svg>
+<figcaption><span class="math">1011\,0110_2 = 128 + 32 + 16 + 4 + 2 = 182 = \text{B6}_{16}</span></figcaption>
+</figure>
+
+<p><span class="math display">N = d_n b^n + \dots + d_2 b^2 + d_1 b + d_0</span></p>
+<ul>
+<li><span class="nobr"><span class="math">N</span>:</span> the value, in decimal.</li>
+<li><span class="nobr"><span class="math">d_i</span>:</span> the digit in place <span class="nobr"><span class="math">i</span>.</span> In binary it's a <strong>bit</strong>, 0 or 1.</li>
+<li><span class="nobr"><span class="math">i</span>:</span> the place, 0 at the right. In a PLC word it's the <strong>bit number</strong>.<sup id="fnref:word"><a class="footnote-ref" href="#fn:word">2</a></sup></li>
+<li><span class="nobr"><span class="math">b</span>:</span> the <strong>base</strong>: 2 for binary, 16 for hex (hexadecimal), 10 for decimal.</li>
+</ul>
+<h3 id="hex-one-digit-for-every-4-bits">Hex: one digit for every 4 bits</h3>
+<p>The hex digits are 0–9, then A–F for 10–15. Four bits make one hex digit, so group the bits by four from the right.<sup id="fnref:hex"><a class="footnote-ref" href="#fn:hex">3</a></sup><sup id="fnref:malvino-hex"><a class="footnote-ref" href="#fn:malvino-hex">4</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Hex</th>
+<th style="text-align: center;">Bits</th>
+<th style="text-align: center;">Dec</th>
+<th style="text-align: center;">Hex</th>
+<th style="text-align: center;">Bits</th>
+<th style="text-align: center;">Dec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0000</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">1000</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0001</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">1001</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0010</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">1010</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0011</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">1011</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0100</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">1100</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0101</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">1101</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0110</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">E</td>
+<td style="text-align: center;">1110</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0111</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">1111</td>
+<td style="text-align: center;">15</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>4 bits are a <strong>nibble</strong>, 8 bits a <strong>byte</strong>, and a PLC <strong>word</strong> is 16 bits.<sup id="fnref2:word"><a class="footnote-ref" href="#fn:word">2</a></sup><sup id="fnref2:bcd-m"><a class="footnote-ref" href="#fn:bcd-m">5</a></sup></li>
+</ul>
+<h3 id="bcd-4-bits-for-each-decimal-digit">BCD: 4 bits for each decimal digit</h3>
+<p>BCD (binary-coded decimal) writes each decimal digit 0–9 on its own 4 bits; 1010 to 1111 are never used.<sup id="fnref:bcd"><a class="footnote-ref" href="#fn:bcd">6</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 145" role="img" aria-label="Three thumbwheel windows show 3, 9 and 5. Each digit becomes its own four bits: 0011, 1001 and 0101. The four bits of each group are worth 8, 4, 2 and 1">
+<text class="s" x="42" y="39" text-anchor="middle">digit</text>
+<text class="s" x="42" y="108" text-anchor="middle">BCD</text>
+<text class="s" x="42" y="132" text-anchor="middle">weights</text>
+<rect class="d" x="88" y="12" width="44" height="40" rx="4"/>
+<rect class="d" x="178" y="12" width="44" height="40" rx="4"/>
+<rect class="d" x="268" y="12" width="44" height="40" rx="4"/>
+<text class="a" x="110" y="38" text-anchor="middle">3</text>
+<text class="a" x="200" y="38" text-anchor="middle">9</text>
+<text class="a" x="290" y="38" text-anchor="middle">5</text>
+<path class="l" d="M110 56 V80 M200 56 V80 M290 56 V80"/>
+<path class="hl" d="M105 78 L115 78 L110 88 Z M195 78 L205 78 L200 88 Z M285 78 L295 78 L290 88 Z"/>
+<text x="110" y="108" text-anchor="middle">0011</text>
+<text x="200" y="108" text-anchor="middle">1001</text>
+<text x="290" y="108" text-anchor="middle">0101</text>
+<text class="s" x="110" y="132" text-anchor="middle">8 4 2 1</text>
+<text class="s" x="200" y="132" text-anchor="middle">8 4 2 1</text>
+<text class="s" x="290" y="132" text-anchor="middle">8 4 2 1</text>
+</svg>
+<figcaption><span class="math">395 \to 0011\;1001\;0101_{\text{BCD}}</span></figcaption>
+</figure>
+
+<ul>
+<li>Thumbwheel switches and LED displays use BCD.<sup id="fnref:bcd-plc"><a class="footnote-ref" href="#fn:bcd-plc">7</a></sup></li>
+</ul>
+<details class="derive">
+<summary><span class="show">Show the derivation</span><span class="hide">Hide the derivation</span></summary>
+<div class="derivation">
+<p>Divide <span class="math">n</span> by 2: <span class="nobr"><span class="math">n = 2q + r</span>.</span></p>
+<figure class="fig">
+<svg viewBox="0 0 380 105" role="img" aria-label="Thirteen dots: six pairs and one left over. The quotient q is 6 and the remainder r is 1, so 13 = 2 × 6 + 1">
+<rect class="l" x="20" y="34" width="40" height="28" rx="8"/>
+<rect class="l" x="68" y="34" width="40" height="28" rx="8"/>
+<rect class="l" x="116" y="34" width="40" height="28" rx="8"/>
+<rect class="l" x="164" y="34" width="40" height="28" rx="8"/>
+<rect class="l" x="212" y="34" width="40" height="28" rx="8"/>
+<rect class="l" x="260" y="34" width="40" height="28" rx="8"/>
+<circle class="hl" cx="32" cy="48" r="6"/><circle class="hl" cx="48" cy="48" r="6"/>
+<circle class="hl" cx="80" cy="48" r="6"/><circle class="hl" cx="96" cy="48" r="6"/>
+<circle class="hl" cx="128" cy="48" r="6"/><circle class="hl" cx="144" cy="48" r="6"/>
+<circle class="hl" cx="176" cy="48" r="6"/><circle class="hl" cx="192" cy="48" r="6"/>
+<circle class="hl" cx="224" cy="48" r="6"/><circle class="hl" cx="240" cy="48" r="6"/>
+<circle class="hl" cx="272" cy="48" r="6"/><circle class="hl" cx="288" cy="48" r="6"/>
+<circle class="ha" cx="340" cy="48" r="7"/>
+<text class="a" x="190" y="20" text-anchor="middle">n = 13</text>
+<text class="a" x="160" y="90" text-anchor="middle">q = 6 pairs</text>
+<text class="a" x="340" y="90" text-anchor="middle">r = 1</text>
+</svg>
+<figcaption><span class="math">13 = 2 \times 6 + 1</span></figcaption>
+</figure>
+<ul>
+<li><span class="nobr"><span class="math">q</span>:</span> the quotient, a whole number. <span class="nobr"><span class="math">r</span>:</span> the remainder, 0 or 1.</li>
+</ul>
+<p>The remainder is the last bit; the quotient holds the other bits, one place over. Repeat on the quotient until it's 0:<sup id="fnref2:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup></p>
+<p><span class="math display">\begin{aligned}
+13 &amp;= 2 \times 6 + 1 &amp;&amp;\text{bit 0} = 1 \\
+6 &amp;= 2 \times 3 + 0 &amp;&amp;\text{bit 1} = 0 \\
+3 &amp;= 2 \times 1 + 1 &amp;&amp;\text{bit 2} = 1 \\
+1 &amp;= 2 \times 0 + 1 &amp;&amp;\text{bit 3} = 1
+\end{aligned}</span></p>
+<p>So <span class="nobr"><span class="math">13 = 1101_2</span>.</span> Since <span class="nobr"><span class="math">16 = 2^4</span>,</span> one hex place holds exactly four bit places:<sup id="fnref2:malvino-hex"><a class="footnote-ref" href="#fn:malvino-hex">4</a></sup></p>
+<p><span class="math display">\begin{aligned}
+1011\,0110_2 &amp;= (8 + 2 + 1) \times 2^4 \\
+&amp;\quad + (4 + 2) \\[4pt]
+&amp;= 11 \times 16 + 6 = \text{B6}_{16}
+\end{aligned}</span></p>
+<p>Divide by 16 instead of 2 and the remainders are the hex digits, with 10–15 written A–F.<sup id="fnref2:dabble"><a class="footnote-ref" href="#fn:dabble">9</a></sup></p>
+</div>
+</details>
+<h2 id="2-which-way">2. Which way</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>From → to</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>binary → decimal</td>
+<td>add the place values of the 1 bits<sup id="fnref2:place"><a class="footnote-ref" href="#fn:place">1</a></sup></td>
+</tr>
+<tr>
+<td>decimal → binary</td>
+<td>divide by 2 until the quotient is 0; the remainders are bit 0, bit 1, …<sup id="fnref3:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup></td>
+</tr>
+<tr>
+<td>binary → hex</td>
+<td>groups of 4 bits from the right, one hex digit each<sup id="fnref3:malvino-hex"><a class="footnote-ref" href="#fn:malvino-hex">4</a></sup></td>
+</tr>
+<tr>
+<td>hex → binary</td>
+<td>each hex digit to its 4 bits<sup id="fnref3:hex"><a class="footnote-ref" href="#fn:hex">3</a></sup></td>
+</tr>
+<tr>
+<td>hex → decimal</td>
+<td>each digit × 4096, 256, 16 or 1, then add<sup id="fnref4:hex"><a class="footnote-ref" href="#fn:hex">3</a></sup></td>
+</tr>
+<tr>
+<td>decimal → hex</td>
+<td>divide by 16 until the quotient is 0; the first remainder is the rightmost digit<sup id="fnref3:dabble"><a class="footnote-ref" href="#fn:dabble">9</a></sup></td>
+</tr>
+<tr>
+<td>decimal ↔ BCD</td>
+<td>each decimal digit ↔ its own 4 bits<sup id="fnref2:bcd"><a class="footnote-ref" href="#fn:bcd">6</a></sup></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-three-worked-examples">3. Three worked examples</h2>
+<h3 id="example-1-a-plc-input-word">Example 1: a PLC input word</h3>
+<p>A PLC's 16-bit input word reads 0000 1011 0110 0100 (bit 15 on the left). Write it in hex and in decimal, and list the inputs that are on.</p>
+<figure class="fig">
+<svg viewBox="0 0 380 130" role="img" aria-label="The 16-bit input word 0000 1011 0110 0100, bit 15 on the left and bit 0 on the right, in four groups of four bits. The groups read 0, B, 6 and 4 in hex. The 1 bits are bits 11, 9, 8, 6, 5 and 2">
+<text class="s" x="22" y="30" text-anchor="middle">15</text><text class="s" x="43" y="30" text-anchor="middle">14</text><text class="s" x="64" y="30" text-anchor="middle">13</text><text class="s" x="85" y="30" text-anchor="middle">12</text>
+<text class="s" x="114" y="30" text-anchor="middle">11</text><text class="s" x="135" y="30" text-anchor="middle">10</text><text class="s" x="156" y="30" text-anchor="middle">9</text><text class="s" x="177" y="30" text-anchor="middle">8</text>
+<text class="s" x="206" y="30" text-anchor="middle">7</text><text class="s" x="227" y="30" text-anchor="middle">6</text><text class="s" x="248" y="30" text-anchor="middle">5</text><text class="s" x="269" y="30" text-anchor="middle">4</text>
+<text class="s" x="298" y="30" text-anchor="middle">3</text><text class="s" x="319" y="30" text-anchor="middle">2</text><text class="s" x="340" y="30" text-anchor="middle">1</text><text class="s" x="361" y="30" text-anchor="middle">0</text>
+<rect class="l" x="12.5" y="38" width="19" height="26"/><rect class="l" x="33.5" y="38" width="19" height="26"/><rect class="l" x="54.5" y="38" width="19" height="26"/><rect class="l" x="75.5" y="38" width="19" height="26"/>
+<rect class="k" x="104.5" y="38" width="19" height="26"/><rect class="l" x="125.5" y="38" width="19" height="26"/><rect class="k" x="146.5" y="38" width="19" height="26"/><rect class="k" x="167.5" y="38" width="19" height="26"/>
+<rect class="l" x="196.5" y="38" width="19" height="26"/><rect class="k" x="217.5" y="38" width="19" height="26"/><rect class="k" x="238.5" y="38" width="19" height="26"/><rect class="l" x="259.5" y="38" width="19" height="26"/>
+<rect class="l" x="288.5" y="38" width="19" height="26"/><rect class="k" x="309.5" y="38" width="19" height="26"/><rect class="l" x="330.5" y="38" width="19" height="26"/><rect class="l" x="351.5" y="38" width="19" height="26"/>
+<text x="22" y="56" text-anchor="middle">0</text><text x="43" y="56" text-anchor="middle">0</text><text x="64" y="56" text-anchor="middle">0</text><text x="85" y="56" text-anchor="middle">0</text>
+<text class="a" x="114" y="56" text-anchor="middle">1</text><text x="135" y="56" text-anchor="middle">0</text><text class="a" x="156" y="56" text-anchor="middle">1</text><text class="a" x="177" y="56" text-anchor="middle">1</text>
+<text x="206" y="56" text-anchor="middle">0</text><text class="a" x="227" y="56" text-anchor="middle">1</text><text class="a" x="248" y="56" text-anchor="middle">1</text><text x="269" y="56" text-anchor="middle">0</text>
+<text x="298" y="56" text-anchor="middle">0</text><text class="a" x="319" y="56" text-anchor="middle">1</text><text x="340" y="56" text-anchor="middle">0</text><text x="361" y="56" text-anchor="middle">0</text>
+<path class="l" d="M13 72 V78 H94 V72 M105 72 V78 H186 V72 M197 72 V78 H278 V72 M289 72 V78 H370 V72"/>
+<text class="a" x="53.5" y="98" text-anchor="middle">0</text>
+<text class="a" x="145.5" y="98" text-anchor="middle">B</text>
+<text class="a" x="237.5" y="98" text-anchor="middle">6</text>
+<text class="a" x="329.5" y="98" text-anchor="middle">4</text>
+<text class="s" x="12" y="122" text-anchor="start">bit 15 (MSB)</text>
+<text class="s" x="371" y="122" text-anchor="end">bit 0 (LSB)</text>
+</svg>
+<figcaption>Bit numbers above, hex digits below.</figcaption>
+</figure>
+
+<p>A 1 means that input is on.<sup id="fnref:ex1-in"><a class="footnote-ref" href="#fn:ex1-in">10</a></sup></p>
+<p><span class="math display">\begin{aligned}
+&amp;0000\;1011\;0110\;0100_2 \\[4pt]
+&amp;= \text{0B64}_{16} \\[4pt]
+&amp;= 11 \times 256 + 6 \times 16 + 4 \\[4pt]
+&amp;= \mathbf{2916}
+\end{aligned}</span></p>
+<p>Inputs on: <strong>2, 5, 6, 8, 9, 11</strong>. Check: <span class="math">2048 + 512 + 256 + 64 + 32 + 4 = 2916</span> ✓.<sup id="fnref2:hex"><a class="footnote-ref" href="#fn:hex">3</a></sup></p>
+<h3 id="example-2-three-thumbwheels-in-bcd">Example 2: three thumbwheels in BCD</h3>
+<p>An operator dials 7, 0, 9 on three BCD thumbwheels wired to 12 PLC inputs. What bits arrive? What does the program get if it reads them as plain binary?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 185" role="img" aria-label="Three thumbwheels dialed to 7, 0 and 9 send 0111, 0000 and 1001 to twelve PLC inputs. Converted with the FRD instruction, the program gets 709. Read as plain binary, it gets 1801">
+<text class="s" x="42" y="37" text-anchor="middle">dial</text>
+<text class="s" x="42" y="104" text-anchor="middle">inputs</text>
+<rect class="d" x="88" y="10" width="44" height="40" rx="4"/>
+<rect class="d" x="178" y="10" width="44" height="40" rx="4"/>
+<rect class="d" x="268" y="10" width="44" height="40" rx="4"/>
+<text class="a" x="110" y="36" text-anchor="middle">7</text>
+<text class="a" x="200" y="36" text-anchor="middle">0</text>
+<text class="a" x="290" y="36" text-anchor="middle">9</text>
+<path class="l" d="M110 54 V76 M200 54 V76 M290 54 V76"/>
+<path class="hl" d="M105 74 L115 74 L110 84 Z M195 74 L205 74 L200 84 Z M285 74 L295 74 L290 84 Z"/>
+<text x="110" y="104" text-anchor="middle">0111</text>
+<text x="200" y="104" text-anchor="middle">0000</text>
+<text x="290" y="104" text-anchor="middle">1001</text>
+<path class="l" d="M86 114 V120 H314 V114"/>
+<path class="l" d="M200 120 L123 146 M200 120 L277 146"/>
+<path class="ha" d="M114 149.3 L125.1 150.8 L121.9 141.4 Z"/>
+<path class="hl" d="M286 149.3 L274.9 150.8 L278.1 141.4 Z"/>
+<text class="a" x="105" y="172" text-anchor="middle">FRD → 709 ✓</text>
+<text x="290" y="172" text-anchor="middle">as binary → 1801 ✗</text>
+</svg>
+<figcaption>FRD (from BCD) turns the bits into the number the program uses.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+709 &amp;\to 0111\;0000\;1001_{\text{BCD}} \\[4pt]
+\text{709}_{16} &amp;= 7 \times 256 + 0 \times 16 + 9 \\[4pt]
+&amp;= \mathbf{1801}
+\end{aligned}</span></p>
+<p>Without FRD the program sees <strong>1801</strong>, not 709.<sup id="fnref:frd"><a class="footnote-ref" href="#fn:frd">11</a></sup> In true binary, 709 is <span class="math">0010\;1100\;0101_2</span> (<span class="nobr"><span class="math">\text{2C5}_{16}</span>):</span> a different pattern.<sup id="fnref:bcd-m"><a class="footnote-ref" href="#fn:bcd-m">5</a></sup></p>
+<h3 id="example-3-a-loop-that-finds-the-bits-pseudocode">Example 3: a loop that finds the bits (pseudocode)</h3>
+<p>This pseudocode prints the bits of 26, bit 0 first. <code>:=</code> gives a variable a new value, <code>//</code> starts a comment, <code>MOD</code> is the remainder and <code>DIV</code> the whole-number quotient.<sup id="fnref:pseudo"><a class="footnote-ref" href="#fn:pseudo">12</a></sup><sup id="fnref:assign"><a class="footnote-ref" href="#fn:assign">13</a></sup><sup id="fnref:mod"><a class="footnote-ref" href="#fn:mod">14</a></sup></p>
+<pre><code>n := 26        // to convert
+bit := 0
+WHILE n &gt; 0
+  r := n MOD 2  // remainder
+  PRINT &quot;bit &quot;, bit, &quot; = &quot;, r
+  n := n DIV 2  // quotient
+  bit := bit + 1
+END_WHILE
+</code></pre>
+<p>The trace table has one row per pass through the loop:<sup id="fnref2:pseudo"><a class="footnote-ref" href="#fn:pseudo">12</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Pass</th>
+<th style="text-align: center;"><span class="math">n</span></th>
+<th style="text-align: center;"><span class="math">r</span></th>
+<th style="text-align: center;">Prints</th>
+<th style="text-align: center;"><span class="math">n</span> after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">bit 0 = 0</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">bit 1 = 1</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">bit 2 = 0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">bit 3 = 1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">bit 4 = 1</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="nobr"><span class="math">n = 0</span>,</span> so the loop stops. Bit 4 down to bit 0: <span class="math">26 = \mathbf{11010_2}</span> (<span class="nobr"><span class="math">\text{1A}_{16}</span>).</span> With 16 in place of 2, the same loop on 700 prints 12, 11, 2: <span class="nobr"><span class="math">700 = \mathbf{2BC_{16}}</span>.</span><sup id="fnref:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup><sup id="fnref:dabble"><a class="footnote-ref" href="#fn:dabble">9</a></sup></p>
+<h2 id="4-review-from-assignment-7">4. Review from Assignment 7</h2>
+<h3 id="item-5-pythagoras-needs-a-right-angle">Item 5: Pythagoras needs a right angle</h3>
+<figure class="fig photo"><img src="a7-5.jpg" alt="Handwritten item 5, with 640² − 410² = c² and c = 491,43 mm circled in red" loading="lazy"></figure>
+
+<p><span class="nobr"><span class="math">A = 118^\circ</span>:</span> there's no right angle, so Pythagoras doesn't hold.<sup id="fnref:a7-5"><a class="footnote-ref" href="#fn:a7-5">15</a></sup><sup id="fnref:pyth"><a class="footnote-ref" href="#fn:pyth">16</a></sup> With <span class="math">C</span> found, use sines:<sup id="fnref:sines-ex"><a class="footnote-ref" href="#fn:sines-ex">17</a></sup></p>
+<p><span class="math display">\begin{aligned}
+C &amp;= 180^\circ - 118^\circ - 34.4466^\circ \\
+&amp;= 27.5534^\circ \\[4pt]
+c &amp;= \frac{a \sin C}{\sin A} \\[4pt]
+&amp;= \frac{640 \sin 27.5534^\circ}{\sin 118^\circ} \\[4pt]
+&amp;= \mathbf{335.29\,mm}
+\end{aligned}</span></p>
+<p>Check: across from an obtuse angle, <span class="nobr"><span class="math">a^2 &gt; b^2 + c^2</span>:</span> <span class="math">409\,600 &gt; 280\,523</span> ✓.<sup id="fnref2:pyth"><a class="footnote-ref" href="#fn:pyth">16</a></sup></p>
+<h3 id="item-6-a-copied-digit-then-name-the-angles">Item 6: a copied digit, then name the angles</h3>
+<figure class="fig photo"><img src="a7-6.jpg" alt="Handwritten item 6, with A = 36,24° and B = 26.48° circled in red" loading="lazy"></figure>
+
+<p><span class="nobr"><span class="math">\sin^{-1}(0.59252) = 36.34^\circ</span>,</span> not <span class="nobr"><span class="math">36.24^\circ</span>:</span> a copied digit, which moved <span class="math">B</span> too.<sup id="fnref:a7-6"><a class="footnote-ref" href="#fn:a7-6">18</a></sup> <span class="math">A</span> faces the 480 mm arm, so it's at the tool; <span class="math">B</span> faces the 360 mm forearm, so it's at the shoulder. Name each angle, then add them:<sup id="fnref:sum"><a class="footnote-ref" href="#fn:sum">19</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\text{elbow } C &amp;= \mathbf{117.28^\circ} \\
+\text{tool } A &amp;= \mathbf{36.34^\circ} \\
+\text{shoulder } B &amp;= \mathbf{26.38^\circ} \\[4pt]
+\text{sum} &amp;= 180.00^\circ
+\end{aligned}</span></p>
+<h2 id="words-in-french">Words in French</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Français</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>binary, hexadecimal, decimal</td>
+<td>binaire, hexadécimal, décimal</td>
+</tr>
+<tr>
+<td>BCD (binary-coded decimal)</td>
+<td>DCB (décimal codé binaire)</td>
+</tr>
+<tr>
+<td>bit, nibble, byte, word</td>
+<td>bit, quartet, octet, mot</td>
+</tr>
+<tr>
+<td>least / most significant bit</td>
+<td>bit de poids faible / fort</td>
+</tr>
+<tr>
+<td>place value, base</td>
+<td>poids, base</td>
+</tr>
+<tr>
+<td>thumbwheel switch</td>
+<td>roue codeuse</td>
+</tr>
+<tr>
+<td>quotient, remainder</td>
+<td>quotient, reste</td>
+</tr>
+<tr>
+<td>loop, pseudocode, trace table</td>
+<td>boucle, pseudocode, tableau de trace</td>
+</tr>
+<tr>
+<td>PLC</td>
+<td>automate programmable</td>
+</tr>
+<tr>
+<td>three-phase, line voltage, power factor</td>
+<td>triphasé, tension de ligne, facteur de puissance</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:place">
+<p>Petruzella, <em>Programmable Logic Controllers</em> (2025), §3.1–3.2, p. 40 (pdf 59): the weight of each position is the base raised to the power of the position, counted from 0 at the right; Figure 3-3 converts binary 10101101 to 173 by adding 1 × 2⁰, 0 × 2¹, … 1 × 2⁷.&#160;<a class="footnote-backref" href="#fnref:place" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:place" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:word">
+<p>Petruzella §3.2, p. 41 (pdf 60): each binary digit is a bit; a PLC word is a memory location that stores bits, 16 and 32 bits being the most common; 8 bits make a byte; Figure 3-4 shows a 16-bit word as an upper and a lower byte, with the LSB (the smallest value) and the MSB (the largest).&#160;<a class="footnote-backref" href="#fnref:word" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:word" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:hex">
+<p>Petruzella §3.5, p. 43 (pdf 62): hex is base 16, with A to F for 10 to 15 (Table 3-4); Figure 3-9 converts 1B7 to 439 with the weights 16⁰, 16¹ and 16²; Figure 3-10 converts hex to binary by writing the 4-bit equivalent of each digit.&#160;<a class="footnote-backref" href="#fnref:hex" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:hex" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:hex" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:hex" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:malvino-hex">
+<p>Malvino and Brown, <em>Digital Computer Electronics</em> 3e, §1-9, p. 10 (pdf 16): to go from hex to binary, write each hex digit as its 4 bits (9AF = 1001 1010 1111); from binary to hex, group the bits by 4 (1000 1100 = 8C); a space between the 4-bit groups makes them easier to read.&#160;<a class="footnote-backref" href="#fnref:malvino-hex" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:malvino-hex" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:malvino-hex" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bcd-m">
+<p>Malvino and Brown §1-12, pp. 13–14 (pdf 19–20): a nibble is a string of 4 bits, and BCD writes each decimal digit as a nibble (2945 = 0010 1001 0100 0101; 0010 1000 0111 0100 converts back to 2874); Table 1-5 shows that decimal 128 is 80 in hex, 1000 0000 in binary and 0001 0010 1000 in BCD, different strings for the same number.&#160;<a class="footnote-backref" href="#fnref:bcd-m" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:bcd-m" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bcd">
+<p>Petruzella §3.6, p. 44 (pdf 63): BCD uses 4 bits for each decimal digit, the binary equivalents of 0 to 9; Figure 3-11 shows 7863 in BCD; Table 3-5 gives 126 as binary 111 1110, BCD 0001 0010 0110 and hex 7E.&#160;<a class="footnote-backref" href="#fnref:bcd" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:bcd" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bcd-plc">
+<p>Petruzella §3.6, pp. 44–45 (pdf 63–64): thumbwheel switches and LED displays use BCD; in Figure 3-12, dialing 8 puts 1000 on the 8s, 4s, 2s and 1s inputs, and a four-digit thumbwheel takes 16 inputs; the input needs a BCD-to-binary conversion, and the output binary-to-BCD.&#160;<a class="footnote-backref" href="#fnref:bcd-plc" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:div2">
+<p>Petruzella §3.2, p. 41 (pdf 60), Figure 3-6: decimal 47 to binary by dividing by 2 again and again; each remainder goes into the next bit, starting at the LSB, until the result is 0: 101111.&#160;<a class="footnote-backref" href="#fnref:div2" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:div2" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:div2" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:dabble">
+<p>Malvino and Brown §1-11, p. 13 (pdf 19): hex-dabble divides by 16 again and again and writes down the remainders; 2479 gives 15 (F), then 10 (A), then 9, read from the last: 9AF; remainders above 9 become A to F.&#160;<a class="footnote-backref" href="#fnref:dabble" title="Jump back to footnote 9 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:dabble" title="Jump back to footnote 9 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:dabble" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ex1-in">
+<p>Petruzella §5.4, p. 76 (pdf 95), Figure 5-19: the address I:1/4 names bit 4 of input word 1; the bit is 1 when the input device is on (voltage at its terminal) and 0 when it is off.&#160;<a class="footnote-backref" href="#fnref:ex1-in" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:frd">
+<p>Petruzella §11.5, pp. 226–227 (pdf 245–246), Figure 11-14: the FRD instruction converts a BCD thumbwheel setting to its binary value before the math, and the TOD instruction converts the binary result back to BCD for an LED display (60 °C shown as 140 °F).&#160;<a class="footnote-backref" href="#fnref:frd" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pseudo">
+<p>Kuphaldt, <em>Lessons in Industrial Instrumentation</em> 2.32, §29.15.1, pp. 2392–2393 (pdf 2419–2420): pseudocode is a text language written for people, close to real programming languages; the computer follows the lines one by one from top to bottom, and the lines between LOOP and ENDLOOP run over and over; words after // are comments; SET x = 2 − x works out the right side first, then gives x that value.&#160;<a class="footnote-backref" href="#fnref:pseudo" title="Jump back to footnote 12 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:pseudo" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:assign">
+<p>Kuphaldt §29.15.1, p. 2394 (pdf 2421): in Structured Text (ST) PLC programming, = tests for equality and := assigns a value; the lines between IF … THEN and ENDIF run only when the test is true. Petruzella §5.3, pp. 74–75 (pdf 93–94): ST is one of the five IEC 61131 PLC languages, a high-level text language like BASIC, C or Pascal; Figure 5-18 has IF … THEN SOL_1 := 1; … END_IF.&#160;<a class="footnote-backref" href="#fnref:assign" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:mod">
+<p>Petruzella §11.5–11.6, pp. 226–227 (pdf 245–246): an integer division gives 10 ÷ 3 = 3 with a remainder of 1; the MOD (modulo) instruction stores the remainder: 7 divided by 2 is 3, remainder 1.&#160;<a class="footnote-backref" href="#fnref:mod" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a7-5">
+<p>Your Assignment 7 (the week 2 checkpoint), item 5.&#160;<a class="footnote-backref" href="#fnref:a7-5" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pyth">
+<p>Stewart, Redlin and Watson, <em>Precalculus</em> 7e, §6.6, p. 517 (pdf 544): if <span class="math">C</span> is a right angle, <span class="math">\cos C = 0</span> and the law of cosines reduces to the Pythagorean theorem <span class="nobr"><span class="math">c^2 = a^2 + b^2</span>,</span> a special case of it. §6.5, p. 508 (pdf 535): a triangle with no right angle (oblique) is solved with the law of sines or the law of cosines.&#160;<a class="footnote-backref" href="#fnref:pyth" title="Jump back to footnote 16 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:pyth" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sines-ex">
+<p>Stewart §6.5, p. 510 (pdf 537), Example 2 (SAA): <span class="nobr"><span class="math">A = 20^\circ</span>,</span> <span class="nobr"><span class="math">C = 25^\circ</span>,</span> <span class="nobr"><span class="math">c = 80.4</span>;</span> first <span class="math">B = 135^\circ</span> by subtraction, then <span class="math">a = c\sin A/\sin C \approx 65.1</span> and <span class="nobr"><span class="math">b = c\sin B/\sin C \approx 134.5</span>.</span>&#160;<a class="footnote-backref" href="#fnref:sines-ex" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:a7-6">
+<p>Your Assignment 7 (the week 2 checkpoint), item 6.&#160;<a class="footnote-backref" href="#fnref:a7-6" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sum">
+<p>Stewart §6.6, p. 517 (pdf 544), Example 2: once two angles are found, the third comes from the 180° sum, and adding the three angles is a good check on the work.&#160;<a class="footnote-backref" href="#fnref:sum" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Books:</strong> Herman, <em>Delmar's Standard Textbook of Electricity</em>, 5th ed. · Kuphaldt, <em>Lessons in Industrial Instrumentation</em>, version 2.32 · Malvino and Brown, <em>Digital Computer Electronics</em>, 3rd ed. · Petruzella, <em>Programmable Logic Controllers</em> (2025 release) · Stewart, Redlin and Watson, <em>Precalculus: Mathematics for Calculus</em>, 7th ed. "pdf N" is the page number in the PDF file.</p></article><nav class="tabs"><a class="tab on" href="index.html">Lesson</a><a class="tab" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>

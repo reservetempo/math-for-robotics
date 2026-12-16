@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir 8 : exercices · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="exercises.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="exercises.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../algebra/index.html">Nombres et algèbre</a> › Binaire, hexadécimal et DCB : lire un mot d&#x27;automate</nav>
+<p class="kind">Exercices</p><h1>Devoir 8 : exercices</h1><p class="meta">Devoir 8 · jeu. 17 déc. 2026 · Compétences N5, T7, T8, AL2, E1</p><nav class="tabs"><a class="tab" href="index.fr.html">Leçon</a><a class="tab on" href="exercises.fr.html">Exercices</a></nav><article><h2 id="echauffement">Échauffement</h2>
+<p><strong>W1.</strong> Dans un triangle, <span class="nobr"><span class="nobr"><span class="math">A = 128^\circ</span>,</span></span> <span class="nobr"><span class="math">a = 780\,\text{mm}</span></span> et <span class="nobr"><span class="nobr"><span class="math">b = 450\,\text{mm}</span>.</span></span> &nbsp; <span class="nobr">a) Peut-on</span> trouver <span class="math">c</span> avec Pythagore ? Justifiez. &nbsp; <span class="nobr">b) Trouvez</span> <span class="nobr"><span class="math">B</span>,</span> <span class="math">C</span> et <span class="nobr"><span class="math">c</span>.</span><sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Le bras d'un robot mesure 400 mm (épaule à coude) et l'avant-bras 300 mm (coude à outil). L'outil est à 500 mm de l'épaule. Calculez l'angle au coude, l'angle à l'épaule et l'angle à l'outil, puis vérifiez leur somme.<sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<h2 id="exercices">Exercices</h2>
+<p><strong>1.</strong> Convertissez : &nbsp; <span class="nobr">a) <span class="math">\text{F329}_{16}</span> en binaire</span> &nbsp; <span class="nobr">b) <span class="math">\text{7FE4}_{16}</span> en décimal</span> &nbsp; <span class="nobr">c) 7547 en hexadécimal.</span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">3</a></sup></p>
+<p><strong>2.</strong> L'automate d'une cellule robotisée lit son mot d'entrées de 16 bits : 0100 1010 0001 1100 (le bit 15 à gauche). &nbsp; <span class="nobr">a) Écrivez-le</span> en hexadécimal. &nbsp; <span class="nobr">b) Quelles</span> entrées sont actives (numéros de bit) ? &nbsp; <span class="nobr">c) Quelle</span> est sa valeur décimale ?<sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">4</a></sup></p>
+<p><strong>3.</strong> Un opérateur règle trois roues codeuses DCB à 4, 0 et 7 : une consigne de 407 mm/s pour un convoyeur. &nbsp; <span class="nobr">a) Écrivez</span> les 12 bits que l'automate reçoit. &nbsp; <span class="nobr">b) Si</span> le programme lit ces bits comme un nombre binaire, sans l'instruction FRD, quelle valeur obtient-il, en hexadécimal et en décimal ? &nbsp; <span class="nobr">c) Écrivez</span> 407 en vrai binaire, sur 12 bits.<sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">5</a></sup></p>
+<p><strong>4.</strong> Un robot envoie son numéro de programme à l'automate sur 8 sorties, du bit 0 au bit 7. La routine ci-dessous trouve les sorties à activer. &nbsp; <span class="nobr">a) Suivez-la</span> dans un tableau : passage, <span class="nobr"><span class="math">n</span>,</span> <span class="nobr"><span class="math">r</span>,</span> ce qu'elle affiche, <span class="math">n</span> après. &nbsp; <span class="nobr">b) Quelles</span> sorties sont actives ? Écrivez 45 en binaire (8 bits) et en hexadécimal. &nbsp; <span class="nobr">c) Quels</span> deux nombres du code changeriez-vous pour qu'elle affiche des chiffres hexadécimaux ? Qu'affiche-t-elle alors ?<sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">6</a></sup></p>
+<pre><code>n := 45        // no de programme
+bit := 0
+TANT QUE n &gt; 0
+  r := n MOD 2  // reste
+  AFFICHER &quot;bit &quot;, bit, &quot; = &quot;, r
+  n := n DIV 2  // quotient
+  bit := bit + 1
+FIN TANT QUE
+</code></pre>
+<p><strong>5.</strong> Un moteur triphasé de convoyeur est branché sur une ligne de 600 V. Il tire 18 A par ligne, avec un facteur de puissance de 0,85. Sa puissance active est <span class="nobr"><span class="math">P = \sqrt{3}\,V I \cdot \text{FP}</span>,</span> où <span class="math">V</span> est la tension de ligne, <span class="math">I</span> le courant de ligne et FP le facteur de puissance. &nbsp; <span class="nobr">a) Calculez</span> <span class="math">P</span> en kW. &nbsp; <span class="nobr">b) Isolez</span> <span class="nobr"><span class="math">I</span>,</span> puis trouvez le courant de ligne d'un moteur de 22 kW sur la même ligne, avec le même facteur de puissance.<sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">7</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Reprend votre devoir 7, item 5 : Pythagore dans un triangle sans angle droit. Deux parties, deux réponses (votre devoir 3, item 6). Révision : <a href="index.fr.html#item-5-pythagore-exige-un-angle-droit">leçon §4, item 5</a> et <a href="../../trigonometry/law-of-sines/index.fr.html#la-loi-des-sinus">la loi des sinus</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Retour à la note 1 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>Reprend votre devoir 7, item 6, et votre devoir 5, item 4 : nommer les trois angles, puis les additionner. Révision : <a href="index.fr.html#item-6-un-chiffre-recopie-puis-nommer-les-angles">leçon §4, item 6</a> et <a href="../../trigonometry/law-of-cosines/index.fr.html#exemple-2-langle-du-coude-a-partir-de-trois-longueurs-ccc">l'angle du coude à partir de trois longueurs</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Retour à la note 2 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Malvino et Brown, <em>Digital Computer Electronics</em> 3<sup>e</sup> éd., Problems 1-19 d), 1-23 c) et 1-29 b), p. 17–18 (pdf 23–24). Les réponses sont dans <em>Answers to Odd-Numbered Problems</em>, p. 513 (pdf 518). a) et b) reprennent votre Diagnostic 1, items A12b et A12c. Méthode : <a href="index.fr.html#2-dans-quel-sens">leçon §2</a>.&#160;<a class="footnote-backref" href="#fnref:p1" title="Retour à la note 3 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>Reprend votre Diagnostic 1, item A12b : du binaire à l'hexadécimal. Méthode : <a href="index.fr.html#exemple-1-un-mot-dentrees-dautomate">leçon, exemple 1</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Retour à la note 4 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>Trois parties, trois réponses. Méthode : <a href="index.fr.html#exemple-2-trois-roues-codeuses-en-dcb">leçon, exemple 2</a> ; c) par la <a href="index.fr.html#2-dans-quel-sens">leçon §2</a>, en divisant par 16 ou par 2.&#160;<a class="footnote-backref" href="#fnref:p3" title="Retour à la note 5 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>Une ligne par passage dans la boucle, jusqu'à ce que le test <span class="math">n &gt; 0</span> soit faux. Méthode : <a href="index.fr.html#exemple-3-une-boucle-qui-trouve-les-bits-pseudocode">leçon, exemple 3</a>.&#160;<a class="footnote-backref" href="#fnref:p4" title="Retour à la note 6 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Herman, <em>Delmar's Standard Textbook of Electricity</em> 5<sup>e</sup> éd., §27–5, p. 724 (pdf 762) : la puissance active triphasée est <span class="math">P = \sqrt{3} \times E_{\text{line}} \times I_{\text{line}} \times \text{PF}</span> (PF : <em>power factor</em>, le facteur de puissance) ; l'Example 27-1, p. 727 (pdf 765), la calcule pour 480 V et 103,92 A avec un facteur de puissance de 1. Une unité à chaque réponse (votre devoir 6, items W1 et 1).&#160;<a class="footnote-backref" href="#fnref:p5" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+</li>
+</ol>
+</div></article><nav class="tabs"><a class="tab" href="index.fr.html">Leçon</a><a class="tab on" href="exercises.fr.html">Exercices</a></nav>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>

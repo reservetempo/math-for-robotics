@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 8 exercises · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="exercises.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="exercises.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../algebra/index.html">Numbers and algebra</a> › Binary, hex and BCD: reading a PLC word</nav>
+<p class="kind">Exercises</p><h1>Assignment 8 exercises</h1><p class="meta">Assignment 8 · Thu 17 Dec 2026 · Skills N5, T7, T8, AL2, E1</p><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav><article><h2 id="warm-up">Warm-up</h2>
+<p><strong>W1.</strong> Dans un triangle, <span class="nobr"><span class="nobr"><span class="math">A = 128^\circ</span>,</span></span> <span class="nobr"><span class="math">a = 780\,\text{mm}</span></span> et <span class="nobr"><span class="nobr"><span class="math">b = 450\,\text{mm}</span>.</span></span> &nbsp; <span class="nobr">a) Peut-on</span> trouver <span class="math">c</span> avec Pythagore ? Justifiez. &nbsp; <span class="nobr">b) Trouvez</span> <span class="nobr"><span class="math">B</span>,</span> <span class="math">C</span> et <span class="nobr"><span class="math">c</span>.</span><sup id="fnref:w1"><a class="footnote-ref" href="#fn:w1">1</a></sup></p>
+<p><strong>W2.</strong> Le bras d'un robot mesure 400 mm (épaule à coude) et l'avant-bras 300 mm (coude à outil). L'outil est à 500 mm de l'épaule. Calculez l'angle au coude, l'angle à l'épaule et l'angle à l'outil, puis vérifiez leur somme.<sup id="fnref:w2"><a class="footnote-ref" href="#fn:w2">2</a></sup></p>
+<h2 id="exercises">Exercises</h2>
+<p><strong>1.</strong> Convert: &nbsp; <span class="nobr">a) <span class="math">\text{F329}_{16}</span> to binary</span> &nbsp; <span class="nobr">b) <span class="math">\text{7FE4}_{16}</span> to decimal</span> &nbsp; <span class="nobr">c) 7547 to hex.</span><sup id="fnref:p1"><a class="footnote-ref" href="#fn:p1">3</a></sup></p>
+<p><strong>2.</strong> A robot cell's PLC reads its 16-bit input word as 0100 1010 0001 1100 (bit 15 on the left). &nbsp; <span class="nobr">a) Write</span> it in hex. &nbsp; <span class="nobr">b) Which</span> inputs are on (bit numbers)? &nbsp; <span class="nobr">c) What</span> is its decimal value?<sup id="fnref:p2"><a class="footnote-ref" href="#fn:p2">4</a></sup></p>
+<p><strong>3.</strong> Un opérateur règle trois roues codeuses DCB à 4, 0 et 7 : une consigne de 407 mm/s pour un convoyeur. &nbsp; <span class="nobr">a) Écrivez</span> les 12 bits que l'automate reçoit. &nbsp; <span class="nobr">b) Si</span> le programme lit ces bits comme un nombre binaire, sans l'instruction FRD, quelle valeur obtient-il, en hexadécimal et en décimal ? &nbsp; <span class="nobr">c) Écrivez</span> 407 en vrai binaire, sur 12 bits.<sup id="fnref:p3"><a class="footnote-ref" href="#fn:p3">5</a></sup></p>
+<p><strong>4.</strong> A robot sends its program number to the PLC on 8 outputs, bit 0 to bit 7. The routine below works out which outputs to turn on. &nbsp; <span class="nobr">a) Trace it</span> in a table: pass, <span class="nobr"><span class="math">n</span>,</span> <span class="nobr"><span class="math">r</span>,</span> what it prints, <span class="math">n</span> after. &nbsp; <span class="nobr">b) Which</span> outputs are on? Write 45 in binary (8 bits) and in hex. &nbsp; <span class="nobr">c) Which</span> two numbers in the code would you change so that it prints hex digits? What does it print then?<sup id="fnref:p4"><a class="footnote-ref" href="#fn:p4">6</a></sup></p>
+<pre><code>n := 45        // program number
+bit := 0
+WHILE n &gt; 0
+  r := n MOD 2  // remainder
+  PRINT &quot;bit &quot;, bit, &quot; = &quot;, r
+  n := n DIV 2  // quotient
+  bit := bit + 1
+END_WHILE
+</code></pre>
+<p><strong>5.</strong> Un moteur triphasé de convoyeur est branché sur une ligne de 600 V. Il tire 18 A par ligne, avec un facteur de puissance de 0,85. Sa puissance active est <span class="nobr"><span class="math">P = \sqrt{3}\,V I \cdot \text{FP}</span>,</span> où <span class="math">V</span> est la tension de ligne, <span class="math">I</span> le courant de ligne et FP le facteur de puissance. &nbsp; <span class="nobr">a) Calculez</span> <span class="math">P</span> en kW. &nbsp; <span class="nobr">b) Isolez</span> <span class="nobr"><span class="math">I</span>,</span> puis trouvez le courant de ligne d'un moteur de 22 kW sur la même ligne, avec le même facteur de puissance.<sup id="fnref:p5"><a class="footnote-ref" href="#fn:p5">7</a></sup></p>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:w1">
+<p>Retests your Assignment 7, item 5: Pythagoras in a triangle with no right angle. Two parts, two answers (your Assignment 3, item 6). Review: <a href="index.html#item-5-pythagoras-needs-a-right-angle">lesson §4, item 5</a> and <a href="../../trigonometry/law-of-sines/index.html#the-law-of-sines">the law of sines</a>.&#160;<a class="footnote-backref" href="#fnref:w1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w2">
+<p>Retests your Assignment 7, item 6, and your Assignment 5, item 4: name the three angles, then add them. Review: <a href="index.html#item-6-a-copied-digit-then-name-the-angles">lesson §4, item 6</a> and <a href="../../trigonometry/law-of-cosines/index.html#example-2-the-elbow-angle-from-three-lengths-sss">the elbow angle from three lengths</a>.&#160;<a class="footnote-backref" href="#fnref:w2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p1">
+<p>Malvino and Brown, <em>Digital Computer Electronics</em> 3e, Problems 1-19 d), 1-23 c) and 1-29 b), pp. 17–18 (pdf 23–24). The answers are in <em>Answers to Odd-Numbered Problems</em>, p. 513 (pdf 518). a) and b) retest your Diagnostic 1, items A12b and A12c. Method: <a href="index.html#2-which-way">lesson §2</a>.&#160;<a class="footnote-backref" href="#fnref:p1" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p2">
+<p>Retests your Diagnostic 1, item A12b: binary to hex. Method: <a href="index.html#example-1-a-plc-input-word">lesson Example 1</a>.&#160;<a class="footnote-backref" href="#fnref:p2" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p3">
+<p>Three parts, three answers. Method: <a href="index.html#example-2-three-thumbwheels-in-bcd">lesson Example 2</a>; c) by <a href="index.html#2-which-way">lesson §2</a>, dividing by 16 or by 2.&#160;<a class="footnote-backref" href="#fnref:p3" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p4">
+<p>One row per pass through the loop, until the test <span class="math">n &gt; 0</span> is false. Method: <a href="index.html#example-3-a-loop-that-finds-the-bits-pseudocode">lesson Example 3</a>.&#160;<a class="footnote-backref" href="#fnref:p4" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p5">
+<p>Herman, <em>Delmar's Standard Textbook of Electricity</em> 5e, §27–5, p. 724 (pdf 762): three-phase true power is <span class="nobr"><span class="math">P = \sqrt{3} \times E_{\text{line}} \times I_{\text{line}} \times \text{PF}</span>;</span> Example 27-1, p. 727 (pdf 765), works it for 480 V and 103.92 A at a power factor of 1. A unit on each answer (your Assignment 6, items W1 and 1).&#160;<a class="footnote-backref" href="#fnref:p5" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></article><nav class="tabs"><a class="tab" href="index.html">Lesson</a><a class="tab on" href="exercises.html">Exercises</a></nav>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>

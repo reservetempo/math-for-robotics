@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binaire, hexadécimal et DCB : lire un mot d&#x27;automate · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=6432743c">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="index.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../algebra/index.html">Nombres et algèbre</a> › Binaire, hexadécimal et DCB : lire un mot d&#x27;automate</nav>
+<p class="kind">Leçon</p><h1>Binaire, hexadécimal et DCB : lire un mot d&#x27;automate</h1><p class="meta">Devoir 8 · jeu. 17 déc. 2026 · Compétences N5, T7, T8, AL2, E1</p><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="exercises.fr.html">Exercices</a></nav><article><h2 id="1-les-formules">1. Les formules</h2>
+<h3 id="valeurs-de-position">Valeurs de position</h3>
+<p>Chaque chiffre vaut le chiffre multiplié par la base exposant sa position (<em>place value</em>).<sup id="fnref:place"><a class="footnote-ref" href="#fn:place">1</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 165" role="img" aria-label="L'octet 1011 0110. Au-dessus de chaque case, son numéro de bit i, de 7 à gauche à 0 à droite. Dans chaque case, le chiffre. Sous chaque case, sa valeur de position 2 exposant i : 128, 64, 32, 16, 8, 4, 2, 1. Les bits à 1 valent 128, 32, 16, 4 et 2. Les quatre bits de gauche forment le chiffre hexadécimal B, qui vaut 11, fois 16 ; les quatre de droite forment 6, fois 1">
+<text class="a" x="22" y="34" text-anchor="middle">i</text>
+<text class="a" x="22" y="67" text-anchor="middle">dᵢ</text>
+<text class="a" x="22" y="98" text-anchor="middle">2ⁱ</text>
+<text class="s" x="22" y="136" text-anchor="middle">hex</text>
+<text class="s" x="62" y="34" text-anchor="middle">7</text>
+<text class="s" x="100" y="34" text-anchor="middle">6</text>
+<text class="s" x="138" y="34" text-anchor="middle">5</text>
+<text class="s" x="176" y="34" text-anchor="middle">4</text>
+<text class="s" x="224" y="34" text-anchor="middle">3</text>
+<text class="s" x="262" y="34" text-anchor="middle">2</text>
+<text class="s" x="300" y="34" text-anchor="middle">1</text>
+<text class="s" x="338" y="34" text-anchor="middle">0</text>
+<rect class="k" x="45" y="44" width="34" height="34"/>
+<rect class="l" x="83" y="44" width="34" height="34"/>
+<rect class="k" x="121" y="44" width="34" height="34"/>
+<rect class="k" x="159" y="44" width="34" height="34"/>
+<rect class="l" x="207" y="44" width="34" height="34"/>
+<rect class="k" x="245" y="44" width="34" height="34"/>
+<rect class="k" x="283" y="44" width="34" height="34"/>
+<rect class="l" x="321" y="44" width="34" height="34"/>
+<text class="a" x="62" y="67" text-anchor="middle">1</text>
+<text x="100" y="67" text-anchor="middle">0</text>
+<text class="a" x="138" y="67" text-anchor="middle">1</text>
+<text class="a" x="176" y="67" text-anchor="middle">1</text>
+<text x="224" y="67" text-anchor="middle">0</text>
+<text class="a" x="262" y="67" text-anchor="middle">1</text>
+<text class="a" x="300" y="67" text-anchor="middle">1</text>
+<text x="338" y="67" text-anchor="middle">0</text>
+<text class="s" x="62" y="98" text-anchor="middle">128</text>
+<text class="s" x="100" y="98" text-anchor="middle">64</text>
+<text class="s" x="138" y="98" text-anchor="middle">32</text>
+<text class="s" x="176" y="98" text-anchor="middle">16</text>
+<text class="s" x="224" y="98" text-anchor="middle">8</text>
+<text class="s" x="262" y="98" text-anchor="middle">4</text>
+<text class="s" x="300" y="98" text-anchor="middle">2</text>
+<text class="s" x="338" y="98" text-anchor="middle">1</text>
+<path class="l" d="M47 108 V114 H193 V108 M209 108 V114 H355 V108"/>
+<text class="a" x="120" y="136" text-anchor="middle">B</text>
+<text class="a" x="282" y="136" text-anchor="middle">6</text>
+<text class="s" x="120" y="156" text-anchor="middle">11 × 16</text>
+<text class="s" x="282" y="156" text-anchor="middle">6 × 1</text>
+</svg>
+<figcaption><span class="math">1011\,0110_2 = 128 + 32 + 16 + 4 + 2 = 182 = \text{B6}_{16}</span></figcaption>
+</figure>
+
+<p><span class="math display">N = d_n b^n + \dots + d_2 b^2 + d_1 b + d_0</span></p>
+<ul>
+<li><span class="math">N</span> : la valeur, en décimal.</li>
+<li><span class="math">d_i</span> : le chiffre à la position <span class="nobr"><span class="math">i</span>.</span> En binaire, c'est un <strong>bit</strong>, 0 ou 1.</li>
+<li><span class="math">i</span> : la position, 0 à droite. Dans un mot d'automate, c'est le <strong>numéro de bit</strong>.<sup id="fnref:word"><a class="footnote-ref" href="#fn:word">2</a></sup></li>
+<li><span class="math">b</span> : la <strong>base</strong> : 2 en binaire, 16 en hexadécimal, 10 en décimal.</li>
+</ul>
+<h3 id="hexadecimal-un-chiffre-pour-4-bits">Hexadécimal : un chiffre pour 4 bits</h3>
+<p>Les chiffres hexadécimaux sont 0 à 9, puis A à F pour 10 à 15. Quatre bits forment un chiffre hexadécimal : groupez les bits par quatre à partir de la droite.<sup id="fnref:hex"><a class="footnote-ref" href="#fn:hex">3</a></sup><sup id="fnref:malvino-hex"><a class="footnote-ref" href="#fn:malvino-hex">4</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Hex</th>
+<th style="text-align: center;">Bits</th>
+<th style="text-align: center;">Déc</th>
+<th style="text-align: center;">Hex</th>
+<th style="text-align: center;">Bits</th>
+<th style="text-align: center;">Déc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0000</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">1000</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0001</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">1001</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0010</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">1010</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0011</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">1011</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0100</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">1100</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0101</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">1101</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0110</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">E</td>
+<td style="text-align: center;">1110</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0111</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">1111</td>
+<td style="text-align: center;">15</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>4 bits forment un <strong>quartet</strong> (<em>nibble</em>), 8 bits un <strong>octet</strong> (<em>byte</em>), et un <strong>mot</strong> (<em>word</em>) d'automate a 16 bits.<sup id="fnref2:word"><a class="footnote-ref" href="#fn:word">2</a></sup><sup id="fnref2:bcd-m"><a class="footnote-ref" href="#fn:bcd-m">5</a></sup></li>
+</ul>
+<h3 id="dcb-4-bits-pour-chaque-chiffre-decimal">DCB : 4 bits pour chaque chiffre décimal</h3>
+<p>Le DCB (décimal codé binaire, <em>BCD</em>) écrit chaque chiffre décimal 0 à 9 sur ses propres 4 bits ; 1010 à 1111 ne servent jamais.<sup id="fnref:bcd"><a class="footnote-ref" href="#fn:bcd">6</a></sup></p>
+<figure class="fig">
+<svg viewBox="0 0 380 145" role="img" aria-label="Trois fenêtres de roues codeuses affichent 3, 9 et 5. Chaque chiffre devient ses propres quatre bits : 0011, 1001 et 0101. Les quatre bits de chaque groupe valent 8, 4, 2 et 1">
+<text class="s" x="42" y="39" text-anchor="middle">chiffre</text>
+<text class="s" x="42" y="108" text-anchor="middle">DCB</text>
+<text class="s" x="42" y="132" text-anchor="middle">poids</text>
+<rect class="d" x="88" y="12" width="44" height="40" rx="4"/>
+<rect class="d" x="178" y="12" width="44" height="40" rx="4"/>
+<rect class="d" x="268" y="12" width="44" height="40" rx="4"/>
+<text class="a" x="110" y="38" text-anchor="middle">3</text>
+<text class="a" x="200" y="38" text-anchor="middle">9</text>
+<text class="a" x="290" y="38" text-anchor="middle">5</text>
+<path class="l" d="M110 56 V80 M200 56 V80 M290 56 V80"/>
+<path class="hl" d="M105 78 L115 78 L110 88 Z M195 78 L205 78 L200 88 Z M285 78 L295 78 L290 88 Z"/>
+<text x="110" y="108" text-anchor="middle">0011</text>
+<text x="200" y="108" text-anchor="middle">1001</text>
+<text x="290" y="108" text-anchor="middle">0101</text>
+<text class="s" x="110" y="132" text-anchor="middle">8 4 2 1</text>
+<text class="s" x="200" y="132" text-anchor="middle">8 4 2 1</text>
+<text class="s" x="290" y="132" text-anchor="middle">8 4 2 1</text>
+</svg>
+<figcaption><span class="math">395 \to 0011\;1001\;0101_{\text{DCB}}</span></figcaption>
+</figure>
+
+<ul>
+<li>Les roues codeuses (<em>thumbwheel switches</em>) et les afficheurs à DEL utilisent le DCB.<sup id="fnref:bcd-plc"><a class="footnote-ref" href="#fn:bcd-plc">7</a></sup></li>
+</ul>
+<details class="derive">
+<summary><span class="show">Voir la démonstration</span><span class="hide">Masquer la démonstration</span></summary>
+<div class="derivation">
+<p>Divisez <span class="math">n</span> par 2 : <span class="nobr"><span class="math">n = 2q + r</span>.</span></p>
+<figure class="fig">
+<svg viewBox="0 0 380 105" role="img" aria-label="Treize points : six paires et un de reste. Le quotient q vaut 6 et le reste r vaut 1, donc 13 = 2 × 6 + 1">
+<rect class="l" x="20" y="34" width="40" height="28" rx="8"/>
+<rect class="l" x="68" y="34" width="40" height="28" rx="8"/>
+<rect class="l" x="116" y="34" width="40" height="28" rx="8"/>
+<rect class="l" x="164" y="34" width="40" height="28" rx="8"/>
+<rect class="l" x="212" y="34" width="40" height="28" rx="8"/>
+<rect class="l" x="260" y="34" width="40" height="28" rx="8"/>
+<circle class="hl" cx="32" cy="48" r="6"/><circle class="hl" cx="48" cy="48" r="6"/>
+<circle class="hl" cx="80" cy="48" r="6"/><circle class="hl" cx="96" cy="48" r="6"/>
+<circle class="hl" cx="128" cy="48" r="6"/><circle class="hl" cx="144" cy="48" r="6"/>
+<circle class="hl" cx="176" cy="48" r="6"/><circle class="hl" cx="192" cy="48" r="6"/>
+<circle class="hl" cx="224" cy="48" r="6"/><circle class="hl" cx="240" cy="48" r="6"/>
+<circle class="hl" cx="272" cy="48" r="6"/><circle class="hl" cx="288" cy="48" r="6"/>
+<circle class="ha" cx="340" cy="48" r="7"/>
+<text class="a" x="190" y="20" text-anchor="middle">n = 13</text>
+<text class="a" x="160" y="90" text-anchor="middle">q = 6 paires</text>
+<text class="a" x="340" y="90" text-anchor="middle">r = 1</text>
+</svg>
+<figcaption><span class="math">13 = 2 \times 6 + 1</span></figcaption>
+</figure>
+<ul>
+<li><span class="math">q</span> : le quotient, un nombre entier. <span class="math">r</span> : le reste, 0 ou 1.</li>
+</ul>
+<p>Le reste est le dernier bit ; le quotient contient les autres bits, décalés d'une position. On recommence avec le quotient jusqu'à ce qu'il vaille 0 :<sup id="fnref2:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup></p>
+<p><span class="math display">\begin{aligned}
+13 &amp;= 2 \times 6 + 1 &amp;&amp;\text{bit 0} = 1 \\
+6 &amp;= 2 \times 3 + 0 &amp;&amp;\text{bit 1} = 0 \\
+3 &amp;= 2 \times 1 + 1 &amp;&amp;\text{bit 2} = 1 \\
+1 &amp;= 2 \times 0 + 1 &amp;&amp;\text{bit 3} = 1
+\end{aligned}</span></p>
+<p>Donc <span class="nobr"><span class="math">13 = 1101_2</span>.</span> Comme <span class="nobr"><span class="math">16 = 2^4</span>,</span> une position hexadécimale contient exactement quatre positions binaires :<sup id="fnref2:malvino-hex"><a class="footnote-ref" href="#fn:malvino-hex">4</a></sup></p>
+<p><span class="math display">\begin{aligned}
+1011\,0110_2 &amp;= (8 + 2 + 1) \times 2^4 \\
+&amp;\quad + (4 + 2) \\[4pt]
+&amp;= 11 \times 16 + 6 = \text{B6}_{16}
+\end{aligned}</span></p>
+<p>En divisant par 16 au lieu de 2, les restes sont les chiffres hexadécimaux, 10 à 15 s'écrivant A à F.<sup id="fnref2:dabble"><a class="footnote-ref" href="#fn:dabble">9</a></sup></p>
+</div>
+</details>
+<h2 id="2-dans-quel-sens">2. Dans quel sens</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>De → vers</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>binaire → décimal</td>
+<td>additionner les valeurs de position des bits à 1<sup id="fnref2:place"><a class="footnote-ref" href="#fn:place">1</a></sup></td>
+</tr>
+<tr>
+<td>décimal → binaire</td>
+<td>diviser par 2 jusqu'à un quotient de 0 ; les restes sont le bit 0, le bit 1, …<sup id="fnref3:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup></td>
+</tr>
+<tr>
+<td>binaire → hex</td>
+<td>des groupes de 4 bits à partir de la droite, un chiffre hex chacun<sup id="fnref3:malvino-hex"><a class="footnote-ref" href="#fn:malvino-hex">4</a></sup></td>
+</tr>
+<tr>
+<td>hex → binaire</td>
+<td>chaque chiffre hex en ses 4 bits<sup id="fnref3:hex"><a class="footnote-ref" href="#fn:hex">3</a></sup></td>
+</tr>
+<tr>
+<td>hex → décimal</td>
+<td>chaque chiffre × 4096, 256, 16 ou 1, puis additionner<sup id="fnref4:hex"><a class="footnote-ref" href="#fn:hex">3</a></sup></td>
+</tr>
+<tr>
+<td>décimal → hex</td>
+<td>diviser par 16 jusqu'à un quotient de 0 ; le premier reste est le chiffre de droite<sup id="fnref3:dabble"><a class="footnote-ref" href="#fn:dabble">9</a></sup></td>
+</tr>
+<tr>
+<td>décimal ↔ DCB</td>
+<td>chaque chiffre décimal ↔ ses propres 4 bits<sup id="fnref2:bcd"><a class="footnote-ref" href="#fn:bcd">6</a></sup></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-trois-exemples-resolus">3. Trois exemples résolus</h2>
+<h3 id="exemple-1-un-mot-dentrees-dautomate">Exemple 1 : un mot d'entrées d'automate</h3>
+<p>Le mot d'entrées de 16 bits d'un automate se lit 0000 1011 0110 0100 (le bit 15 à gauche). Écrivez-le en hexadécimal et en décimal, et donnez les entrées actives.</p>
+<figure class="fig">
+<svg viewBox="0 0 380 130" role="img" aria-label="Le mot d'entrées de 16 bits 0000 1011 0110 0100, le bit 15 à gauche et le bit 0 à droite, en quatre groupes de quatre bits. Les groupes valent 0, B, 6 et 4 en hexadécimal. Les bits à 1 sont les bits 11, 9, 8, 6, 5 et 2">
+<text class="s" x="22" y="30" text-anchor="middle">15</text><text class="s" x="43" y="30" text-anchor="middle">14</text><text class="s" x="64" y="30" text-anchor="middle">13</text><text class="s" x="85" y="30" text-anchor="middle">12</text>
+<text class="s" x="114" y="30" text-anchor="middle">11</text><text class="s" x="135" y="30" text-anchor="middle">10</text><text class="s" x="156" y="30" text-anchor="middle">9</text><text class="s" x="177" y="30" text-anchor="middle">8</text>
+<text class="s" x="206" y="30" text-anchor="middle">7</text><text class="s" x="227" y="30" text-anchor="middle">6</text><text class="s" x="248" y="30" text-anchor="middle">5</text><text class="s" x="269" y="30" text-anchor="middle">4</text>
+<text class="s" x="298" y="30" text-anchor="middle">3</text><text class="s" x="319" y="30" text-anchor="middle">2</text><text class="s" x="340" y="30" text-anchor="middle">1</text><text class="s" x="361" y="30" text-anchor="middle">0</text>
+<rect class="l" x="12.5" y="38" width="19" height="26"/><rect class="l" x="33.5" y="38" width="19" height="26"/><rect class="l" x="54.5" y="38" width="19" height="26"/><rect class="l" x="75.5" y="38" width="19" height="26"/>
+<rect class="k" x="104.5" y="38" width="19" height="26"/><rect class="l" x="125.5" y="38" width="19" height="26"/><rect class="k" x="146.5" y="38" width="19" height="26"/><rect class="k" x="167.5" y="38" width="19" height="26"/>
+<rect class="l" x="196.5" y="38" width="19" height="26"/><rect class="k" x="217.5" y="38" width="19" height="26"/><rect class="k" x="238.5" y="38" width="19" height="26"/><rect class="l" x="259.5" y="38" width="19" height="26"/>
+<rect class="l" x="288.5" y="38" width="19" height="26"/><rect class="k" x="309.5" y="38" width="19" height="26"/><rect class="l" x="330.5" y="38" width="19" height="26"/><rect class="l" x="351.5" y="38" width="19" height="26"/>
+<text x="22" y="56" text-anchor="middle">0</text><text x="43" y="56" text-anchor="middle">0</text><text x="64" y="56" text-anchor="middle">0</text><text x="85" y="56" text-anchor="middle">0</text>
+<text class="a" x="114" y="56" text-anchor="middle">1</text><text x="135" y="56" text-anchor="middle">0</text><text class="a" x="156" y="56" text-anchor="middle">1</text><text class="a" x="177" y="56" text-anchor="middle">1</text>
+<text x="206" y="56" text-anchor="middle">0</text><text class="a" x="227" y="56" text-anchor="middle">1</text><text class="a" x="248" y="56" text-anchor="middle">1</text><text x="269" y="56" text-anchor="middle">0</text>
+<text x="298" y="56" text-anchor="middle">0</text><text class="a" x="319" y="56" text-anchor="middle">1</text><text x="340" y="56" text-anchor="middle">0</text><text x="361" y="56" text-anchor="middle">0</text>
+<path class="l" d="M13 72 V78 H94 V72 M105 72 V78 H186 V72 M197 72 V78 H278 V72 M289 72 V78 H370 V72"/>
+<text class="a" x="53.5" y="98" text-anchor="middle">0</text>
+<text class="a" x="145.5" y="98" text-anchor="middle">B</text>
+<text class="a" x="237.5" y="98" text-anchor="middle">6</text>
+<text class="a" x="329.5" y="98" text-anchor="middle">4</text>
+<text class="s" x="12" y="122" text-anchor="start">bit 15 (poids fort)</text>
+<text class="s" x="371" y="122" text-anchor="end">bit 0 (poids faible)</text>
+</svg>
+<figcaption>Les numéros de bit au-dessus, les chiffres hexadécimaux en dessous.</figcaption>
+</figure>
+
+<p>Un 1 veut dire que l'entrée est active.<sup id="fnref:ex1-in"><a class="footnote-ref" href="#fn:ex1-in">10</a></sup></p>
+<p><span class="math display">\begin{aligned}
+&amp;0000\;1011\;0110\;0100_2 \\[4pt]
+&amp;= \text{0B64}_{16} \\[4pt]
+&amp;= 11 \times 256 + 6 \times 16 + 4 \\[4pt]
+&amp;= \mathbf{2916}
+\end{aligned}</span></p>
+<p>Entrées actives : <strong>2, 5, 6, 8, 9, 11</strong>. Vérification : <span class="math">2048 + 512 + 256 + 64 + 32 + 4 = 2916</span> ✓.<sup id="fnref2:hex"><a class="footnote-ref" href="#fn:hex">3</a></sup></p>
+<h3 id="exemple-2-trois-roues-codeuses-en-dcb">Exemple 2 : trois roues codeuses en DCB</h3>
+<p>Un opérateur règle 7, 0, 9 sur trois roues codeuses DCB branchées à 12 entrées d'automate. Quels bits arrivent ? Qu'obtient le programme s'il les lit comme un simple nombre binaire ?</p>
+<figure class="fig">
+<svg viewBox="0 0 380 185" role="img" aria-label="Trois roues codeuses réglées à 7, 0 et 9 envoient 0111, 0000 et 1001 à douze entrées d'automate. Converti par l'instruction FRD, le programme obtient 709. Lu comme un simple nombre binaire, il obtient 1801">
+<text class="s" x="42" y="37" text-anchor="middle">roue</text>
+<text class="s" x="42" y="104" text-anchor="middle">entrées</text>
+<rect class="d" x="88" y="10" width="44" height="40" rx="4"/>
+<rect class="d" x="178" y="10" width="44" height="40" rx="4"/>
+<rect class="d" x="268" y="10" width="44" height="40" rx="4"/>
+<text class="a" x="110" y="36" text-anchor="middle">7</text>
+<text class="a" x="200" y="36" text-anchor="middle">0</text>
+<text class="a" x="290" y="36" text-anchor="middle">9</text>
+<path class="l" d="M110 54 V76 M200 54 V76 M290 54 V76"/>
+<path class="hl" d="M105 74 L115 74 L110 84 Z M195 74 L205 74 L200 84 Z M285 74 L295 74 L290 84 Z"/>
+<text x="110" y="104" text-anchor="middle">0111</text>
+<text x="200" y="104" text-anchor="middle">0000</text>
+<text x="290" y="104" text-anchor="middle">1001</text>
+<path class="l" d="M86 114 V120 H314 V114"/>
+<path class="l" d="M200 120 L123 146 M200 120 L277 146"/>
+<path class="ha" d="M114 149.3 L125.1 150.8 L121.9 141.4 Z"/>
+<path class="hl" d="M286 149.3 L274.9 150.8 L278.1 141.4 Z"/>
+<text class="a" x="105" y="172" text-anchor="middle">FRD → 709 ✓</text>
+<text x="290" y="172" text-anchor="middle">en binaire → 1801 ✗</text>
+</svg>
+<figcaption>FRD (du DCB vers le binaire) transforme les bits en nombre utilisable par le programme.</figcaption>
+</figure>
+
+<p><span class="math display">\begin{aligned}
+709 &amp;\to 0111\;0000\;1001_{\text{DCB}} \\[4pt]
+\text{709}_{16} &amp;= 7 \times 256 + 0 \times 16 + 9 \\[4pt]
+&amp;= \mathbf{1801}
+\end{aligned}</span></p>
+<p>Sans FRD, le programme voit <strong>1801</strong>, pas 709.<sup id="fnref:frd"><a class="footnote-ref" href="#fn:frd">11</a></sup> En vrai binaire, 709 s'écrit <span class="math">0010\;1100\;0101_2</span> (<span class="nobr"><span class="math">\text{2C5}_{16}</span>)</span> : une autre suite de bits.<sup id="fnref:bcd-m"><a class="footnote-ref" href="#fn:bcd-m">5</a></sup></p>
+<h3 id="exemple-3-une-boucle-qui-trouve-les-bits-pseudocode">Exemple 3 : une boucle qui trouve les bits (pseudocode)</h3>
+<p>Ce pseudocode affiche les bits de 26, le bit 0 en premier. <code>:=</code> donne une nouvelle valeur à une variable, <code>//</code> commence un commentaire, <code>MOD</code> est le reste et <code>DIV</code> le quotient entier.<sup id="fnref:pseudo"><a class="footnote-ref" href="#fn:pseudo">12</a></sup><sup id="fnref:assign"><a class="footnote-ref" href="#fn:assign">13</a></sup><sup id="fnref:mod"><a class="footnote-ref" href="#fn:mod">14</a></sup></p>
+<pre><code>n := 26        // à convertir
+bit := 0
+TANT QUE n &gt; 0
+  r := n MOD 2  // reste
+  AFFICHER &quot;bit &quot;, bit, &quot; = &quot;, r
+  n := n DIV 2  // quotient
+  bit := bit + 1
+FIN TANT QUE
+</code></pre>
+<p>Le tableau de trace (<em>trace table</em>) a une ligne par passage dans la boucle :<sup id="fnref2:pseudo"><a class="footnote-ref" href="#fn:pseudo">12</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Passage</th>
+<th style="text-align: center;"><span class="math">n</span></th>
+<th style="text-align: center;"><span class="math">r</span></th>
+<th style="text-align: center;">Affiche</th>
+<th style="text-align: center;"><span class="math">n</span> après</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">bit 0 = 0</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">bit 1 = 1</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">bit 2 = 0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">bit 3 = 1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">bit 4 = 1</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="nobr"><span class="math">n = 0</span>,</span> donc la boucle s'arrête. Du bit 4 au bit 0 : <span class="math">26 = \mathbf{11010_2}</span> (<span class="nobr"><span class="math">\text{1A}_{16}</span>).</span> Avec 16 à la place de 2, la même boucle appliquée à 700 affiche 12, 11, 2 : <span class="nobr"><span class="math">700 = \mathbf{2BC_{16}}</span>.</span><sup id="fnref:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup><sup id="fnref:dabble"><a class="footnote-ref" href="#fn:dabble">9</a></sup></p>
+<h2 id="4-revision-du-devoir-7">4. Révision du devoir 7</h2>
+<h3 id="item-5-pythagore-exige-un-angle-droit">Item 5 : Pythagore exige un angle droit</h3>
+<figure class="fig photo"><img src="a7-5.jpg" alt="Item 5 manuscrit, avec 640² − 410² = c² et c = 491,43 mm encerclés en rouge" loading="lazy"></figure>
+
+<p><span class="math">A = 118^\circ</span> : il n'y a pas d'angle droit, donc Pythagore ne s'applique pas.<sup id="fnref:a7-5"><a class="footnote-ref" href="#fn:a7-5">15</a></sup><sup id="fnref:pyth"><a class="footnote-ref" href="#fn:pyth">16</a></sup> Avec <span class="math">C</span> trouvé, utilisez les sinus :<sup id="fnref:sines-ex"><a class="footnote-ref" href="#fn:sines-ex">17</a></sup></p>
+<p><span class="math display">\begin{aligned}
+C &amp;= 180^\circ - 118^\circ - 34{,}4466^\circ \\
+&amp;= 27{,}5534^\circ \\[4pt]
+c &amp;= \frac{a \sin C}{\sin A} \\[4pt]
+&amp;= \frac{640 \sin 27{,}5534^\circ}{\sin 118^\circ} \\[4pt]
+&amp;= \mathbf{335{,}29\,mm}
+\end{aligned}</span></p>
+<p>Vérification : en face d'un angle obtus, <span class="math">a^2 &gt; b^2 + c^2</span> : <span class="math">409\,600 &gt; 280\,523</span> ✓.<sup id="fnref2:pyth"><a class="footnote-ref" href="#fn:pyth">16</a></sup></p>
+<h3 id="item-6-un-chiffre-recopie-puis-nommer-les-angles">Item 6 : un chiffre recopié, puis nommer les angles</h3>
+<figure class="fig photo"><img src="a7-6.jpg" alt="Item 6 manuscrit, avec A = 36,24° et B = 26.48° encerclés en rouge" loading="lazy"></figure>
+
+<p><span class="nobr"><span class="math">\arcsin(0{,}59252) = 36{,}34^\circ</span>,</span> pas <span class="math">36{,}24^\circ</span> : un chiffre mal recopié, qui a aussi changé <span class="nobr"><span class="math">B</span>.</span><sup id="fnref:a7-6"><a class="footnote-ref" href="#fn:a7-6">18</a></sup> <span class="math">A</span> est en face du bras de 480 mm, donc à l'outil ; <span class="math">B</span> est en face de l'avant-bras de 360 mm, donc à l'épaule. Nommez chaque angle, puis additionnez-les :<sup id="fnref:sum"><a class="footnote-ref" href="#fn:sum">19</a></sup></p>
+<p><span class="math display">\begin{aligned}
+\text{coude } C &amp;= \mathbf{117{,}28^\circ} \\
+\text{outil } A &amp;= \mathbf{36{,}34^\circ} \\
+\text{épaule } B &amp;= \mathbf{26{,}38^\circ} \\[4pt]
+\text{somme} &amp;= 180{,}00^\circ
+\end{aligned}</span></p>
+<h2 id="vocabulaire">Vocabulaire</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>binaire, hexadécimal, décimal</td>
+<td>binary, hexadecimal, decimal</td>
+</tr>
+<tr>
+<td>DCB (décimal codé binaire)</td>
+<td>BCD (binary-coded decimal)</td>
+</tr>
+<tr>
+<td>bit, quartet, octet, mot</td>
+<td>bit, nibble, byte, word</td>
+</tr>
+<tr>
+<td>bit de poids faible / fort</td>
+<td>least / most significant bit (LSB / MSB)</td>
+</tr>
+<tr>
+<td>poids, base</td>
+<td>place value, base</td>
+</tr>
+<tr>
+<td>roue codeuse</td>
+<td>thumbwheel switch</td>
+</tr>
+<tr>
+<td>quotient, reste</td>
+<td>quotient, remainder</td>
+</tr>
+<tr>
+<td>boucle, pseudocode, tableau de trace</td>
+<td>loop, pseudocode, trace table</td>
+</tr>
+<tr>
+<td>automate programmable</td>
+<td>PLC</td>
+</tr>
+<tr>
+<td>triphasé, tension de ligne, facteur de puissance</td>
+<td>three-phase, line voltage, power factor</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:place">
+<p>Petruzella, <em>Programmable Logic Controllers</em> (2025), §3.1–3.2, p. 40 (pdf 59) : le poids de chaque position est la base exposant la position, comptée à partir de 0 à droite ; la Figure 3-3 convertit le binaire 10101101 en 173 en additionnant 1 × 2⁰, 0 × 2¹, … 1 × 2⁷.&#160;<a class="footnote-backref" href="#fnref:place" title="Retour à la note 1 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:place" title="Retour à la note 1 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:word">
+<p>Petruzella §3.2, p. 41 (pdf 60) : chaque chiffre binaire est un bit ; un mot d'automate est un emplacement de mémoire qui stocke des bits, 16 et 32 bits étant les plus courants ; 8 bits forment un octet ; la Figure 3-4 montre un mot de 16 bits comme un octet haut et un octet bas, avec le LSB (la plus petite valeur) et le MSB (la plus grande).&#160;<a class="footnote-backref" href="#fnref:word" title="Retour à la note 2 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:word" title="Retour à la note 2 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:hex">
+<p>Petruzella §3.5, p. 43 (pdf 62) : l'hexadécimal est en base 16, avec A à F pour 10 à 15 (Table 3-4) ; la Figure 3-9 convertit 1B7 en 439 avec les poids 16⁰, 16¹ et 16² ; la Figure 3-10 convertit l'hexadécimal en binaire en écrivant les 4 bits de chaque chiffre.&#160;<a class="footnote-backref" href="#fnref:hex" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:hex" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:hex" title="Retour à la note 3 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:hex" title="Retour à la note 3 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:malvino-hex">
+<p>Malvino et Brown, <em>Digital Computer Electronics</em> 3<sup>e</sup> éd., §1-9, p. 10 (pdf 16) : pour passer de l'hexadécimal au binaire, écrire chaque chiffre hexadécimal en ses 4 bits (9AF = 1001 1010 1111) ; du binaire à l'hexadécimal, grouper les bits par 4 (1000 1100 = 8C) ; une espace entre les groupes de 4 bits les rend plus faciles à lire.&#160;<a class="footnote-backref" href="#fnref:malvino-hex" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:malvino-hex" title="Retour à la note 4 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:malvino-hex" title="Retour à la note 4 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:bcd-m">
+<p>Malvino et Brown §1-12, p. 13–14 (pdf 19–20) : un quartet (<em>nibble</em>) est une suite de 4 bits, et le DCB écrit chaque chiffre décimal sur un quartet (2945 = 0010 1001 0100 0101 ; 0010 1000 0111 0100 redonne 2874) ; la Table 1-5 montre que le décimal 128 s'écrit 80 en hexadécimal, 1000 0000 en binaire et 0001 0010 1000 en DCB : des suites différentes pour le même nombre.&#160;<a class="footnote-backref" href="#fnref:bcd-m" title="Retour à la note 5 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:bcd-m" title="Retour à la note 5 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:bcd">
+<p>Petruzella §3.6, p. 44 (pdf 63) : le DCB utilise 4 bits pour chaque chiffre décimal, les équivalents binaires de 0 à 9 ; la Figure 3-11 montre 7863 en DCB ; la Table 3-5 donne 126 en binaire 111 1110, en DCB 0001 0010 0110 et en hexadécimal 7E.&#160;<a class="footnote-backref" href="#fnref:bcd" title="Retour à la note 6 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:bcd" title="Retour à la note 6 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:bcd-plc">
+<p>Petruzella §3.6, p. 44–45 (pdf 63–64) : les roues codeuses et les afficheurs à DEL utilisent le DCB ; à la Figure 3-12, régler 8 met 1000 sur les entrées de poids 8, 4, 2 et 1, et une roue codeuse à quatre chiffres prend 16 entrées ; l'entrée demande une conversion DCB → binaire, et la sortie binaire → DCB.&#160;<a class="footnote-backref" href="#fnref:bcd-plc" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:div2">
+<p>Petruzella §3.2, p. 41 (pdf 60), Figure 3-6 : 47 en binaire en divisant par 2 à répétition ; chaque reste va dans le bit suivant, à partir du LSB, jusqu'à un résultat de 0 : 101111.&#160;<a class="footnote-backref" href="#fnref:div2" title="Retour à la note 8 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:div2" title="Retour à la note 8 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:div2" title="Retour à la note 8 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:dabble">
+<p>Malvino et Brown §1-11, p. 13 (pdf 19) : la méthode <em>hex-dabble</em> divise par 16 à répétition et note les restes ; 2479 donne 15 (F), puis 10 (A), puis 9, lus à partir du dernier : 9AF ; les restes supérieurs à 9 deviennent A à F.&#160;<a class="footnote-backref" href="#fnref:dabble" title="Retour à la note 9 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:dabble" title="Retour à la note 9 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:dabble" title="Retour à la note 9 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:ex1-in">
+<p>Petruzella §5.4, p. 76 (pdf 95), Figure 5-19 : l'adresse I:1/4 désigne le bit 4 du mot d'entrées 1 ; le bit vaut 1 quand l'appareil d'entrée est actif (tension à sa borne) et 0 quand il ne l'est pas.&#160;<a class="footnote-backref" href="#fnref:ex1-in" title="Retour à la note 10 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:frd">
+<p>Petruzella §11.5, p. 226–227 (pdf 245–246), Figure 11-14 : l'instruction FRD convertit le réglage d'une roue codeuse DCB en sa valeur binaire avant le calcul, et l'instruction TOD reconvertit le résultat binaire en DCB pour un afficheur à DEL (60 °C affiché comme 140 °F).&#160;<a class="footnote-backref" href="#fnref:frd" title="Retour à la note 11 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:pseudo">
+<p>Kuphaldt, <em>Lessons in Industrial Instrumentation</em> 2.32, §29.15.1, p. 2392–2393 (pdf 2419–2420) : le pseudocode est un langage textuel écrit pour les humains, proche des vrais langages de programmation ; l'ordinateur suit les lignes une à une de haut en bas, et les lignes entre LOOP et ENDLOOP s'exécutent sans fin ; les mots après // sont des commentaires ; SET x = 2 − x calcule d'abord le membre de droite, puis donne cette valeur à x.&#160;<a class="footnote-backref" href="#fnref:pseudo" title="Retour à la note 12 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:pseudo" title="Retour à la note 12 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:assign">
+<p>Kuphaldt §29.15.1, p. 2394 (pdf 2421) : en texte structuré (<em>Structured Text</em>, ST) pour automates, = teste l'égalité et := affecte une valeur ; les lignes entre IF … THEN et ENDIF ne s'exécutent que si le test est vrai. Petruzella §5.3, p. 74–75 (pdf 93–94) : le ST est l'un des cinq langages d'automate de la norme CEI 61131, un langage textuel de haut niveau comme BASIC, C ou Pascal ; la Figure 5-18 contient IF … THEN SOL_1 := 1; … END_IF.&#160;<a class="footnote-backref" href="#fnref:assign" title="Retour à la note 13 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:mod">
+<p>Petruzella §11.5–11.6, p. 226–227 (pdf 245–246) : une division entière donne 10 ÷ 3 = 3, reste 1 ; l'instruction MOD (modulo) stocke le reste : 7 divisé par 2 donne 3, reste 1.&#160;<a class="footnote-backref" href="#fnref:mod" title="Retour à la note 14 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a7-5">
+<p>Votre devoir 7 (le point de contrôle de la semaine 2), item 5.&#160;<a class="footnote-backref" href="#fnref:a7-5" title="Retour à la note 15 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:pyth">
+<p>Stewart, Redlin et Watson, <em>Precalculus</em> 7<sup>e</sup> éd., §6.6, p. 517 (pdf 544) : si <span class="math">C</span> est un angle droit, <span class="math">\cos C = 0</span> et la loi des cosinus se réduit au théorème de Pythagore <span class="nobr"><span class="math">c^2 = a^2 + b^2</span>,</span> qui en est un cas particulier. §6.5, p. 508 (pdf 535) : un triangle sans angle droit (quelconque, <em>oblique</em>) se résout par la loi des sinus ou la loi des cosinus.&#160;<a class="footnote-backref" href="#fnref:pyth" title="Retour à la note 16 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:pyth" title="Retour à la note 16 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:sines-ex">
+<p>Stewart §6.5, p. 510 (pdf 537), Example 2 (AAC) : <span class="nobr"><span class="math">A = 20^\circ</span>,</span> <span class="nobr"><span class="math">C = 25^\circ</span>,</span> <span class="math">c = 80{,}4</span> ; d'abord <span class="math">B = 135^\circ</span> par soustraction, puis <span class="math">a = c\sin A/\sin C \approx 65{,}1</span> et <span class="nobr"><span class="math">b = c\sin B/\sin C \approx 134{,}5</span>.</span>&#160;<a class="footnote-backref" href="#fnref:sines-ex" title="Retour à la note 17 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:a7-6">
+<p>Votre devoir 7 (le point de contrôle de la semaine 2), item 6.&#160;<a class="footnote-backref" href="#fnref:a7-6" title="Retour à la note 18 dans le texte">&#8617;</a></p>
+</li>
+<li id="fn:sum">
+<p>Stewart §6.6, p. 517 (pdf 544), Example 2 : une fois deux angles trouvés, le troisième vient de la somme de 180°, et additionner les trois angles est une bonne vérification du travail.&#160;<a class="footnote-backref" href="#fnref:sum" title="Retour à la note 19 dans le texte">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<p><strong>Livres :</strong> Herman, <em>Delmar's Standard Textbook of Electricity</em>, 5<sup>e</sup> éd. · Kuphaldt, <em>Lessons in Industrial Instrumentation</em>, version 2.32 · Malvino et Brown, <em>Digital Computer Electronics</em>, 3<sup>e</sup> éd. · Petruzella, <em>Programmable Logic Controllers</em> (version 2025) · Stewart, Redlin et Watson, <em>Precalculus: Mathematics for Calculus</em>, 7<sup>e</sup> éd. Les livres sont en anglais : les notes gardent leurs étiquettes (Figure, Example, Table) pour que vous les retrouviez. « pdf N » est le numéro de la page dans le fichier PDF.</p></article><nav class="tabs"><a class="tab on" href="index.fr.html">Leçon</a><a class="tab" href="exercises.fr.html">Exercices</a></nav>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>
