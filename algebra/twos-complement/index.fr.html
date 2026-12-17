@@ -189,7 +189,7 @@ N + (\overline{N} + 1) &amp;= 2^8 \to 0
 </tr>
 <tr>
 <td>décimal → hexadécimal ou binaire</td>
-<td>divisez par 16 (ou 2) jusqu'à un quotient de 0 ; le premier reste est le chiffre de droite<sup id="fnref2:dabble"><a class="footnote-ref" href="#fn:dabble">7</a></sup><sup id="fnref2:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup></td>
+<td>divisez par 16 (ou 2) jusqu'à un quotient de 0 ; le premier reste est le chiffre de droite<sup id="fnref4:dabble"><a class="footnote-ref" href="#fn:dabble">7</a></sup><sup id="fnref2:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup></td>
 </tr>
 </tbody>
 </table></div>
@@ -230,24 +230,28 @@ N + (\overline{N} + 1) &amp;= 2^8 \to 0
 <h3 id="exemple-2-un-decalage-negatif-dans-un-mot">Exemple 2 : un décalage négatif dans un mot</h3>
 <p>Un robot envoie à l'automate un décalage (<em>offset</em>) en x de −300 mm, dans un INT. Écrivez le mot en binaire et en hexadécimal.<sup id="fnref:neg"><a class="footnote-ref" href="#fn:neg">11</a></sup></p>
 <figure class="fig">
-<svg viewBox="0 0 380 150" role="img" aria-label="On divise 300 par 16 jusqu'à un quotient de 0. 300 égale 16 fois 18 plus 12, donc le reste r vaut 12, écrit C. 18 égale 16 fois 1 plus 2. 1 égale 16 fois 0 plus 1 : le quotient q vaut 0, on s'arrête. Une flèche remonte la colonne des restes : lisez-les du dernier vers le haut, 1, 2, C">
-<text class="s" x="30" y="18" text-anchor="start">n = 16 × q + r</text>
-<text class="s" x="250" y="18" text-anchor="middle">r</text>
-<text x="30" y="46" text-anchor="start">300 = 16 × 18 + 12</text>
-<text x="30" y="78" text-anchor="start">18 = 16 × 1 + 2</text>
-<text x="30" y="110" text-anchor="start">1 = 16 × 0 + 1</text>
-<text class="a" x="250" y="46" text-anchor="middle">C</text>
-<text class="a" x="250" y="78" text-anchor="middle">2</text>
-<text class="a" x="250" y="110" text-anchor="middle">1</text>
-<text class="a" x="30" y="138" text-anchor="start">q = 0 : arrêt</text>
-<path class="k" d="M285 112 V40"/>
-<path class="ha" d="M279 42 L291 42 L285 30 Z"/>
-<text class="a" x="298" y="72" text-anchor="start">de bas</text>
-<text class="a" x="298" y="90" text-anchor="start">en haut</text>
+<svg viewBox="0 0 380 172" role="img" aria-label="On divise 300 par 16 jusqu'à un quotient de 0, une ligne par division, chaque ligne n = 16 × q + r. Ligne 1 : n = 300, q = 18, r = 12, écrit C en hexadécimal. Une flèche pointillée descend q = 18 : il devient le n de la ligne suivante. Ligne 2 : 18 = 16 × 1 + 2. Ligne 3 : 1 = 16 × 0 + 1 ; q = 0, on s'arrête. Une flèche remonte la colonne hexadécimale : lisez les restes du dernier vers le haut, 1, 2, C">
+<text class="a" x="55" y="24" text-anchor="middle">n</text><text x="92" y="24" text-anchor="middle">=</text><text x="127" y="24" text-anchor="middle">16 ×</text><text class="a" x="165" y="24" text-anchor="middle">q</text><text x="196" y="24" text-anchor="middle">+</text><text class="a" x="226" y="24" text-anchor="middle">r</text><text class="s" x="280" y="24" text-anchor="middle">hexa</text>
+<path class="l" d="M30 34 H296"/>
+<text x="55" y="60" text-anchor="middle">300</text><text x="92" y="60" text-anchor="middle">=</text><text x="127" y="60" text-anchor="middle">16 ×</text><text x="165" y="60" text-anchor="middle">18</text><text x="196" y="60" text-anchor="middle">+</text><text x="226" y="60" text-anchor="middle">12</text><text class="s" x="252" y="60" text-anchor="middle">→</text><text class="a" x="280" y="60" text-anchor="middle">C</text>
+<text x="55" y="94" text-anchor="middle">18</text><text x="92" y="94" text-anchor="middle">=</text><text x="127" y="94" text-anchor="middle">16 ×</text><text x="165" y="94" text-anchor="middle">1</text><text x="196" y="94" text-anchor="middle">+</text><text x="226" y="94" text-anchor="middle">2</text><text class="s" x="252" y="94" text-anchor="middle">→</text><text class="a" x="280" y="94" text-anchor="middle">2</text>
+<text x="55" y="128" text-anchor="middle">1</text><text x="92" y="128" text-anchor="middle">=</text><text x="127" y="128" text-anchor="middle">16 ×</text><text x="165" y="128" text-anchor="middle">0</text><text x="196" y="128" text-anchor="middle">+</text><text x="226" y="128" text-anchor="middle">1</text><text class="s" x="252" y="128" text-anchor="middle">→</text><text class="a" x="280" y="128" text-anchor="middle">1</text>
+<path class="u" d="M157 66 L68 76"/><path class="hl" d="M68.4 79.6 L67.6 72.6 L60 77 Z"/>
+<path class="u" d="M157 100 L68 110"/><path class="hl" d="M68.4 113.6 L67.6 106.6 L60 111 Z"/>
+<text class="a" x="165" y="160" text-anchor="middle">q = 0 : arrêt</text>
+<path class="k" d="M306 130 V58"/>
+<path class="ha" d="M300 60 L312 60 L306 48 Z"/>
+<text class="a" x="316" y="86" text-anchor="start">de bas</text>
+<text class="a" x="316" y="104" text-anchor="start">en haut</text>
 </svg>
 <figcaption><span class="math">300 = \text{12C}_{16}</span> : le premier reste, C, est le chiffre de droite.</figcaption>
 </figure>
 
+<ul>
+<li><span class="math">n</span> : le nombre à diviser, 300 dans la première ligne.</li>
+<li><span class="math">q</span> : le quotient, le nombre de 16 entiers dans <span class="nobr"><span class="math">n</span>.</span> Il devient le <span class="math">n</span> de la ligne suivante.<sup id="fnref2:dabble"><a class="footnote-ref" href="#fn:dabble">7</a></sup></li>
+<li><span class="math">r</span> : le reste (<em>remainder</em>), ce qui reste, de 0 à 15. C'est un chiffre hexadécimal : 12 = C.<sup id="fnref3:dabble"><a class="footnote-ref" href="#fn:dabble">7</a></sup></li>
+</ul>
 <p><span class="math display">\begin{aligned}
 300 &amp;= \text{012C}_{16} \\
 &amp;= 0000\,0001\,0010\,1100 \\[4pt]
@@ -419,7 +423,7 @@ I &amp;= \frac{22\,000}{(\sqrt{3} \times 600 \times 0{,}85)} \\[4pt]
 <p>Petruzella §8.2, p. 149 (pdf 168) : la consigne et la valeur accumulée d'un compteur vont de −32 768 à +32 767, les nombres négatifs gardés en complément à deux ; compter au-delà de 32 767 active le bit de dépassement (<em>overflow</em>), et le compte repart à −32 768.&#160;<a class="footnote-backref" href="#fnref:counter" title="Retour à la note 6 dans le texte">&#8617;</a></p>
 <a class="cap" href="ref-petruzella-149.jpg"><img src="ref-petruzella-149.jpg" alt="Petruzella p. 149 : le bit de dépassement, et la consigne et la valeur accumulée d'un compteur" width="349" height="401" loading="lazy"></a></li>
 <li id="fn:dabble">
-<p>Malvino §1-11, p. 13 (pdf 19) : la méthode <em>hex-dabble</em> divise par 16 encore et encore et note les restes : 2479 donne 154 reste 15 (F), puis 9 reste 10 (A), puis une dernière étape, 9 ÷ 16 = 0 reste 9 ; lu à partir du dernier reste, 2479 = 9AF.&#160;<a class="footnote-backref" href="#fnref:dabble" title="Retour à la note 7 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:dabble" title="Retour à la note 7 dans le texte">&#8617;</a></p>
+<p>Malvino §1-11, p. 13 (pdf 19) : la méthode <em>hex-dabble</em> divise par 16 encore et encore et note les restes : 2479 donne 154 reste 15 (F), puis 9 reste 10 (A), puis une dernière étape, 9 ÷ 16 = 0 reste 9 ; lu à partir du dernier reste, 2479 = 9AF.&#160;<a class="footnote-backref" href="#fnref:dabble" title="Retour à la note 7 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:dabble" title="Retour à la note 7 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref3:dabble" title="Retour à la note 7 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref4:dabble" title="Retour à la note 7 dans le texte">&#8617;</a></p>
 <a class="cap" href="ref-malvino-13.jpg"><img src="ref-malvino-13.jpg" alt="Malvino p. 13 : §1-11 Decimal-to-Hexadecimal Conversion, le hex-dabble de 2479" width="338" height="559" loading="lazy"></a></li>
 <li id="fn:div2">
 <p>Petruzella §3.2, p. 41 (pdf 60), Figure 3-6 : du décimal au binaire en divisant par 2 ; le premier reste va dans le bit de poids faible (LSB), et la division se répète jusqu'à un résultat de 0.&#160;<a class="footnote-backref" href="#fnref:div2" title="Retour à la note 8 dans le texte">&#8617;</a><a class="footnote-backref" href="#fnref2:div2" title="Retour à la note 8 dans le texte">&#8617;</a></p>

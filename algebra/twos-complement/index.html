@@ -189,7 +189,7 @@ N + (\overline{N} + 1) &amp;= 2^8 \to 0
 </tr>
 <tr>
 <td>decimal → hex or binary</td>
-<td>divide by 16 (or 2) until the quotient is 0; the first remainder is the right end<sup id="fnref2:dabble"><a class="footnote-ref" href="#fn:dabble">7</a></sup><sup id="fnref2:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup></td>
+<td>divide by 16 (or 2) until the quotient is 0; the first remainder is the right end<sup id="fnref4:dabble"><a class="footnote-ref" href="#fn:dabble">7</a></sup><sup id="fnref2:div2"><a class="footnote-ref" href="#fn:div2">8</a></sup></td>
 </tr>
 </tbody>
 </table></div>
@@ -230,24 +230,28 @@ N + (\overline{N} + 1) &amp;= 2^8 \to 0
 <h3 id="example-2-a-negative-offset-as-a-word">Example 2: a negative offset as a word</h3>
 <p>A robot sends the PLC an x offset of −300 mm as an INT. Write the word in binary and hex.<sup id="fnref:neg"><a class="footnote-ref" href="#fn:neg">11</a></sup></p>
 <figure class="fig">
-<svg viewBox="0 0 380 150" role="img" aria-label="Dividing 300 by 16 until the quotient is 0. 300 is 16 times 18 plus 12, so the remainder r is 12, written C. 18 is 16 times 1 plus 2. 1 is 16 times 0 plus 1: the quotient q is 0, so stop. An arrow points up the remainder column: read them from the last one up, 1, 2, C">
-<text class="s" x="30" y="18" text-anchor="start">n = 16 × q + r</text>
-<text class="s" x="250" y="18" text-anchor="middle">r</text>
-<text x="30" y="46" text-anchor="start">300 = 16 × 18 + 12</text>
-<text x="30" y="78" text-anchor="start">18 = 16 × 1 + 2</text>
-<text x="30" y="110" text-anchor="start">1 = 16 × 0 + 1</text>
-<text class="a" x="250" y="46" text-anchor="middle">C</text>
-<text class="a" x="250" y="78" text-anchor="middle">2</text>
-<text class="a" x="250" y="110" text-anchor="middle">1</text>
-<text class="a" x="30" y="138" text-anchor="start">q = 0: stop</text>
-<path class="k" d="M285 112 V40"/>
-<path class="ha" d="M279 42 L291 42 L285 30 Z"/>
-<text class="a" x="298" y="72" text-anchor="start">read</text>
-<text class="a" x="298" y="90" text-anchor="start">up</text>
+<svg viewBox="0 0 380 172" role="img" aria-label="Dividing 300 by 16 until the quotient is 0, one row per division, each row n = 16 × q + r. Row 1: n = 300, q = 18, r = 12, written C in hex. A dashed arrow carries q = 18 down: it is the next row's n. Row 2: 18 = 16 × 1 + 2. Row 3: 1 = 16 × 0 + 1; q = 0, so stop. An arrow points up the hex column: read the remainders from the last one up, 1, 2, C">
+<text class="a" x="55" y="24" text-anchor="middle">n</text><text x="92" y="24" text-anchor="middle">=</text><text x="127" y="24" text-anchor="middle">16 ×</text><text class="a" x="165" y="24" text-anchor="middle">q</text><text x="196" y="24" text-anchor="middle">+</text><text class="a" x="226" y="24" text-anchor="middle">r</text><text class="s" x="280" y="24" text-anchor="middle">hex</text>
+<path class="l" d="M30 34 H296"/>
+<text x="55" y="60" text-anchor="middle">300</text><text x="92" y="60" text-anchor="middle">=</text><text x="127" y="60" text-anchor="middle">16 ×</text><text x="165" y="60" text-anchor="middle">18</text><text x="196" y="60" text-anchor="middle">+</text><text x="226" y="60" text-anchor="middle">12</text><text class="s" x="252" y="60" text-anchor="middle">→</text><text class="a" x="280" y="60" text-anchor="middle">C</text>
+<text x="55" y="94" text-anchor="middle">18</text><text x="92" y="94" text-anchor="middle">=</text><text x="127" y="94" text-anchor="middle">16 ×</text><text x="165" y="94" text-anchor="middle">1</text><text x="196" y="94" text-anchor="middle">+</text><text x="226" y="94" text-anchor="middle">2</text><text class="s" x="252" y="94" text-anchor="middle">→</text><text class="a" x="280" y="94" text-anchor="middle">2</text>
+<text x="55" y="128" text-anchor="middle">1</text><text x="92" y="128" text-anchor="middle">=</text><text x="127" y="128" text-anchor="middle">16 ×</text><text x="165" y="128" text-anchor="middle">0</text><text x="196" y="128" text-anchor="middle">+</text><text x="226" y="128" text-anchor="middle">1</text><text class="s" x="252" y="128" text-anchor="middle">→</text><text class="a" x="280" y="128" text-anchor="middle">1</text>
+<path class="u" d="M157 66 L68 76"/><path class="hl" d="M68.4 79.6 L67.6 72.6 L60 77 Z"/>
+<path class="u" d="M157 100 L68 110"/><path class="hl" d="M68.4 113.6 L67.6 106.6 L60 111 Z"/>
+<text class="a" x="165" y="160" text-anchor="middle">q = 0: stop</text>
+<path class="k" d="M306 130 V58"/>
+<path class="ha" d="M300 60 L312 60 L306 48 Z"/>
+<text class="a" x="316" y="86" text-anchor="start">read</text>
+<text class="a" x="316" y="104" text-anchor="start">up</text>
 </svg>
 <figcaption><span class="nobr"><span class="math">300 = \text{12C}_{16}</span>:</span> the first remainder, C, is the right end.</figcaption>
 </figure>
 
+<ul>
+<li><span class="nobr"><span class="math">n</span>:</span> the number you divide, 300 in the first row.</li>
+<li><span class="nobr"><span class="math">q</span>:</span> the quotient, how many whole 16s fit in <span class="nobr"><span class="math">n</span>.</span> It becomes the next row's <span class="nobr"><span class="math">n</span>.</span><sup id="fnref2:dabble"><a class="footnote-ref" href="#fn:dabble">7</a></sup></li>
+<li><span class="nobr"><span class="math">r</span>:</span> the remainder, what's left over, 0 to 15. It's one hex digit: 12 = C.<sup id="fnref3:dabble"><a class="footnote-ref" href="#fn:dabble">7</a></sup></li>
+</ul>
 <p><span class="math display">\begin{aligned}
 300 &amp;= \text{012C}_{16} \\
 &amp;= 0000\,0001\,0010\,1100 \\[4pt]
@@ -419,7 +423,7 @@ I &amp;= \frac{22\,000}{(\sqrt{3} \times 600 \times 0.85)} \\[4pt]
 <p>Petruzella §8.2, p. 149 (pdf 168): a counter's preset and accumulated values run from −32,768 to +32,767, with negative numbers stored in 2's complement; counting past 32,767 turns on the overflow bit and the count wraps around to −32,768.&#160;<a class="footnote-backref" href="#fnref:counter" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 <a class="cap" href="ref-petruzella-149.jpg"><img src="ref-petruzella-149.jpg" alt="Petruzella p. 149: the overflow bit, and the preset and accumulated values of a counter" width="349" height="401" loading="lazy"></a></li>
 <li id="fn:dabble">
-<p>Malvino §1-11, p. 13 (pdf 19): hex-dabble divides by 16 again and again, writing down the remainders: 2479 gives 154 remainder 15 (F), then 9 remainder 10 (A), then a final step, 9 ÷ 16 = 0 remainder 9; read from the last remainder, 2479 = 9AF.&#160;<a class="footnote-backref" href="#fnref:dabble" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:dabble" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+<p>Malvino §1-11, p. 13 (pdf 19): hex-dabble divides by 16 again and again, writing down the remainders: 2479 gives 154 remainder 15 (F), then 9 remainder 10 (A), then a final step, 9 ÷ 16 = 0 remainder 9; read from the last remainder, 2479 = 9AF.&#160;<a class="footnote-backref" href="#fnref:dabble" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:dabble" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:dabble" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:dabble" title="Jump back to footnote 7 in the text">&#8617;</a></p>
 <a class="cap" href="ref-malvino-13.jpg"><img src="ref-malvino-13.jpg" alt="Malvino p. 13: §1-11 Decimal-to-Hexadecimal Conversion, hex-dabble on 2,479" width="338" height="559" loading="lazy"></a></li>
 <li id="fn:div2">
 <p>Petruzella §3.2, p. 41 (pdf 60), Figure 3-6: decimal to binary by dividing by 2; the first remainder goes into the LSB, and the division repeats until the result is 0.&#160;<a class="footnote-backref" href="#fnref:div2" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:div2" title="Jump back to footnote 8 in the text">&#8617;</a></p>
