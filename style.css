@@ -208,3 +208,38 @@ svg text.s { fill: var(--muted); font-size: 13px; }
 }
 /* a cropped photo of the learner's own page, in a lesson's review (the learner's rule, 2026-12-08) */
 figure.fig.photo img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; }
+
+/* the formula tree (site/formulas/tree, the learner's request, 2026-12-19): one box per tree, its base first, and each
+   formula under the one it is derived from, joined by connector lines */
+.tree > ul { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.tree > ul > li {
+  margin: 0; padding: 10px 12px 8px; background: var(--card); border: 1px solid var(--line);
+  border-left: 4px solid var(--accent); border-radius: 8px;
+}
+.tree li > p { margin: 0; }
+.tree ul ul { list-style: none; margin: 2px 0 0 3px; padding: 0; }
+.tree li li { position: relative; margin: 0; padding: 8px 0 2px 18px; }
+.tree li li::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 12px; height: 1.25em; opacity: .5;
+  border-left: 2px solid var(--muted); border-bottom: 2px solid var(--muted); border-bottom-left-radius: 7px;
+}
+.tree li li:not(:last-child)::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--muted); opacity: .5;
+}
+/* a formula's name, then a tag at the top right that links to the lesson deriving it (A5 = Assignment 5) */
+.tree .hd { display: block; position: relative; padding-right: 46px; }
+.tree .hd strong { font-weight: 650; }
+.tree .hd em { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.tree .hd a {
+  position: absolute; right: 0; top: 1px; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: .78rem; font-weight: 650; line-height: 1.6; text-decoration: none; background: var(--bg);
+}
+.tree .hd a:hover { border-color: var(--accent); }
+.tree .base {
+  display: inline-block; margin-right: 4px; padding: 0 7px; border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); font-size: .7rem; font-weight: 650; text-transform: uppercase; letter-spacing: .06em;
+  vertical-align: 2px;
+}
+.tree .how { display: block; margin-top: 1px; font-size: .85rem; line-height: 1.4; color: var(--muted); }
+.tree .katex-display { margin: .3em 0 .2em; }
+.tree .katex-display.fleqn > .katex { padding-left: 4px; }

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L&#x27;arbre des formules · Maths pour la robotique</title>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=c95134df">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Maths pour la robotique</a><nav class="lang" aria-label="Langue"><a href="index.html" hreflang="en" lang="en" title="English">EN</a><span class="on" aria-current="page">FR</span></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Accueil</a> › <a href="../../formulas/index.html">Formules</a> › L&#x27;arbre des formules</nav>
+<p class="kind">Référence</p><h1>L&#x27;arbre des formules</h1><p class="meta">sam. 19 déc. 2026</p><article><p>Chaque encadré est un arbre. Sa <strong>base</strong> est la formule d'où viennent les autres ; chaque formule est suspendue à celle dont elle est tirée, et la ligne grise dit comment. Touchez une étiquette (D5, c'est le devoir 5) pour ouvrir la leçon qui la démontre, avec chaque lettre définie et dessinée.</p>
+<h2 id="nombres-et-algebre">Nombres et algèbre</h2>
+<div class="tree">
+<ul>
+<li><span class="hd"><span class="base">Base</span> <strong>Multiplier des fractions</strong> <a href="../../trigonometry/law-of-cosines/index.fr.html#les-fractions-diagnostic-a1b-a1c">D5</a></span>
+    <span class="math display">\frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}</span><ul>
+<li><span class="hd"><strong>Diviser : inverser et multiplier</strong> <a href="../../trigonometry/law-of-cosines/index.fr.html#les-fractions-diagnostic-a1b-a1c">D5</a></span>
+    <span class="how">Diviser par <span class="nobr"><span class="math">c/d</span>,</span> c'est multiplier par <span class="nobr"><span class="math">d/c</span>.</span></span>
+    <span class="math display">\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}</span></li>
+<li><span class="hd"><strong>Le produit en croix</strong> <em>(cross-multiplying)</em> <a href="../../trigonometry/inverse-trig/index.html#4-the-upside-down-fraction">D1</a></span>
+    <span class="how">Multipliez les deux côtés par <span class="nobr"><span class="math">bd</span>.</span></span>
+    <span class="math display">\frac{a}{b} = \frac{c}{d} \;\Rightarrow\; ad = bc</span></li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>Une puissance</strong> <em>(power)</em> <a href="../../checkpoints/week-02/index.fr.html#w2-b-33-donne-27">D7</a></span>
+    <span class="math display">a^n = \underbrace{a \times a \times \dots \times a}_{n\ \text{facteurs}}</span><ul>
+<li><span class="hd"><strong>La puissance d'un produit</strong> <a href="../../checkpoints/week-02/index.fr.html#w2-b-33-donne-27">D7</a></span>
+    <span class="how"><span class="math">n</span> facteurs <span class="math">ab</span> contiennent <span class="math">n</span> fois <span class="math">a</span> et <span class="math">n</span> fois <span class="nobr"><span class="math">b</span>.</span></span>
+    <span class="math display">(ab)^n = a^n b^n</span></li>
+<li><span class="hd"><strong>La puissance d'une puissance</strong> <em>(power of a power)</em> <a href="../../algebra/4-20-ma-scaling/index.fr.html#puissance-dune-puissance-diagnostic-a2b">D6</a></span>
+    <span class="how"><span class="math">n</span> groupes de <span class="math">m</span> facteurs <span class="nobr"><span class="math">a</span>.</span></span>
+    <span class="math display">(a^m)^n = a^{mn}</span></li>
+<li><span class="hd"><strong>La notation scientifique</strong> <em>(scientific notation)</em> <a href="../../trigonometry/law-of-sines/index.fr.html#toutes-les-parties-demandees">D4</a></span>
+    <span class="how">Des puissances de 10 : déplacez la virgule jusqu'à ce qu'il reste un seul chiffre devant, une puissance par rang.</span>
+    <span class="math display">N = a \times 10^n \qquad (1 \le a &lt; 10)</span><ul>
+<li><span class="hd"><strong>Les préfixes</strong> <a href="../../trigonometry/any-angle/index.fr.html#micro-et-nano">D3</a></span>
+    <span class="how">La notation ingénieur : une puissance multiple de 3, nommée par son préfixe.</span>
+    <span class="math display">\begin{aligned}
+            \text{k} &amp;= 10^{3} &amp; \text{m} &amp;= 10^{-3} \\
+            \mu &amp;= 10^{-6} &amp; \text{n} &amp;= 10^{-9}
+            \end{aligned}</span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>La pente</strong> <em>(slope)</em> <a href="../../algebra/4-20-ma-scaling/index.fr.html#1-les-formules">D6</a></span>
+    <span class="how">La montée sur la course, entre deux points d'une droite.</span>
+    <span class="math display">m = \frac{y_2 - y_1}{x_2 - x_1}</span><ul>
+<li><span class="hd"><strong>La pente d'une droite 4-20 mA</strong> <a href="../../algebra/4-20-ma-scaling/index.fr.html#1-les-formules">D6</a></span>
+    <span class="how">Les deux bornes : <span class="math">(4, PV_{\min})</span> et <span class="nobr"><span class="math">(20, PV_{\max})</span>.</span></span>
+    <span class="math display">m = \frac{PV_{\max} - PV_{\min}}{20 - 4}</span></li>
+<li><span class="hd"><strong>La valeur à partir du courant</strong> <a href="../../algebra/4-20-ma-scaling/index.fr.html#1-les-formules">D6</a></span>
+    <span class="how">La même pente de <span class="math">(4, PV_{\min})</span> à n'importe quel point <span class="math">(I, PV)</span> ; on isole <span class="nobr"><span class="math">PV</span>.</span></span>
+    <span class="math display">PV = PV_{\min} + m\,(I - 4)</span><ul>
+<li><span class="hd"><strong>Le courant à partir de la valeur</strong> <a href="../../algebra/4-20-ma-scaling/index.fr.html#1-les-formules">D6</a></span>
+    <span class="how">On isole <span class="nobr"><span class="math">I</span>.</span></span>
+    <span class="math display">I = 4 + \frac{PV - PV_{\min}}{m}</span></li>
+<li><span class="hd"><strong>L'ordonnée à l'origine</strong> <em>(intercept)</em> <a href="../../algebra/4-20-ma-scaling/index.fr.html#1-les-formules">D6</a></span>
+    <span class="how">Développée sous la forme <span class="nobr"><span class="math">PV = mI + b</span>.</span></span>
+    <span class="math display">b = PV_{\min} - 4m</span></li>
+<li><span class="hd"><strong>Le pourcentage de la plage</strong> <em>(percent of the range)</em> <a href="../../checkpoints/week-02/index.fr.html#1-les-formules">D7</a></span>
+    <span class="how"><span class="math">PV_{\min} = 0\,\%</span> et <span class="nobr"><span class="math">PV_{\max} = 100\,\%</span>.</span></span>
+    <span class="math display">x = \frac{I - 4}{16} \times 100</span><ul>
+<li><span class="hd"><strong>Le courant à partir du pourcentage</strong> <a href="../../checkpoints/week-02/index.fr.html#1-les-formules">D7</a></span>
+    <span class="how">On isole <span class="nobr"><span class="math">I</span>.</span></span>
+    <span class="math display">I = 4 + 16 \times \frac{x}{100}</span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>La valeur de position</strong> <em>(place value)</em> <a href="../../algebra/binary-hex-bcd/index.fr.html#valeurs-de-position">D8</a></span>
+    <span class="how">Chaque chiffre multiplié par la base à la puissance de son rang.</span>
+    <span class="math display">N = d_n b^n + \dots + d_2 b^2 + d_1 b + d_0</span><ul>
+<li><span class="hd"><strong>Diviser par la base</strong> <a href="../../algebra/binary-hex-bcd/index.fr.html#2-dans-quel-sens">D8</a></span>
+    <span class="how">Sortez <span class="math">b</span> de chaque rang sauf le dernier : le reste <span class="math">r</span> est <span class="nobr"><span class="math">d_0</span>,</span> le quotient <span class="math">q</span> porte les autres chiffres. Recommencez jusqu'à <span class="nobr"><span class="math">q = 0</span>.</span></span>
+    <span class="math display">n = b\,q + r</span></li>
+<li><span class="hd"><strong>Hexadécimal : 4 bits par chiffre</strong> <a href="../../algebra/binary-hex-bcd/index.fr.html#hexadecimal-un-chiffre-pour-4-bits">D8</a></span>
+    <span class="how"><span class="math">b = 16 = 2^4</span> : un rang hexadécimal contient donc quatre rangs binaires.</span>
+    <span class="math display">16^2 = 256 \qquad 16^3 = 4096</span></li>
+<li><span class="hd"><strong>DCB</strong> <em>(BCD)</em> <a href="../../algebra/binary-hex-bcd/index.fr.html#dcb-4-bits-pour-chaque-chiffre-decimal">D8</a></span>
+    <span class="how"><span class="nobr"><span class="math">b = 10</span>,</span> chaque chiffre sur ses propres 4 bits : <span class="nobr"><span class="math">395 \to 0011\;1001\;0101</span>.</span></span>
+    <span class="math display">N = d_2 \times 100 + d_1 \times 10 + d_0</span></li>
+<li><span class="hd"><strong>Changer le signe</strong> <em>(two's complement)</em> <a href="../../algebra/twos-complement/index.fr.html#changer-le-signe-inverser-puis-ajouter-1">D9</a></span>
+    <span class="how">Les 16 bits à 1 : <span class="nobr"><span class="math">N + \overline{N} = 2^{16} - 1</span>.</span> Ajoutez 1 ; <span class="math">2^{16}</span> ne tient pas dans le mot, il y vaut donc 0.</span>
+    <span class="math display">-N = \overline{N} + 1</span><ul>
+<li><span class="hd"><strong>Un mot lu sans son signe</strong> <a href="../../algebra/twos-complement/index.fr.html#un-mot-lu-sans-son-signe">D9</a></span>
+    <span class="how">Lu en binaire ordinaire, le mot de <span class="math">-N</span> vaut <span class="nobr"><span class="math">U = 65\,536 - N</span>.</span></span>
+    <span class="math display">N = U - 65\,536 \quad (U \ge 32\,768)</span><ul>
+<li><span class="hd"><strong>Le bit de signe</strong> <em>(sign bit)</em> <a href="../../algebra/twos-complement/index.fr.html#le-bit-de-signe">D9</a></span>
+    <span class="how">Le bit 15 seul : <span class="nobr"><span class="math">32\,768 - 65\,536 = -32\,768</span>.</span></span>
+    <span class="math display">\begin{aligned}
+                N = &amp;-d_{15}\,2^{15} + d_{14}\,2^{14} \\
+                &amp;+ \dots + d_1\,2 + d_0
+                \end{aligned}</span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="trigonometrie">Trigonométrie</h2>
+<div class="tree">
+<ul>
+<li><span class="hd"><span class="base">Base</span> <strong>SOH-CAH-TOA</strong> <a href="../../trigonometry/inverse-trig/index.html#1-the-idea">D1</a></span>
+    <span class="how">Dans un triangle rectangle, le rapport ne dépend que de l'angle (triangles semblables).</span>
+    <span class="math display">\begin{aligned}
+    \sin\theta &amp;= \frac{\text{opp}}{\text{hyp}} \\[6pt]
+    \cos\theta &amp;= \frac{\text{adj}}{\text{hyp}} \\[6pt]
+    \tan\theta &amp;= \frac{\text{opp}}{\text{adj}}
+    \end{aligned}</span><ul>
+<li><span class="hd"><strong>Les fonctions réciproques</strong> <em>(inverse trig)</em> <a href="../../trigonometry/inverse-trig/index.html#1-the-idea">D1</a></span>
+    <span class="how"><span class="math">\arcsin</span> défait le sinus : appliquez-le aux deux côtés.</span>
+    <span class="math display">\begin{aligned}
+        \theta &amp;= \arcsin\!\left(\frac{\text{opp}}{\text{hyp}}\right) \\[6pt]
+        \theta &amp;= \arccos\!\left(\frac{\text{adj}}{\text{hyp}}\right) \\[6pt]
+        \theta &amp;= \arctan\!\left(\frac{\text{opp}}{\text{adj}}\right)
+        \end{aligned}</span></li>
+<li><span class="hd"><strong>N'importe quel angle</strong> <a href="../../trigonometry/any-angle/index.fr.html#sinus-cosinus-et-tangente-a-partir-dun-point">D3</a></span>
+    <span class="how">Le triangle sur les axes, avec <span class="math">y</span> opposé, <span class="math">x</span> adjacent et <span class="math">r</span> l'hypoténuse ; puis le point <span class="math">P(x, y)</span> va n'importe où.</span>
+    <span class="math display">\sin\theta = \frac{y}{r} \quad \cos\theta = \frac{x}{r} \quad \tan\theta = \frac{y}{x}</span><ul>
+<li><span class="hd"><strong>Le cercle trigonométrique</strong> <em>(unit circle)</em> <a href="../../trigonometry/any-angle/index.fr.html#le-cercle-trigonometrique">D3</a></span>
+    <span class="how"><span class="nobr"><span class="math">r = 1</span>.</span></span>
+    <span class="math display">\cos\theta = x \qquad \sin\theta = y</span></li>
+<li><span class="hd"><strong>La tangente à partir du sinus et du cosinus</strong> <a href="../../trigonometry/any-angle/index.fr.html#4-la-tangente-cest-le-sinus-sur-le-cosinus-pas-langle-sur-langle">D3</a></span>
+    <span class="how">Divisez ; les <span class="math">r</span> s'annulent.</span>
+    <span class="math display">\tan\theta = \frac{\sin\theta}{\cos\theta}</span></li>
+<li><span class="hd"><strong>L'angle de référence</strong> <em>(reference angle)</em> <a href="../../trigonometry/any-angle/index.fr.html#langle-de-reference">D3</a></span>
+    <span class="how">Reflétez le point dans le quadrant I : même <span class="nobr"><span class="math">r</span>,</span> seuls les signes changent. Le signe vient du quadrant : Toutes, Sin, Tan, Cos.</span>
+    <span class="math display">\begin{aligned}
+            \sin\theta &amp;= \pm\sin\theta_{\text{réf}} \\[2pt]
+            \cos\theta &amp;= \pm\cos\theta_{\text{réf}} \\[2pt]
+            \tan\theta &amp;= \pm\tan\theta_{\text{réf}}
+            \end{aligned}</span><ul>
+<li><span class="hd"><strong>L'angle à partir de son quadrant</strong> <a href="../../trigonometry/any-angle/index.fr.html#2-la-methode">D3</a></span>
+    <span class="how">On défait la réflexion.</span>
+    <span class="math display">\begin{aligned}
+                \text{II : }\ \theta &amp;= 180^\circ - \theta_{\text{réf}} \\[2pt]
+                \text{III : }\ \theta &amp;= 180^\circ + \theta_{\text{réf}} \\[2pt]
+                \text{IV : }\ \theta &amp;= 360^\circ - \theta_{\text{réf}}
+                \end{aligned}</span></li>
+<li><span class="hd"><strong>Le sinus du supplément</strong> <em>(supplement)</em> <a href="../../trigonometry/law-of-sines/index.fr.html#2-la-methode">D4</a></span>
+    <span class="how"><span class="math">180^\circ - B</span> est l'angle de référence de <span class="math">B</span> dans le quadrant II, où le sinus est positif.</span>
+    <span class="math display">\sin(180^\circ - B) = \sin B</span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="hd"><strong>La loi des sinus</strong> <em>(law of sines)</em> <a href="../../trigonometry/law-of-sines/index.fr.html#la-loi-des-sinus">D4</a></span>
+    <span class="how">La hauteur issue de <span class="nobr"><span class="math">C</span>,</span> de deux façons (SOH) : <span class="nobr"><span class="math">h = b\sin A = a\sin B</span>.</span></span>
+    <span class="math display">\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}</span><ul>
+<li><span class="hd"><strong>Un côté, ou un angle</strong> <a href="../../trigonometry/law-of-sines/index.fr.html#il-faut-une-paire-complete">D4</a></span>
+    <span class="how">Résolue avec l'inconnue en haut.</span>
+    <span class="math display">a = \frac{b\sin A}{\sin B} \qquad \sin A = \frac{a\sin B}{b}</span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>Pythagore</strong> <a href="../../trigonometry/radians/index.fr.html#deux-cathetes-pas-dhypotenuse">D2</a></span>
+    <span class="how">Seulement avec un angle droit, en <span class="nobr"><span class="math">C</span>.</span></span>
+    <span class="math display">c^2 = a^2 + b^2</span><ul>
+<li><span class="hd"><strong>La distance à l'origine</strong> <a href="../../trigonometry/any-angle/index.fr.html#sinus-cosinus-et-tangente-a-partir-dun-point">D3</a></span>
+    <span class="how">Les cathètes sont <span class="math">x</span> et <span class="nobr"><span class="math">y</span>.</span></span>
+    <span class="math display">r = \sqrt{x^2 + y^2}</span></li>
+<li><span class="hd"><strong>La loi des cosinus</strong> <em>(law of cosines)</em> <a href="../../trigonometry/law-of-cosines/index.fr.html#1-les-formules">D5</a></span>
+    <span class="how">Pythagore dans les deux triangles rectangles que forme la hauteur, avec <span class="math">a\cos C</span> par CAH. À <span class="nobr"><span class="math">C = 90^\circ</span>,</span> on retrouve Pythagore.</span>
+    <span class="math display">c^2 = a^2 + b^2 - 2ab\cos C</span><ul>
+<li><span class="hd"><strong>Un angle à partir de trois côtés</strong> <a href="../../trigonometry/law-of-cosines/index.fr.html#1-les-formules">D5</a></span>
+    <span class="how">On isole <span class="nobr"><span class="math">\cos C</span>.</span></span>
+    <span class="math display">\cos C = \frac{a^2 + b^2 - c^2}{2ab}</span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>Les angles d'un triangle</strong> <a href="../../trigonometry/law-of-sines/index.fr.html#les-noms-des-six-elements">D4</a></span>
+    <span class="math display">A + B + C = 180^\circ</span><ul>
+<li><span class="hd"><strong>Le troisième angle</strong> <a href="../../trigonometry/law-of-sines/index.fr.html#2-la-methode">D4</a></span>
+    <span class="how">Soustrayez les deux angles connus.</span>
+    <span class="math display">C = 180^\circ - A - B</span></li>
+<li><span class="hd"><strong>Dans un triangle rectangle</strong> <a href="../../trigonometry/radians/index.fr.html#deux-cathetes-pas-dhypotenuse">D2</a></span>
+    <span class="how"><span class="nobr"><span class="math">C = 90^\circ</span>.</span></span>
+    <span class="math display">B = 90^\circ - A</span></li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>La circonférence</strong> <em>(circumference)</em> <a href="../../trigonometry/radians/index.fr.html#1-lidee">D2</a></span>
+    <span class="math display">\text{circonférence} = 2\pi r</span><ul>
+<li><span class="hd"><strong>Un tour complet en radians</strong> <a href="../../trigonometry/radians/index.fr.html#1-lidee">D2</a></span>
+    <span class="how">Le rayon fait <span class="math">2\pi</span> fois le tour du cercle, et chaque report vaut 1 rad.</span>
+    <span class="math display">2\pi\,\text{rad} = 360^\circ \qquad \pi\,\text{rad} = 180^\circ</span><ul>
+<li><span class="hd"><strong>Degrés et radians</strong> <a href="../../trigonometry/radians/index.fr.html#2-la-methode">D2</a></span>
+    <span class="how">Divisez les deux côtés par <span class="nobr"><span class="math">\pi</span>,</span> ou par 180.</span>
+    <span class="math display">1\,\text{rad} = \frac{180^\circ}{\pi} \qquad 1^\circ = \frac{\pi}{180}\,\text{rad}</span></li>
+<li><span class="hd"><strong>À partir des tr/min</strong> <em>(rpm)</em> <a href="../../trigonometry/radians/index.fr.html#2-la-methode">D2</a></span>
+    <span class="how">Un tour vaut <span class="math">2\pi</span> rad, et une minute vaut 60 s.</span>
+    <span class="math display">1\,\text{tr/min} = \frac{2\pi}{60}\,\text{rad/s}</span></li>
+</ul>
+</li>
+<li><span class="hd"><strong>La longueur d'arc</strong> <em>(arc length)</em> <a href="../../trigonometry/radians/index.fr.html#quelle-distance-la-longueur-darc">D2</a></span>
+    <span class="how">L'arc est la fraction <span class="math">\theta/2\pi</span> de la circonférence, avec <span class="math">\theta</span> en radians.</span>
+    <span class="math display">s = r\theta</span><ul>
+<li><span class="hd"><strong>La vitesse linéaire</strong> <em>(linear speed)</em> <a href="../../trigonometry/radians/index.fr.html#a-quelle-vitesse-la-vitesse-lineaire">D2</a></span>
+    <span class="how">Divisez par le temps : <span class="math">v = s/t</span> et <span class="nobr"><span class="math">\omega = \theta/t</span>.</span></span>
+    <span class="math display">v = r\omega</span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div></article>
+</main>
+<footer class="foot">Travaillez sur papier, numérotez chaque item et envoyez des photos de vos pages. Les réponses aux problèmes que j&#x27;écris arrivent après que j&#x27;ai vu votre travail.</footer>
+</body>
+</html>

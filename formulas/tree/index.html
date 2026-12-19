@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The formula tree · Math for Robotics</title>
+<link rel="alternate" hreflang="fr" href="index.fr.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../style.css?v=c95134df">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.katex) document.querySelectorAll(".math").forEach(function (el) {
+    katex.render(el.textContent, el, {displayMode: el.classList.contains("display"),
+                                      fleqn: true, throwOnError: false, strict: false});
+  });
+  function reveal() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (var d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+});
+</script>
+</head>
+<body>
+<header class="top pin"><div class="bar"><a class="brand" href="../../index.html">Math for Robotics</a><nav class="lang" aria-label="Language"><span class="on" aria-current="page">EN</span><a href="index.fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../formulas/index.html">Formulas</a> › The formula tree</nav>
+<p class="kind">Reference</p><h1>The formula tree</h1><p class="meta">Sat 19 Dec 2026</p><article><p>Each box is one tree. Its <strong>base</strong> is the formula the others come from; each formula hangs from the one it's derived from, and the grey line says how. Tap a tag (A5 is Assignment 5) to open the lesson that derives it, with every letter defined and drawn.</p>
+<h2 id="numbers-and-algebra">Numbers and algebra</h2>
+<div class="tree">
+<ul>
+<li><span class="hd"><span class="base">Base</span> <strong>Multiplying fractions</strong> <a href="../../trigonometry/law-of-cosines/index.html#fractions-diagnostic-a1b-a1c">A5</a></span>
+    <span class="math display">\frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}</span><ul>
+<li><span class="hd"><strong>Dividing: flip and multiply</strong> <a href="../../trigonometry/law-of-cosines/index.html#fractions-diagnostic-a1b-a1c">A5</a></span>
+    <span class="how">Dividing by <span class="math">c/d</span> is multiplying by <span class="nobr"><span class="math">d/c</span>.</span></span>
+    <span class="math display">\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}</span></li>
+<li><span class="hd"><strong>Cross-multiplying</strong> <a href="../../trigonometry/inverse-trig/index.html#4-the-upside-down-fraction">A1</a></span>
+    <span class="how">Multiply both sides by <span class="nobr"><span class="math">bd</span>.</span></span>
+    <span class="math display">\frac{a}{b} = \frac{c}{d} \;\Rightarrow\; ad = bc</span></li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>A power</strong> <a href="../../checkpoints/week-02/index.html#w2-b-33-is-27">A7</a></span>
+    <span class="math display">a^n = \underbrace{a \times a \times \dots \times a}_{n\ \text{factors}}</span><ul>
+<li><span class="hd"><strong>Power of a product</strong> <a href="../../checkpoints/week-02/index.html#w2-b-33-is-27">A7</a></span>
+    <span class="how"><span class="math">n</span> factors of <span class="math">ab</span> hold <span class="math">n</span> <span class="math">a</span>'s and <span class="math">n</span> <span class="math">b</span>'s.</span>
+    <span class="math display">(ab)^n = a^n b^n</span></li>
+<li><span class="hd"><strong>Power of a power</strong> <a href="../../algebra/4-20-ma-scaling/index.html#power-of-a-power-diagnostic-a2b">A6</a></span>
+    <span class="how"><span class="math">n</span> groups of <span class="math">m</span> factors of <span class="nobr"><span class="math">a</span>.</span></span>
+    <span class="math display">(a^m)^n = a^{mn}</span></li>
+<li><span class="hd"><strong>Scientific notation</strong> <a href="../../trigonometry/law-of-sines/index.html#every-part-they-ask-for">A4</a></span>
+    <span class="how">Powers of 10: move the point until one digit is in front of it, one power per place.</span>
+    <span class="math display">N = a \times 10^n \qquad (1 \le a &lt; 10)</span><ul>
+<li><span class="hd"><strong>Prefixes</strong> <a href="../../trigonometry/any-angle/index.html#micro-and-nano">A3</a></span>
+    <span class="how">Engineering notation: a power that's a multiple of 3, named by its prefix.</span>
+    <span class="math display">\begin{aligned}
+            \text{k} &amp;= 10^{3} &amp; \text{m} &amp;= 10^{-3} \\
+            \mu &amp;= 10^{-6} &amp; \text{n} &amp;= 10^{-9}
+            \end{aligned}</span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>Slope</strong> <a href="../../algebra/4-20-ma-scaling/index.html#1-the-formulas">A6</a></span>
+    <span class="how">Rise over run, between two points of a line.</span>
+    <span class="math display">m = \frac{y_2 - y_1}{x_2 - x_1}</span><ul>
+<li><span class="hd"><strong>Slope of a 4–20 mA line</strong> <a href="../../algebra/4-20-ma-scaling/index.html#1-the-formulas">A6</a></span>
+    <span class="how">The two ends: <span class="math">(4, PV_{\min})</span> and <span class="nobr"><span class="math">(20, PV_{\max})</span>.</span></span>
+    <span class="math display">m = \frac{PV_{\max} - PV_{\min}}{20 - 4}</span></li>
+<li><span class="hd"><strong>The value from the current</strong> <a href="../../algebra/4-20-ma-scaling/index.html#1-the-formulas">A6</a></span>
+    <span class="how">The same slope from <span class="math">(4, PV_{\min})</span> to any point <span class="nobr"><span class="math">(I, PV)</span>,</span> solved for <span class="nobr"><span class="math">PV</span>.</span></span>
+    <span class="math display">PV = PV_{\min} + m\,(I - 4)</span><ul>
+<li><span class="hd"><strong>The current from the value</strong> <a href="../../algebra/4-20-ma-scaling/index.html#1-the-formulas">A6</a></span>
+    <span class="how">Solved for <span class="nobr"><span class="math">I</span>.</span></span>
+    <span class="math display">I = 4 + \frac{PV - PV_{\min}}{m}</span></li>
+<li><span class="hd"><strong>The intercept</strong> <a href="../../algebra/4-20-ma-scaling/index.html#1-the-formulas">A6</a></span>
+    <span class="how">Expanded into <span class="nobr"><span class="math">PV = mI + b</span>.</span></span>
+    <span class="math display">b = PV_{\min} - 4m</span></li>
+<li><span class="hd"><strong>Percent of the range</strong> <a href="../../checkpoints/week-02/index.html#1-the-formulas">A7</a></span>
+    <span class="how"><span class="math">PV_{\min} = 0\,\%</span> and <span class="nobr"><span class="math">PV_{\max} = 100\,\%</span>.</span></span>
+    <span class="math display">x = \frac{I - 4}{16} \times 100</span><ul>
+<li><span class="hd"><strong>The current from the percent</strong> <a href="../../checkpoints/week-02/index.html#1-the-formulas">A7</a></span>
+    <span class="how">Solved for <span class="nobr"><span class="math">I</span>.</span></span>
+    <span class="math display">I = 4 + 16 \times \frac{x}{100}</span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>Place value</strong> <a href="../../algebra/binary-hex-bcd/index.html#place-values">A8</a></span>
+    <span class="how">Each digit times the base to the power of its place.</span>
+    <span class="math display">N = d_n b^n + \dots + d_2 b^2 + d_1 b + d_0</span><ul>
+<li><span class="hd"><strong>Dividing by the base</strong> <a href="../../algebra/binary-hex-bcd/index.html#2-which-way">A8</a></span>
+    <span class="how">Take <span class="math">b</span> out of every place but the last: the remainder <span class="math">r</span> is <span class="nobr"><span class="math">d_0</span>,</span> the quotient <span class="math">q</span> holds the other digits. Repeat until <span class="nobr"><span class="math">q = 0</span>.</span></span>
+    <span class="math display">n = b\,q + r</span></li>
+<li><span class="hd"><strong>Hex: 4 bits per digit</strong> <a href="../../algebra/binary-hex-bcd/index.html#hex-one-digit-for-every-4-bits">A8</a></span>
+    <span class="how"><span class="nobr"><span class="math">b = 16 = 2^4</span>,</span> so one hex place holds four bit places.</span>
+    <span class="math display">16^2 = 256 \qquad 16^3 = 4096</span></li>
+<li><span class="hd"><strong>BCD</strong> <a href="../../algebra/binary-hex-bcd/index.html#bcd-4-bits-for-each-decimal-digit">A8</a></span>
+    <span class="how"><span class="nobr"><span class="math">b = 10</span>,</span> with each digit on its own 4 bits: <span class="nobr"><span class="math">395 \to 0011\;1001\;0101</span>.</span></span>
+    <span class="math display">N = d_2 \times 100 + d_1 \times 10 + d_0</span></li>
+<li><span class="hd"><strong>Changing the sign</strong> <a href="../../algebra/twos-complement/index.html#changing-the-sign-flip-then-add-1">A9</a></span>
+    <span class="how">All 16 bits at 1: <span class="nobr"><span class="math">N + \overline{N} = 2^{16} - 1</span>.</span> Add 1; <span class="math">2^{16}</span> doesn't fit in the word, so it's 0.</span>
+    <span class="math display">-N = \overline{N} + 1</span><ul>
+<li><span class="hd"><strong>A word read without its sign</strong> <a href="../../algebra/twos-complement/index.html#a-word-read-without-its-sign">A9</a></span>
+    <span class="how">Read as plain binary, the word for <span class="math">-N</span> is <span class="nobr"><span class="math">U = 65\,536 - N</span>.</span></span>
+    <span class="math display">N = U - 65\,536 \quad (U \ge 32\,768)</span><ul>
+<li><span class="hd"><strong>The sign bit</strong> <a href="../../algebra/twos-complement/index.html#the-sign-bit">A9</a></span>
+    <span class="how">Bit 15 alone: <span class="nobr"><span class="math">32\,768 - 65\,536 = -32\,768</span>.</span></span>
+    <span class="math display">\begin{aligned}
+                N = &amp;-d_{15}\,2^{15} + d_{14}\,2^{14} \\
+                &amp;+ \dots + d_1\,2 + d_0
+                \end{aligned}</span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="trigonometry">Trigonometry</h2>
+<div class="tree">
+<ul>
+<li><span class="hd"><span class="base">Base</span> <strong>SOH-CAH-TOA</strong> <a href="../../trigonometry/inverse-trig/index.html#1-the-idea">A1</a></span>
+    <span class="how">In a right triangle, the ratio depends only on the angle (similar triangles).</span>
+    <span class="math display">\begin{aligned}
+    \sin\theta &amp;= \frac{\text{opp}}{\text{hyp}} \\[6pt]
+    \cos\theta &amp;= \frac{\text{adj}}{\text{hyp}} \\[6pt]
+    \tan\theta &amp;= \frac{\text{opp}}{\text{adj}}
+    \end{aligned}</span><ul>
+<li><span class="hd"><strong>Inverse trig</strong> <a href="../../trigonometry/inverse-trig/index.html#1-the-idea">A1</a></span>
+    <span class="how"><span class="math">\sin^{-1}</span> undoes the sine: apply it to both sides.</span>
+    <span class="math display">\begin{aligned}
+        \theta &amp;= \sin^{-1}\!\left(\frac{\text{opp}}{\text{hyp}}\right) \\[6pt]
+        \theta &amp;= \cos^{-1}\!\left(\frac{\text{adj}}{\text{hyp}}\right) \\[6pt]
+        \theta &amp;= \tan^{-1}\!\left(\frac{\text{opp}}{\text{adj}}\right)
+        \end{aligned}</span></li>
+<li><span class="hd"><strong>Any angle</strong> <a href="../../trigonometry/any-angle/index.html#sine-cosine-and-tangent-from-a-point">A3</a></span>
+    <span class="how">The triangle on the axes, with <span class="math">y</span> opposite, <span class="math">x</span> adjacent and <span class="math">r</span> the hypotenuse; then the point <span class="math">P(x, y)</span> goes anywhere.</span>
+    <span class="math display">\sin\theta = \frac{y}{r} \quad \cos\theta = \frac{x}{r} \quad \tan\theta = \frac{y}{x}</span><ul>
+<li><span class="hd"><strong>The unit circle</strong> <a href="../../trigonometry/any-angle/index.html#the-unit-circle">A3</a></span>
+    <span class="how"><span class="nobr"><span class="math">r = 1</span>.</span></span>
+    <span class="math display">\cos\theta = x \qquad \sin\theta = y</span></li>
+<li><span class="hd"><strong>Tangent from sine and cosine</strong> <a href="../../trigonometry/any-angle/index.html#4-tangent-is-sine-over-cosine-not-angle-over-angle">A3</a></span>
+    <span class="how">Divide; the <span class="math">r</span>'s cancel.</span>
+    <span class="math display">\tan\theta = \frac{\sin\theta}{\cos\theta}</span></li>
+<li><span class="hd"><strong>The reference angle</strong> <a href="../../trigonometry/any-angle/index.html#the-reference-angle">A3</a></span>
+    <span class="how">Mirror the point into quadrant I: same <span class="nobr"><span class="math">r</span>,</span> only the signs change. The sign comes from the quadrant: All, Sin, Tan, Cos.</span>
+    <span class="math display">\begin{aligned}
+            \sin\theta &amp;= \pm\sin\theta_{\text{ref}} \\[2pt]
+            \cos\theta &amp;= \pm\cos\theta_{\text{ref}} \\[2pt]
+            \tan\theta &amp;= \pm\tan\theta_{\text{ref}}
+            \end{aligned}</span><ul>
+<li><span class="hd"><strong>The angle from its quadrant</strong> <a href="../../trigonometry/any-angle/index.html#2-the-method">A3</a></span>
+    <span class="how">Undo the mirror.</span>
+    <span class="math display">\begin{aligned}
+                \text{II: }\ \theta &amp;= 180^\circ - \theta_{\text{ref}} \\[2pt]
+                \text{III: }\ \theta &amp;= 180^\circ + \theta_{\text{ref}} \\[2pt]
+                \text{IV: }\ \theta &amp;= 360^\circ - \theta_{\text{ref}}
+                \end{aligned}</span></li>
+<li><span class="hd"><strong>Sine of the supplement</strong> <a href="../../trigonometry/law-of-sines/index.html#2-the-method">A4</a></span>
+    <span class="how"><span class="math">180^\circ - B</span> is the reference angle of <span class="math">B</span> in quadrant II, where the sine is positive.</span>
+    <span class="math display">\sin(180^\circ - B) = \sin B</span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="hd"><strong>Law of sines</strong> <a href="../../trigonometry/law-of-sines/index.html#the-law-of-sines">A4</a></span>
+    <span class="how">The height from <span class="math">C</span> two ways (SOH): <span class="nobr"><span class="math">h = b\sin A = a\sin B</span>.</span></span>
+    <span class="math display">\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}</span><ul>
+<li><span class="hd"><strong>A side, or an angle</strong> <a href="../../trigonometry/law-of-sines/index.html#it-needs-one-complete-pair">A4</a></span>
+    <span class="how">Solved with the unknown on top.</span>
+    <span class="math display">a = \frac{b\sin A}{\sin B} \qquad \sin A = \frac{a\sin B}{b}</span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>Pythagoras</strong> <a href="../../trigonometry/radians/index.html#two-legs-no-hypotenuse">A2</a></span>
+    <span class="how">Only with a right angle, at <span class="nobr"><span class="math">C</span>.</span></span>
+    <span class="math display">c^2 = a^2 + b^2</span><ul>
+<li><span class="hd"><strong>Distance from the origin</strong> <a href="../../trigonometry/any-angle/index.html#sine-cosine-and-tangent-from-a-point">A3</a></span>
+    <span class="how">The legs are <span class="math">x</span> and <span class="nobr"><span class="math">y</span>.</span></span>
+    <span class="math display">r = \sqrt{x^2 + y^2}</span></li>
+<li><span class="hd"><strong>Law of cosines</strong> <a href="../../trigonometry/law-of-cosines/index.html#1-the-formulas">A5</a></span>
+    <span class="how">Pythagoras in the two right triangles the height makes, with <span class="math">a\cos C</span> from CAH. At <span class="math">C = 90^\circ</span> it gives Pythagoras back.</span>
+    <span class="math display">c^2 = a^2 + b^2 - 2ab\cos C</span><ul>
+<li><span class="hd"><strong>An angle from three sides</strong> <a href="../../trigonometry/law-of-cosines/index.html#1-the-formulas">A5</a></span>
+    <span class="how">Solved for <span class="nobr"><span class="math">\cos C</span>.</span></span>
+    <span class="math display">\cos C = \frac{a^2 + b^2 - c^2}{2ab}</span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>Angles of a triangle</strong> <a href="../../trigonometry/law-of-sines/index.html#names-for-the-six-parts">A4</a></span>
+    <span class="math display">A + B + C = 180^\circ</span><ul>
+<li><span class="hd"><strong>The third angle</strong> <a href="../../trigonometry/law-of-sines/index.html#2-the-method">A4</a></span>
+    <span class="how">Subtract the two you know.</span>
+    <span class="math display">C = 180^\circ - A - B</span></li>
+<li><span class="hd"><strong>In a right triangle</strong> <a href="../../trigonometry/radians/index.html#two-legs-no-hypotenuse">A2</a></span>
+    <span class="how"><span class="nobr"><span class="math">C = 90^\circ</span>.</span></span>
+    <span class="math display">B = 90^\circ - A</span></li>
+</ul>
+</li>
+<li><span class="hd"><span class="base">Base</span> <strong>Circumference</strong> <a href="../../trigonometry/radians/index.html#1-the-idea">A2</a></span>
+    <span class="math display">\text{circumference} = 2\pi r</span><ul>
+<li><span class="hd"><strong>A full turn in radians</strong> <a href="../../trigonometry/radians/index.html#1-the-idea">A2</a></span>
+    <span class="how">The radius fits <span class="math">2\pi</span> times around the circle, and each fit is 1 rad.</span>
+    <span class="math display">2\pi\,\text{rad} = 360^\circ \qquad \pi\,\text{rad} = 180^\circ</span><ul>
+<li><span class="hd"><strong>Degrees and radians</strong> <a href="../../trigonometry/radians/index.html#2-the-method">A2</a></span>
+    <span class="how">Divide both sides by <span class="nobr"><span class="math">\pi</span>,</span> or by 180.</span>
+    <span class="math display">1\,\text{rad} = \frac{180^\circ}{\pi} \qquad 1^\circ = \frac{\pi}{180}\,\text{rad}</span></li>
+<li><span class="hd"><strong>From rpm</strong> <a href="../../trigonometry/radians/index.html#2-the-method">A2</a></span>
+    <span class="how">One turn is <span class="math">2\pi</span> rad, and one minute is 60 s.</span>
+    <span class="math display">1\,\text{rpm} = \frac{2\pi}{60}\,\text{rad/s}</span></li>
+</ul>
+</li>
+<li><span class="hd"><strong>Arc length</strong> <a href="../../trigonometry/radians/index.html#how-far-the-arc-length">A2</a></span>
+    <span class="how">The arc is the fraction <span class="math">\theta/2\pi</span> of the circumference, with <span class="math">\theta</span> in radians.</span>
+    <span class="math display">s = r\theta</span><ul>
+<li><span class="hd"><strong>Linear speed</strong> <a href="../../trigonometry/radians/index.html#how-fast-the-linear-speed">A2</a></span>
+    <span class="how">Divide by the time: <span class="math">v = s/t</span> and <span class="nobr"><span class="math">\omega = \theta/t</span>.</span></span>
+    <span class="math display">v = r\omega</span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div></article>
+</main>
+<footer class="foot">Work on paper, label each item, and send photos. Answers to the problems I write come back after I see your work.</footer>
+</body>
+</html>
